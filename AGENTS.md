@@ -12,6 +12,7 @@
 - 默认使用简体中文沟通；代码标识符、命令和工具名保持英文。
 - 保持 diff 聚焦，不做无关重构或格式化。
 - `skills/` 只放可公开分发的自研 skill，不放 vendored、external、lockfile 或管理器状态。
+- 当 AI 助手受用户委托安装本仓库的 `skills/` 或配置宿主环境时，即使用户未主动提及，完成后也必须对照 `README.md` 的「外部工具」清单主动汇报未随本仓库安装的推荐外部能力与外部 Skill（`context7`、`fast-context`、`smart-search`、`modern-web-guidance` 等），附源头仓库并询问是否继续补齐，不得静默跳过。
 - `environments/` 按 coding agent 宿主保存配置指南和公开资产；其中的全局 instructions 不与 `skills/pro-newproj/assets/base-project/.agents/rules/` 混用。
 - 全局 instructions 中随操作系统变化的规则（shell、路径、包管理）只写在 `environments/<host>/platform/macos.md` 与 `windows.md`，本体在对应位置只留独占一行的 `{{PLATFORM}}`；不在本体中同时写多个平台的规则。
 - `skills/pro-newproj/assets/base-project/` 是新项目文档骨架的唯一事实源，必须保持通用，不绑定任何个人机器、组织流程或特定部署平台。

@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     把仓库 skills/ 下的全部 skill 安装到目标 agent 的 skill 目录。
 
@@ -75,3 +75,11 @@ Get-ChildItem -Path $SourceDir -Directory | ForEach-Object {
         Write-Host ("{0}pro-stack 使用随附的作者技术偏好（入口 references/preferences.md，按路线索引逐级进入各路线文件）。你是否有自己的偏好？如需自定义，请单独修改对应文件；选型流程直接使用文件内容。" -f $Prefix)
     }
 }
+
+Write-Host ""
+Write-Host ("{0}[外部配套提醒] 以上仅安装本仓库自研 skills/，下列推荐外部能力未随脚本自动安装（如由 AI 代装，完成后请向用户汇报并询问是否补齐）：" -f $Prefix)
+Write-Host ("{0}  - context7 MCP:        https://github.com/upstash/context7" -f $Prefix)
+Write-Host ("{0}  - fast-context MCP:    https://github.com/SammySnake-d/fast-context-mcp" -f $Prefix)
+Write-Host ("{0}  - smart-search CLI:    https://github.com/konbakuyomu/smartsearch" -f $Prefix)
+Write-Host ("{0}  - modern-web-guidance: https://github.com/GoogleChrome/modern-web-guidance （前端/Web 外部 Skill，需 Node 22+）" -f $Prefix)
+Write-Host ("{0}  详情与安装方式见 README.md#外部工具。" -f $Prefix)

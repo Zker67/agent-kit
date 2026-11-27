@@ -133,7 +133,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 | **1. 选择 coding environment** | 进入对应的 [`environments/<host>/`](./environments/) 指南，确认规则入口、配置文件、skill 机制和宿主能力。 |
 | **2. 安装 skills** | 支持 skill 目录的 agent 用安装脚本复制 `skills/*`；其他 agent 可以把对应 `SKILL.md` 作为规则或 workflow 参考。 |
 | **3. 安装全局 instructions** | 只复制当前环境目录中的规则文件，并先备份宿主已有配置。模型、权限、MCP 和凭据按指南合并到宿主自己的配置文件。 |
-| **4. 补齐外部工具** | 按宿主能力注册 `context7`、`fast-context`、专业搜索 CLI、浏览器 MCP 或 subagents，并让提示词中的工具名与本机配置一致。 |
+| **4. 补齐外部工具** | 按宿主能力补齐 `context7`、`fast-context`、`smart-search`（专业搜索 CLI）、`modern-web-guidance`（前端/Web 外部 Skill）、浏览器工具或 subagents，并让提示词中的工具名与本机配置一致。 |
 | **5. 创建项目骨架** | 软件或网页应用需要选型时先用 [`pro-stack`](./skills/pro-stack/) 提出建议；调用 [`pro-newproj`](./skills/pro-newproj/) 从自身 `assets/base-project/` 复制文档结构，并默认保护已有文件。其他类型项目、技术栈已确定或只补文档时不进行该选型流程。 |
 | **6. 项目内收口** | 进入具体项目后，以项目根 `AGENTS.md` 为 AI 入口，README 面向人类读者，`docs/` 和 `plans/` 分别承载长期文档和计划索引。 |
 
@@ -180,15 +180,18 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 
 ## 外部工具
 
-`skills/` 可以单独安装。采用 [`environments/`](./environments/) 中的全局 instructions，或使用 `pro-copy` 这类需要外部资料的 skill 时，下面这些外部能力会成为优先路线；按自己的宿主配置补齐 MCP/CLI，或把规则里的工具名改成宿主实际提供的名字。
+> **安装提醒**：本仓库安装脚本只复制 `skills/` 下的自研 skill，**不会**自动安装下列外部 MCP、CLI 或第三方 Skill。无论是手动安装还是由 AI 代装，完成后都请逐项核对下列配套能力；AI 助手在帮用户安装本仓库 skill 时，也必须主动汇报未装项并询问是否继续补齐。
 
-| 能力 | 何时需要 | 建议动作 |
-|---|---|---|
-| `context7` MCP | 查询库、SDK、API、CLI 或云服务官方文档时优先使用。 | 在宿主 MCP 配置里注册 Context7；也可以配置官方文档搜索或专业文档 CLI 作为同类路线。 |
-| 专业搜索 CLI | 联网搜索、资料核验、网页抓取或 `fetch`/`deep` 类检索时使用。 | 安装你实际采用的搜索 CLI；如果本机叫 `smart-search` 或其他名字，同步修改宿主提示词中的路由名。 |
-| `fast-context` MCP | 大仓库理解、跨文件定位、调用链梳理时优先使用。 | 注册 `fast-context` 或等价 semantic search MCP；精确字符串和文件名继续使用 `rg`、`rg --files`。 |
-| 浏览器 MCP / 浏览器工具 | 需要打开网站、表单操作、截图或本地页面 smoke test 时使用。 | 在提供浏览器控制能力的宿主中启用；静态检查、接口检查和人工浏览器验证可以配合使用。 |
-| subagents / 并行代理 | 独立阅读、检索、审查任务可并行时使用。 | 在支持多代理的宿主中启用；单代理宿主按同一流程串行执行。 |
+采用 [`environments/`](./environments/) 中的全局 instructions，或使用 `pro-copy`、前端开发等依赖外部能力的场景时，下面这些外部能力会成为优先路线；按自己的宿主配置补齐 MCP/CLI/外部 Skill，或把规则里的工具名改成宿主实际提供的名字。
+
+| 能力 | 源头仓库 | 何时需要 | 建议动作 |
+|---|---|---|---|
+| `context7` MCP | [`upstash/context7`](https://github.com/upstash/context7) | 查询库、SDK、API、CLI 或云服务官方文档时优先使用。 | 在宿主 MCP 配置里注册 `@upstash/context7-mcp`；也可以配置官方文档搜索或专业文档 CLI 作为同类路线。 |
+| `smart-search` CLI（专业搜索 CLI） | [`konbakuyomu/smartsearch`](https://github.com/konbakuyomu/smartsearch) | 联网搜索、资料核验、网页抓取或 `fetch`/`research` 类检索时使用。 | 安装并配置 `smart-search` CLI；如果本机使用其他搜索 CLI，同步修改宿主提示词中的路由名。 |
+| `fast-context` MCP | [`SammySnake-d/fast-context-mcp`](https://github.com/SammySnake-d/fast-context-mcp)（Pi 对应 [`justhil/pi-fast-context`](https://github.com/justhil/pi-fast-context)） | 大仓库理解、跨文件定位、调用链梳理时优先使用。 | 注册 `fast-context-mcp` 或等价 semantic search MCP；精确字符串和文件名继续使用 `rg`、`rg --files`。 |
+| `modern-web-guidance`（外部 Skill） | [`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance) | 做 HTML/CSS/浏览器端 JS、无障碍、Core Web Vitals 性能或 Chrome 扩展开发时使用。 | 不 vendored 进本仓库；需 Node.js 22+，按需通过技能管理器或 `npx modern-web-guidance@latest install --choose` 安装（可选设 `DISABLE_TELEMETRY=1` 关闭匿名遥测）。 |
+| 浏览器 MCP / 浏览器工具 | 宿主内置或自选 | 需要打开网站、表单操作、截图或本地页面 smoke test 时使用。 | 在提供浏览器控制能力的宿主中启用；静态检查、接口检查和人工浏览器验证可以配合使用。 |
+| subagents / 并行代理 | 宿主内置 | 独立阅读、检索、审查任务可并行时使用。 | 在支持多代理的宿主中启用；单代理宿主按同一流程串行执行。 |
 
 真实 server URL、env、token 和本机绝对路径放在个人宿主配置中；公开 README 保留通用工具名和配置方向。
 
@@ -226,7 +229,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 | **安装脚本** | POSIX Shell、PowerShell |
 | **通知发送** | `pro-notify` 使用 Python 3.10+ 标准库；系统凭据库模式额外使用 `keyring` |
 | **新项目骨架** | `pro-newproj` 内置通用目录骨架、项目级规则和文档索引 |
-| **外部能力** | `context7`、`fast-context`、专业搜索 CLI、浏览器工具、subagents |
+| **外部能力** | `context7`、`fast-context`、`smart-search`、`modern-web-guidance`、浏览器工具、subagents |
 | **质量检查** | [`scripts/verify.sh`](./scripts/verify.sh)、`find`、`grep`、`git diff --check` |
 | **许可** | MIT |
 

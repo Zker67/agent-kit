@@ -91,3 +91,10 @@ for skill_dir in "$source_dir"/*; do
     printf '%spro-stack 使用随附的作者技术偏好（入口 references/preferences.md，按路线索引逐级进入各路线文件）。你是否有自己的偏好？如需自定义，请单独修改对应文件；选型流程直接使用文件内容。\n' "$prefix"
   fi
 done
+
+printf '\n%s[外部配套提醒] 以上仅安装本仓库自研 skills/，下列推荐外部能力未随脚本自动安装（如由 AI 代装，完成后请向用户汇报并询问是否补齐）：\n' "$prefix"
+printf '%s  - context7 MCP:        https://github.com/upstash/context7\n' "$prefix"
+printf '%s  - fast-context MCP:    https://github.com/SammySnake-d/fast-context-mcp\n' "$prefix"
+printf '%s  - smart-search CLI:    https://github.com/konbakuyomu/smartsearch\n' "$prefix"
+printf '%s  - modern-web-guidance: https://github.com/GoogleChrome/modern-web-guidance （前端/Web 外部 Skill，需 Node 22+）\n' "$prefix"
+printf '%s  详情与安装方式见 README.md#外部工具。\n' "$prefix"
