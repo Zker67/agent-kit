@@ -10,7 +10,7 @@
 
 ## 工具路由
 
-代码探索：优先 MCP fast-context；精确字符串/文件名用 Grep/Glob。
+代码探索：不知道标识符时先用 MCP `fast-context` 的 `fast_context_search`（`project_path` 用仓库根目录，`exclude_paths` 排除依赖和构建目录，`query` 用英文），再用 Grep 搜它返回的标识符补全调用链；精确字符串/文件名直接用 Grep/Glob。
 库文档：优先 MCP context7（resolve-library-id → query-docs）。
 联网：已知 URL 用 smart-search fetch；否则先 exa-search（5 条）；不足或要求深研再升级 research（--budget standard）。
 前端视觉默认用户真机验证；仅在用户要求时代为浏览器操作。

@@ -44,7 +44,7 @@ Pick by intent; do not fall back to a generic tool when a specialized one is lis
   - Other web lookups: start with `smart-search exa-search "<query>" --num-results 5 --format json`.
   - Escalate to `smart-search research "<query>" --budget standard --format json` only when evidence is insufficient, sources conflict, multiple sources must be synthesized, or the user explicitly asks for full research.
 - **Library / SDK / API docs (专业文档检索)** -> `context7` MCP (`resolve-library-id` -> `query-docs`); on MCP failure fall back to the CLI's Context7 docs subcommand.
-- **Local file & code search (本地文件 / 代码搜索)** -> `fast-context` MCP first for context understanding, exploratory lookup, natural-language location, references, and implementations. Grep/Glob only for known exact strings, paths, or filename patterns.
+- **Local file & code search (本地文件 / 代码搜索)** -> `fast-context` MCP (`mcp__fast-context__fast_context_search`) first when the identifier is unknown: `project_path` = repo root, `exclude_paths` for deps/build dirs, `query` in English; then Grep the identifiers it returns to complete the call chain. Known strings, paths, or filename patterns: Grep/Glob directly.
 - MCP tools are often deferred or still connecting at the start of a session. Load their schema with ToolSearch and then call them; that startup friction is not a reason to switch to Grep/Glob.
 
 If two routes match, prefer the more specialized one (context7 over smart-search). Routes to extra local skills (image or video generation, deployment, etc.) belong in your own copy of this file, next to the skills you actually installed.

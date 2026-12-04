@@ -40,7 +40,7 @@
 
 - 使用 Skill 时说明用途，完整阅读入口指令，再按任务需要读取引用资料。多个 Skill 采用一个主流程，其余补充缺失能力并复用已有结果；内容编辑与安装、部署分别按授权执行。
 - Skill 导致暂停或改变方向时，链接到实际读取的文件及相关条款，说明是明确要求还是解释判断。
-- 探索性代码定位和跨文件检索优先使用可用的 fast-context，限定项目根目录和检索范围；已知路径直接读取，精确匹配使用 rg。工具不可用时采用等价只读方式。
+- 不知道标识符时，代码检索先用 `mcp__fast_context__fast_context_search`（`project_path` 用仓库根目录，`exclude_paths` 排除依赖和构建目录，`query` 用英文），再用 rg 搜它返回的标识符补全调用链；已知路径直接读取，精确匹配直接用 rg。
 - 联网用于任务所需的外部证据或宿主强制要求；检索方法由 smart-search-cli 承载，优先遵守专门领域来源限制和宿主工具要求。
 - 已知 URL 时，先用 `smart-search fetch "<url>" --format json`；其他联网检索，先用 `smart-search exa-search "<query>" --num-results 5 --format json`；只有在证据不足、来源冲突、需要综合多个来源，或用户明确要求完整研究时，才升级到 `smart-search research "<query>" --budget standard --format json`。
 - 网页技术检查按任务需要使用当前可用的 Codex 内置 Browser；依赖用户已有登录态时使用用户通过 Chrome 扩展连接的浏览器。安装扩展和更改登录状态另行确认。
