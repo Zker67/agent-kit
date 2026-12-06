@@ -38,6 +38,15 @@ cua-driver skills status
 
 若 `cua-driver skills status` 提示某个代理的 skills 目录不存在（例如 `~/.agents/skills`、`~/.claude/skills`、`~/.gemini/config/skills`），先创建对应目录再重跑 `cua-driver skills install`。
 
+**推荐单入口精简（配合 `pro-computer` 使用时）**：装完官方 Skill 包后，建议再运行一次**不带 `--all`** 的卸载链接命令：
+
+```powershell
+# 只移除各代理目录的重复软链，保留本地官方 Skill 包副本（供按需查阅）
+cua-driver skills uninstall
+```
+
+这样做有两个好处：① 代理列表里只留 `pro-computer` 一个干净入口，避免每次触发同时读两份 Skill 浪费上下文；② 防止官方 `cua-driver` skill 绕过 `pro-computer` 的“必须由用户明确允许才能使用电脑”约束自行触发。本地副本仍在 `cua-driver skills path`，遇到复杂平台细则仍可按需查阅。
+
 ### macOS / Linux
 
 在当前桌面会话的终端中执行：
@@ -152,8 +161,9 @@ cua-driver call list_apps
 # 升级 cua-driver CLI
 cua-driver update --apply
 
-# 刷新本地官方 Skill 包与各代理软链
+# 刷新本地官方 Skill 包；若采用单入口方案，更新后顺手再跑一次 skills uninstall 清理重新建立的软链
 cua-driver skills update
+cua-driver skills uninstall
 
 # 查看本地官方 Skill 包路径（便于未加载官方 skill 时按需阅读）
 cua-driver skills path

@@ -34,22 +34,26 @@ description: 🖥️ 电脑桌面使用 / pro-computer / 使用电脑 / 操作�
 0. **先确认用户已明确要求或允许 AI 使用电脑**。没有明确授权时，绝不自行启动桌面控制；若任务确实必须操作桌面 GUI，说明原因和目标应用，等待用户明确同意后再动手。
 1. **再判断是否真的需要桌面 GUI**。即使用户允许使用电脑，凡是能通过 Shell、CLI、API 或直接读写文件完成的工作，仍一律不走桌面 GUI；纯网页任务交给 `pro-browser`，手机任务交给 `pro-mobile`。
 2. **确认桌面路线可用**。若当前会话已有 `cua-driver` MCP 工具，可直接按本 skill 的安全边界使用；否则默认走 `cua-driver` CLI 路线。
-3. **先查环境再操作**。走 CLI 路线前先检查 `cua-driver` 是否在 PATH 中、以及 `cua-driver status` 是否报告守护进程运行中。
+3. **一步探测就绪与目标**。走 CLI 路线时直接执行 `cua-driver call list_apps`，一步同时确认守护进程在线并获取目标应用 PID；仅在命令不存在、返回空或报错时，再运行 `cua-driver status` / `cua-driver doctor` 排查，避免每次开局重复四连自检。
 4. **未安装或未就绪时停下引导**。找不到 `cua-driver` 命令、守护进程未就绪、处于代理沙箱 / 隔离桌面会话无法看到真实桌面、缺少 macOS 辅助功能 / 录屏权限，或 `cua-driver doctor` 报告桌面不可达时，按 [安装与准备](./references/install.md) 告诉用户如何准备（并提醒安装后默认关闭匿名统计 `cua-driver telemetry disable`）；**不自行下载安装、不静默改写代理 MCP 配置、也不强行换用其他未授权的模拟键鼠脚本**。
 
 ## Cua Driver（CLI + Skill 模式）
 
-- **与官方 `cua-driver` skill 的分工**：
-  - 本 skill 不复制 `cua-driver` 的工具参数手册和平台细节，避免随上游版本漂移。
-  - 若环境中同时安装了官方 `cua-driver` skill：**显式触发要求、选路、前置拦截、后台优先与安全边界以本 skill 为准**；具体的 `cua-driver call` 用法、窗口 / 元素寻址、焦点处理与平台技巧以官方 skill 为准。
-  - 若当前会话未加载官方 `cua-driver` skill，但本机已安装 `cua-driver` CLI：先运行 `cua-driver skills path` 读取本地已安装的官方 skill 文档；若未安装官方 skill 包，则用 `cua-driver list-tools` 列出可用工具，并用 `cua-driver describe <tool>` 查看精确的 JSON 参数 schema，不凭记忆编造工具名或参数。
-- **调用方式**：
+- **与官方 `cua-driver` skill 的分工（按需查阅，不重读大文档）**：
+  - 本 skill 收录高频稳定的快捷调用约定，常规桌面任务直接按下方约定执行即可，不必每次重读官方几十 KB 的参考文档或反复跑 `list-tools`。
+  - 遇到拖拽、菜单、批处理、权限等特定主题时，优先按需调用 `cua-driver call get_guide '{"topic":"<topic>"}'`（可选 `overview`、`batching`、`drag`、`menus`、`permissions`）只拉取对应小节；查询未知工具参数用 `cua-driver describe <tool>`；确需查阅平台细则时，再用 `cua-driver skills path` 定位本地副本按需读取对应章节。
+  - 若环境中同时挂载了官方 `cua-driver` skill：**显式触发要求、选路、前置拦截、后台优先与安全边界以本 skill 为准**；具体调用语法与平台技巧以官方 skill 为准。
+- **快捷高效约定（省上下文、减调用次数）**：
+  - **窄读窗口树**：优先用 `get_window_state({pid, window_id, query:"..."})`（可配合 `max_elements` / `max_depth`）定向过滤，找不到再放宽，避免反复拉取全量树。
+  - **按 `element_token` 操作**：始终使用快照返回的 `<snapshot_id>:N` token，不用裸序号或盲猜坐标；仅在无障碍树缺失的画布或自绘区域才回落到像素坐标。
+  - **用 `run_steps` 合并动作与观察**：将已知的连续步骤（填多个输入框 + 点击 + 观察变化）合并进一次 `run_steps({steps:[...], observe:{}})` 调用（首错即停且只返差异，后面不再单独补读）；需要循环、条件分支或重试时改用一次 `run_script`。
+  - **增量复读**：再次读取同一窗口时传 `since:"latest"` 只拿变化行；只想截屏且保留旧 token 有效时传 `include_accessibility_tree:false`。
+  - **检查点核验**：在关键状态变化后和收尾前用 `verify_state` 或一次窄读确认结果，不每点一下就全量核验；不跨步或跨会话复用失效 token。
+  - **只关会话不关常驻服务**：任务结束调用 `end_session` 清理本次会话，**不要**对共享常驻守护进程运行 `cua-driver stop`。
+- **调用方式与后台优先**：
   - 纯 CLI 路线通过 `cua-driver call <tool> '<json>'`（无参数工具直接 `cua-driver call <tool>`）经由运行中的守护进程调用，避免常驻占用代理 MCP 上下文。
-  - 若 `cua-driver status` 提示守护进程未运行，或 `cua-driver call list_apps` 返回空 / 报错 / 长时间无响应，先用 `cua-driver doctor` 查看完整报告（注意：退出码为 0 不代表桌面完全就绪，需阅读全部 warning）。若报告处于隔离桌面句柄（例如 Windows 上 `thread_desktop` 不是 `Default` 且 `EnumWindows visible: 0 windows`）或无法弹出 UAC 注册自启，**不要**在代理沙箱或隔离桌面子进程中强行启动 `cua-driver serve` 或反复重试 `cua-driver call`；按 [安装与准备](./references/install.md) 引导用户在真实桌面会话的终端中启动守护进程后再继续。
-- **后台优先与先看后动**：
-  - 优先使用窗口级后台操作，保持用户当前工作窗口、鼠标和键盘焦点不被抢占。
-  - 部分应用、桌面级输入或特定 Linux 合成器只支持前台交互；确需激活窗口或切到前台操作时，执行前先告知用户会短暂影响其前台焦点。
-  - 每次操作前先读取最新应用 / 窗口状态，不跨步或跨会话复用旧坐标和旧元素索引；操作完成后再次读取界面状态核实结果，不凭记忆推断成功。
+  - 若 `cua-driver call list_apps` 报错、返回空或长时间无响应，先查 `cua-driver status` 与 `cua-driver doctor`（注意：退出码为 0 不代表桌面完全就绪，需阅读全部 warning）。若报告处于隔离桌面句柄（例如 Windows 上 `thread_desktop` 不是 `Default` 且 `EnumWindows visible: 0 windows`）或无法弹出 UAC 注册自启，**不要**在代理沙箱或隔离桌面子进程中强行启动 `cua-driver serve` 或反复重试 `cua-driver call`；按 [安装与准备](./references/install.md) 引导用户在真实桌面会话的终端中启动守护进程后再继续。
+  - 优先使用窗口级后台操作，保持用户当前工作窗口、鼠标和键盘焦点不被抢占。部分应用、桌面级输入或特定 Linux 合成器只支持前台交互；确需激活窗口或切到前台操作时，执行前先告知用户会短暂影响其前台焦点。
 
 ## 边界
 

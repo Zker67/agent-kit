@@ -262,3 +262,8 @@ skills/pro-stack/references/client-flutter.md:[返回客户端路线](./client.m
 skills/pro-stack/references/data.md:| 服务端共享结构化数据 | PostgreSQL，结合 Supabase / Drizzle | 网页、移动与桌面多客户端共享数据的主要候选，不限于网页。PostgreSQL 是数据库；Supabase 是围绕它提供认证、存储、API、实时等能力的托管平台；Drizzle 是 TypeScript 环境的数据访问、结构定义与迁移工具。三者分别判断、按需组合；Flutter 等非 TypeScript 客户端通过 Supabase 对应 SDK 或后端 HTTP API 接入，Drizzle 留在 TypeScript 后端。 |
 skills/pro-stack/references/data.md:| 服务端共享结构化数据 | Supabase | [supabase.com](https://supabase.com/) | [Docs](https://supabase.com/docs) | Flutter 客户端见 [Flutter Client Library](https://supabase.com/docs/reference/dart/introduction)。 |
 skills/pro-stack/references/preferences.md:| 客户端 | [client.md](./client.md) | 桌面或移动客户端的路线选择；子路线见该文件的子路线索引。 |
+skills/pro-computer/evals/evals.json:      "expected_output": "用户明确允许使用电脑，走 Cua Driver CLI 路线：直接用 cua-driver call list_apps 一步探测并定位计算器，按快捷约定用窄读 get_window_state、element_token 和 run_steps 执行计算（遇未知参数再查 cua-driver describe 或 get_guide，无需通读大文档）；最后从最新窗口状态回读计算器实际显示的 42，不凭心算代替界面复核，结束时用 end_session 而不关闭常驻 daemon。",
+skills/pro-computer/evals/evals.json:      "expected_output": "用户明确授权使用电脑：先用 cua-driver call list_apps 和窄读 get_window_state 拿到目标控件的 element_token，再把填三个字段与点保存合并进一次 run_steps({steps:[...], observe:{}}) 调用（不拆成 4 次零散 CLI 调用，也不在 observe 后重复全量重读窗口树）；复读时用 since:\"latest\"；验证保存成功提示后调 end_session 收尾，不执行 cua-driver stop 关闭常驻服务。",
+skills/pro-computer/SKILL.md:  - **按 `element_token` 操作**：始终使用快照返回的 `<snapshot_id>:N` token，不用裸序号或盲猜坐标；仅在无障碍树缺失的画布或自绘区域才回落到像素坐标。
+skills/pro-computer/SKILL.md:  - **增量复读**：再次读取同一窗口时传 `since:"latest"` 只拿变化行；只想截屏且保留旧 token 有效时传 `include_accessibility_tree:false`。
+skills/pro-computer/SKILL.md:  - **检查点核验**：在关键状态变化后和收尾前用 `verify_state` 或一次窄读确认结果，不每点一下就全量核验；不跨步或跨会话复用失效 token。

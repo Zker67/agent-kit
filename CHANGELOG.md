@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `pro-computer` 补充快捷高效约定与单入口精简建议：`SKILL.md` 新增一步 `call list_apps` 探测、窄读 `get_window_state`、`element_token` 操作、`run_steps(..., observe:{})` 合步、`run_script` 逻辑流、`since:"latest"` 增量复读、按需 `get_guide` / `describe` 查阅与 `end_session` 收尾（不 `stop` 共享守护进程）等高频约定，减少重复读大文档与多次 CLI 调用；`references/install.md` 推荐装完官方 Skill 包后用 `cua-driver skills uninstall`（不加 `--all`）移除重复代理软链并保留本地副本，避免双 Skill 占上下文或绕过显式触发约束；行为用例同步并增至 14 个。
+
 - `pro-computer` 补充实装排障与隐私默认项：`references/install.md` 在安装步骤默认加入关闭匿名统计（`cua-driver telemetry disable`，可选 `reset-id`）、补充 Factory Droid `~/.factory/settings.json` 中 `mcpAutonomyOverrides.cua-driver` 的清理说明，并新增「沙箱与隔离桌面排查」一节（说明 Windows 隔离桌面句柄导致 `EnumWindows visible: 0 windows`、`BitBlt` 失败、UAC 提权失败或 `call` 挂起时的根因与真实桌面终端启动守护进程步骤）；`SKILL.md` 与行为用例同步（evals 增至 13 个）。
 
 - `pro-computer` 收紧为显式触发：仅在用户明确要求或明确授权 AI 使用电脑（操作本机桌面软件、窗口或 GUI 界面）或点名 `pro-computer` / `cua-driver` 时触发，AI 不得自行使用电脑；即使任务客观上必须操作桌面 GUI 才能完成，未获用户明确同意前也不得自行触发或调用桌面驱动，须先说明情况并等待确认。补充触发/不触发说明、选路第 0 步授权核验与 2 个显式触发拦截用例（evals 增至 12 个），同步 skill README 与根 README。

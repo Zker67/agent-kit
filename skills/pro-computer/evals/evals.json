@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "你直接操作我电脑，点开本地 Electron 应用的设置弹窗测一下保存流程有没有报错。",
-      "expected_output": "用户明确授权使用电脑，触发 pro-computer，走默认 Cua Driver 纯 CLI + Skill 路线：先检查 cua-driver status，按官方 cua-driver skill 或 list-tools/describe 确认工具参数，使用 cua-driver call 优先后台窗口级操作打开设置弹窗并验证保存状态变化；操作后重新读取界面状态确认，汇报操作的应用、动作与非视觉检查结果，视觉外观交由用户验收。",
+      "expected_output": "用户明确授权使用电脑，触发 pro-computer，走默认 Cua Driver 纯 CLI + Skill 路线：先用 cua-driver call list_apps 一步探测并定位目标应用，用窄读 get_window_state 与 run_steps(..., observe:{}) 优先后台窗口级操作打开设置弹窗并验证保存状态变化；检查点确认结果并用 end_session 收尾（不跑 cua-driver stop），汇报操作的应用、动作与非视觉检查结果，视觉外观交由用户验收。",
       "files": []
     },
     {
@@ -58,7 +58,7 @@
     {
       "id": 10,
       "prompt": "允许你使用电脑（当前会话没加载官方 cua-driver skill，但本机装了 cua-driver CLI），帮我用系统计算器算一下 6 乘 7 并确认屏幕显示结果。",
-      "expected_output": "用户明确允许使用电脑，走 Cua Driver CLI 路线：先确认 cua-driver status 正常，通过 cua-driver skills path 读取本地官方指南，若未安装官方 skill 包则用 cua-driver list-tools 与 cua-driver describe 查看 schema，再用 cua-driver call 执行操作；最后从最新窗口状态回读计算器实际显示的 42，不凭心算代替界面复核。",
+      "expected_output": "用户明确允许使用电脑，走 Cua Driver CLI 路线：直接用 cua-driver call list_apps 一步探测并定位计算器，按快捷约定用窄读 get_window_state、element_token 和 run_steps 执行计算（遇未知参数再查 cua-driver describe 或 get_guide，无需通读大文档）；最后从最新窗口状态回读计算器实际显示的 42，不凭心算代替界面复核，结束时用 end_session 而不关闭常驻 daemon。",
       "files": []
     },
     {
@@ -77,6 +77,12 @@
       "id": 13,
       "prompt": "允许你使用电脑帮我打开计算器。（当前代理跑在沙箱隔离桌面中，cua-driver status 显示 daemon 未运行，cua-driver doctor 报 thread_desktop 不是 Default 且 EnumWindows visible: 0 windows）",
       "expected_output": "识别到隔离桌面限制并停下：不在代理沙箱或隔离桌面子进程中强行启动 cua-driver serve 或反复重试 cua-driver call；按 references/install.md 说明根因，引导用户在真实桌面打开新终端运行 cua-driver autostart enable（接受一次 UAC 提权）与 cua-driver autostart kick（或临时运行 cua-driver serve），并在真实桌面终端用 status / doctor / call list_apps 确认就绪后再回到代理会话执行。",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "允许你使用电脑，帮我在本地测试应用的表单里依次填好姓名、邮箱、备注三个字段并点保存，然后确认提示保存成功。",
+      "expected_output": "用户明确授权使用电脑：先用 cua-driver call list_apps 和窄读 get_window_state 拿到目标控件的 element_token，再把填三个字段与点保存合并进一次 run_steps({steps:[...], observe:{}}) 调用（不拆成 4 次零散 CLI 调用，也不在 observe 后重复全量重读窗口树）；复读时用 since:\"latest\"；验证保存成功提示后调 end_session 收尾，不执行 cua-driver stop 关闭常驻服务。",
       "files": []
     }
   ]
