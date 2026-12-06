@@ -23,13 +23,16 @@
 irm https://cua.ai/driver/install.ps1 | iex
 ```
 
-重开一个新 PowerShell（已打开的终端不会自动获得新的 PATH），挂载并检查官方 Skill 包：
+重开一个新 PowerShell（已打开的终端不会自动获得新的 PATH），关闭默认匿名统计并挂载官方 Skill 包：
 
 ```powershell
-# 2. 拉取版本化 Skill 包并软链到本机已检测到的代理目录
+# 2. 关闭默认开启的匿名统计（可选：再执行 cua-driver telemetry reset-id 清除本机安装 ID）
+cua-driver telemetry disable
+
+# 3. 拉取版本化 Skill 包并软链到本机已检测到的代理目录
 cua-driver skills install
 
-# 3. 检查 Skill 挂载状态
+# 4. 检查 Skill 挂载状态
 cua-driver skills status
 ```
 
@@ -54,9 +57,10 @@ cua-driver permissions grant
 cua-driver permissions status
 ```
 
-打开新终端后挂载官方 Skill 包：
+打开新终端后关闭默认匿名统计并挂载官方 Skill 包：
 
 ```bash
+cua-driver telemetry disable
 cua-driver skills install
 cua-driver skills status
 ```
@@ -72,7 +76,7 @@ cua-driver skills status
 | Claude Code | 运行 `claude mcp remove cua-driver` |
 | Codex | 运行 `codex mcp remove cua-driver`，或从 `~/.codex/config.toml` 移除 `cua-driver` MCP 项 |
 | Cursor | 从 `~/.cursor/mcp.json`（及项目 `.cursor/mcp.json` 若有）删除 `cua-driver` 节点 |
-| Factory Droid | 从 `~/.factory/mcp.json` 删除 `cua-driver` 节点 |
+| Factory Droid | 从 `~/.factory/mcp.json` 删除 `cua-driver` 节点；同时从 `~/.factory/settings.json` 删除 `mcpAutonomyOverrides` 下的 `cua-driver` 节点 |
 | 其他代理 | 检查对应宿主 MCP 配置文件，若存在 `cua-driver` 条目则删除 |
 
 ---
@@ -117,6 +121,26 @@ cua-driver call list_apps
 ```
 
 `cua-driver doctor` 无阻塞报错，且 `cua-driver call list_apps` 返回当前桌面上的已知应用，即说明准备完成。重启一次你的 AI 代理，让新挂载的 Skill 生效。
+
+---
+
+## 沙箱与隔离桌面排查
+
+在部分代理或终端沙箱（例如运行在独立桌面句柄下的子进程）中运行 `cua-driver` 时，常见以下现象：
+
+- `cua-driver doctor` 输出 `interactive session` warning：例如 Windows 上 `thread_desktop` 不是 `Default`（而是类似 `exebox-...` 的隔离桌面句柄），且 `EnumWindows visible: 0 windows`。
+- 屏幕检测报 `BitBlt failed: 句柄无效`；`cua-driver autostart enable` 因无法弹出 UAC 提权而失败；守护进程未运行时执行 `cua-driver call` 长时间挂起。
+
+**根因**：Cua Driver 的开机自启注册（Windows 需一次 UAC 提权）和守护进程必须运行在用户的**真实交互桌面会话**（Windows `Default` 桌面 / macOS 图形登录会话 / Linux 桌面会话）中；在沙箱或隔离桌面子进程里启动的进程看不到真实桌面窗口，也无法接收 UAC 确认。
+
+**处理步骤**：
+
+1. **停手，不要在隔离会话硬跑**：不要在代理沙箱或隔离桌面子进程里强行执行 `cua-driver serve`，也不要在 `cua-driver status` 为未运行时反复重试 `cua-driver call`。
+2. **在真实桌面终端启动守护进程**：由用户在自己的真实桌面打开新终端，执行：
+   - 推荐后台常驻：`cua-driver autostart enable`（Windows 会弹一次 UAC，点允许；之后每次登录在真实 `Default` 桌面静默启动）→ `cua-driver autostart kick`。
+   - 或临时测试：在真实桌面终端运行 `cua-driver serve`。
+3. **在真实桌面终端复核就绪**：依次运行 `cua-driver status`、`cua-driver doctor`（确认 `EnumWindows` 可见正常桌面窗口）与 `cua-driver call list_apps`（确认返回真实应用列表）。
+4. **回到代理会话调用**：守护进程在真实桌面常驻后，代理会话通过 `cua-driver call` 连接运行中的守护进程即可；若代理自身的命令沙箱阻止访问本地命名管道或 socket，按宿主权限规则放行该命令，或改在非隔离终端执行。
 
 ---
 

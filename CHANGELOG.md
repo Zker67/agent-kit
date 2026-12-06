@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `pro-computer` 补充实装排障与隐私默认项：`references/install.md` 在安装步骤默认加入关闭匿名统计（`cua-driver telemetry disable`，可选 `reset-id`）、补充 Factory Droid `~/.factory/settings.json` 中 `mcpAutonomyOverrides.cua-driver` 的清理说明，并新增「沙箱与隔离桌面排查」一节（说明 Windows 隔离桌面句柄导致 `EnumWindows visible: 0 windows`、`BitBlt` 失败、UAC 提权失败或 `call` 挂起时的根因与真实桌面终端启动守护进程步骤）；`SKILL.md` 与行为用例同步（evals 增至 13 个）。
+
 - `pro-computer` 收紧为显式触发：仅在用户明确要求或明确授权 AI 使用电脑（操作本机桌面软件、窗口或 GUI 界面）或点名 `pro-computer` / `cua-driver` 时触发，AI 不得自行使用电脑；即使任务客观上必须操作桌面 GUI 才能完成，未获用户明确同意前也不得自行触发或调用桌面驱动，须先说明情况并等待确认。补充触发/不触发说明、选路第 0 步授权核验与 2 个显式触发拦截用例（evals 增至 12 个），同步 skill README 与根 README。
 
 - 新增 `pro-computer`：agent 需要操作本机桌面软件、窗口或 GUI 界面时触发并选路。先拦截适合 Shell / CLI / API、网页（`pro-browser`）或手机（`pro-mobile`）路线的任务；确需桌面 GUI 时默认走 Cua Driver 纯 CLI + Skill 路线（`cua-driver call`，不挂常驻 MCP），并兼容会话已挂载的 `cua-driver` MCP 工具。与官方 `cua-driver` skill 共存时以本 skill 界定选路与安全边界、以官方 skill 或 `cua-driver list-tools` / `describe` 提供调用参数；边界覆盖后台优先、对外写入授权、UAC / macOS 安全弹窗交由用户亲自处理、禁止开启 `unrestricted`、隐私截图落盘确认与用户视觉验收。附带跨平台安装准备指南（含 Windows PowerShell 独立安装、清理自动写入 MCP、守护进程常驻与 `status` / `doctor` / `call list_apps` 验证）与 10 个行为用例；根 README 的外部工具表、使用流程、开发栈、Skill 清单、目录结构以及 `install-skills.sh` / `.ps1` 的外部配套提醒同步，skill 数量从 17 更新为 18。

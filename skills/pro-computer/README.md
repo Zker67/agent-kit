@@ -9,7 +9,7 @@
 | 入口 | 内容 |
 |---|---|
 | [SKILL.md](./SKILL.md) | 显式触发规则、选路与前置拦截、Cua Driver CLI + Skill 协作规则与桌面安全边界。 |
-| [安装与准备](./references/install.md) | Windows / macOS / Linux 纯 CLI + Skill 安装、清理自动写入的 MCP、守护进程常驻、验证与升级。 |
+| [安装与准备](./references/install.md) | Windows / macOS / Linux 纯 CLI + Skill 安装、关闭默认匿名统计、清理自动写入的 MCP、守护进程常驻、沙箱 / 隔离桌面排查、验证与升级。 |
 | [行为用例](./evals/evals.json) | 显式触发拦截、非 GUI 前置拦截、未安装引导、后台优先、安全授权与系统安全弹窗的行为用例。 |
 
 ## 使用

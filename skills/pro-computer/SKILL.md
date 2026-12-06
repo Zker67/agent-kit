@@ -35,7 +35,7 @@ description: 🖥️ 电脑桌面使用 / pro-computer / 使用电脑 / 操作�
 1. **再判断是否真的需要桌面 GUI**。即使用户允许使用电脑，凡是能通过 Shell、CLI、API 或直接读写文件完成的工作，仍一律不走桌面 GUI；纯网页任务交给 `pro-browser`，手机任务交给 `pro-mobile`。
 2. **确认桌面路线可用**。若当前会话已有 `cua-driver` MCP 工具，可直接按本 skill 的安全边界使用；否则默认走 `cua-driver` CLI 路线。
 3. **先查环境再操作**。走 CLI 路线前先检查 `cua-driver` 是否在 PATH 中、以及 `cua-driver status` 是否报告守护进程运行中。
-4. **未安装或未就绪时停下引导**。找不到 `cua-driver` 命令、守护进程未就绪、缺少 macOS 辅助功能 / 录屏权限，或 `cua-driver doctor` 报告桌面不可达时，按 [安装与准备](./references/install.md) 告诉用户如何准备；**不自行下载安装、不静默改写代理 MCP 配置、也不强行换用其他未授权的模拟键鼠脚本**。
+4. **未安装或未就绪时停下引导**。找不到 `cua-driver` 命令、守护进程未就绪、处于代理沙箱 / 隔离桌面会话无法看到真实桌面、缺少 macOS 辅助功能 / 录屏权限，或 `cua-driver doctor` 报告桌面不可达时，按 [安装与准备](./references/install.md) 告诉用户如何准备（并提醒安装后默认关闭匿名统计 `cua-driver telemetry disable`）；**不自行下载安装、不静默改写代理 MCP 配置、也不强行换用其他未授权的模拟键鼠脚本**。
 
 ## Cua Driver（CLI + Skill 模式）
 
@@ -45,7 +45,7 @@ description: 🖥️ 电脑桌面使用 / pro-computer / 使用电脑 / 操作�
   - 若当前会话未加载官方 `cua-driver` skill，但本机已安装 `cua-driver` CLI：先运行 `cua-driver skills path` 读取本地已安装的官方 skill 文档；若未安装官方 skill 包，则用 `cua-driver list-tools` 列出可用工具，并用 `cua-driver describe <tool>` 查看精确的 JSON 参数 schema，不凭记忆编造工具名或参数。
 - **调用方式**：
   - 纯 CLI 路线通过 `cua-driver call <tool> '<json>'`（无参数工具直接 `cua-driver call <tool>`）经由运行中的守护进程调用，避免常驻占用代理 MCP 上下文。
-  - 若 `cua-driver status` 提示守护进程未运行，或 `cua-driver call list_apps` 返回空 / 报错，先用 `cua-driver doctor` 查看完整报告（注意：退出码为 0 不代表桌面完全就绪，需阅读全部 warning），再按 [安装与准备](./references/install.md) 引导用户启动或修复。
+  - 若 `cua-driver status` 提示守护进程未运行，或 `cua-driver call list_apps` 返回空 / 报错 / 长时间无响应，先用 `cua-driver doctor` 查看完整报告（注意：退出码为 0 不代表桌面完全就绪，需阅读全部 warning）。若报告处于隔离桌面句柄（例如 Windows 上 `thread_desktop` 不是 `Default` 且 `EnumWindows visible: 0 windows`）或无法弹出 UAC 注册自启，**不要**在代理沙箱或隔离桌面子进程中强行启动 `cua-driver serve` 或反复重试 `cua-driver call`；按 [安装与准备](./references/install.md) 引导用户在真实桌面会话的终端中启动守护进程后再继续。
 - **后台优先与先看后动**：
   - 优先使用窗口级后台操作，保持用户当前工作窗口、鼠标和键盘焦点不被抢占。
   - 部分应用、桌面级输入或特定 Linux 合成器只支持前台交互；确需激活窗口或切到前台操作时，执行前先告知用户会短暂影响其前台焦点。
