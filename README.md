@@ -203,7 +203,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 | Skill | 用途 |
 |---|---|
 | [`pro-browser`](./skills/pro-browser/README.md) | agent 需要使用浏览器时触发并选路：默认使用 Ego 浏览器（支持多页/多任务并行只读与批处理），仅在用户明确要求时使用宿主内置浏览器；安装步骤单独说明。 |
-| [`pro-computer`](./skills/pro-computer/README.md) | agent 需要操作本机桌面软件、窗口或 GUI 界面时触发并选路：先拦截适合 Shell / CLI / API、浏览器或手机路线的任务，确需桌面 GUI 时默认走 Cua Driver 纯 CLI + Skill 路线（`cua-driver call`，不挂常驻 MCP），优先后台操作并守住桌面安全边界；安装步骤单独说明。 |
+| [`pro-computer`](./skills/pro-computer/README.md) | 仅在用户明确要求或明确授权 AI 使用电脑（操作本机桌面软件、窗口或 GUI 界面）时触发，AI 不得自行使用电脑（即使任务必须操作桌面也须先征得明确同意）；触发后先拦截适合 Shell / CLI / API、浏览器或手机路线的任务，确需桌面 GUI 时默认走 Cua Driver 纯 CLI + Skill 路线（`cua-driver call`，不挂常驻 MCP），优先后台操作并守住桌面安全边界；安装步骤单独说明。 |
 | `pro-copy` | 搜索同类项目、借鉴成熟开源实现。 |
 | `pro-exp` | 将解法沉淀为 `.exp/` 经验文档。 |
 | `pro-explain` | 基于源码证据，按调用链、数据流或错误链面向初学者做只读解释。 |

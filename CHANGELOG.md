@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `pro-computer` 收紧为显式触发：仅在用户明确要求或明确授权 AI 使用电脑（操作本机桌面软件、窗口或 GUI 界面）或点名 `pro-computer` / `cua-driver` 时触发，AI 不得自行使用电脑；即使任务客观上必须操作桌面 GUI 才能完成，未获用户明确同意前也不得自行触发或调用桌面驱动，须先说明情况并等待确认。补充触发/不触发说明、选路第 0 步授权核验与 2 个显式触发拦截用例（evals 增至 12 个），同步 skill README 与根 README。
+
 - 新增 `pro-computer`：agent 需要操作本机桌面软件、窗口或 GUI 界面时触发并选路。先拦截适合 Shell / CLI / API、网页（`pro-browser`）或手机（`pro-mobile`）路线的任务；确需桌面 GUI 时默认走 Cua Driver 纯 CLI + Skill 路线（`cua-driver call`，不挂常驻 MCP），并兼容会话已挂载的 `cua-driver` MCP 工具。与官方 `cua-driver` skill 共存时以本 skill 界定选路与安全边界、以官方 skill 或 `cua-driver list-tools` / `describe` 提供调用参数；边界覆盖后台优先、对外写入授权、UAC / macOS 安全弹窗交由用户亲自处理、禁止开启 `unrestricted`、隐私截图落盘确认与用户视觉验收。附带跨平台安装准备指南（含 Windows PowerShell 独立安装、清理自动写入 MCP、守护进程常驻与 `status` / `doctor` / `call list_apps` 验证）与 10 个行为用例；根 README 的外部工具表、使用流程、开发栈、Skill 清单、目录结构以及 `install-skills.sh` / `.ps1` 的外部配套提醒同步，skill 数量从 17 更新为 18。
 
 - `pro-browser` 调整选路与补充并行策略：需要浏览器时默认使用 Ego 浏览器（涵盖本地页面预览、外部公开交互页、需要登录或权限的页面与批量采集），宿主内置浏览器改为仅在用户明确要求时使用；补充 Ego 并行与批处理策略（多页只读在同一 TaskSpace 内适度并发、同源批量读取优先并发 `page.fetch()`、多 subagent 各自隔离 `TaskSpace`，对外写入与登录/验证码流程禁止并发）以及与官方 `ego-browser` skill 共存时的边界优先级；evals 增至 10 个，根 README 与 skill README 同步。
