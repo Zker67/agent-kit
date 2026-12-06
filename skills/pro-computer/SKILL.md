@@ -44,16 +44,17 @@ description: 🖥️ 电脑桌面使用 / pro-computer / 使用电脑 / 操作�
   - 遇到拖拽、菜单、批处理、权限等特定主题时，优先按需调用 `cua-driver call get_guide '{"topic":"<topic>"}'`（可选 `overview`、`batching`、`drag`、`menus`、`permissions`）只拉取对应小节；查询未知工具参数用 `cua-driver describe <tool>`；确需查阅平台细则时，再用 `cua-driver skills path` 定位本地副本按需读取对应章节。
   - 若环境中同时挂载了官方 `cua-driver` skill：**显式触发要求、选路、前置拦截、后台优先与安全边界以本 skill 为准**；具体调用语法与平台技巧以官方 skill 为准。
 - **快捷高效约定（省上下文、减调用次数）**：
-  - **窄读窗口树**：优先用 `get_window_state({pid, window_id, query:"..."})`（可配合 `max_elements` / `max_depth`）定向过滤，找不到再放宽，避免反复拉取全量树。
-  - **按 `element_token` 操作**：始终使用快照返回的 `<snapshot_id>:N` token，不用裸序号或盲猜坐标；仅在无障碍树缺失的画布或自绘区域才回落到像素坐标。
+  - **聚焦核心工具集**：日常桌面操作优先围绕核心工具展开（`list_apps`、`list_windows`、`get_window_state`、`click`、`set_value`、`type_text`、`press_key`、`hotkey`、`scroll`、`verify_state`、`run_steps`、`run_script`），不必每次先跑 `list-tools` 遍历全部 50+ 工具。
+  - **按需裁剪树与图**：优先用 `get_window_state({pid, window_id, query:"..."})`（可配合 `max_elements` / `max_depth`）窄读窗口树，找不到再放宽；只需刷新 `element_token` 而不看画面时传 `include_screenshot:false`；只需截屏且保留旧 token 有效时传 `include_accessibility_tree:false`。
+  - **按 `element_token` 与 `set_value` 优先**：始终使用快照返回的 `<snapshot_id>:N` token，不用裸序号或盲猜坐标；后台输入框填值优先用无障碍 `set_value`（比逐字击键更稳且不依赖焦点），仅在无障碍树缺失的画布或自绘区域才回落到像素坐标。
   - **用 `run_steps` 合并动作与观察**：将已知的连续步骤（填多个输入框 + 点击 + 观察变化）合并进一次 `run_steps({steps:[...], observe:{}})` 调用（首错即停且只返差异，后面不再单独补读）；需要循环、条件分支或重试时改用一次 `run_script`。
-  - **增量复读**：再次读取同一窗口时传 `since:"latest"` 只拿变化行；只想截屏且保留旧 token 有效时传 `include_accessibility_tree:false`。
+  - **增量复读**：再次读取同一窗口时传 `since:"latest"` 只拿变化行，避免反复拉取整棵树。
   - **检查点核验**：在关键状态变化后和收尾前用 `verify_state` 或一次窄读确认结果，不每点一下就全量核验；不跨步或跨会话复用失效 token。
   - **只关会话不关常驻服务**：任务结束调用 `end_session` 清理本次会话，**不要**对共享常驻守护进程运行 `cua-driver stop`。
 - **调用方式与后台优先**：
   - 纯 CLI 路线通过 `cua-driver call <tool> '<json>'`（无参数工具直接 `cua-driver call <tool>`）经由运行中的守护进程调用，避免常驻占用代理 MCP 上下文。
   - 若 `cua-driver call list_apps` 报错、返回空或长时间无响应，先查 `cua-driver status` 与 `cua-driver doctor`（注意：退出码为 0 不代表桌面完全就绪，需阅读全部 warning）。若报告处于隔离桌面句柄（例如 Windows 上 `thread_desktop` 不是 `Default` 且 `EnumWindows visible: 0 windows`）或无法弹出 UAC 注册自启，**不要**在代理沙箱或隔离桌面子进程中强行启动 `cua-driver serve` 或反复重试 `cua-driver call`；按 [安装与准备](./references/install.md) 引导用户在真实桌面会话的终端中启动守护进程后再继续。
-  - 优先使用窗口级后台操作，保持用户当前工作窗口、鼠标和键盘焦点不被抢占。部分应用、桌面级输入或特定 Linux 合成器只支持前台交互；确需激活窗口或切到前台操作时，执行前先告知用户会短暂影响其前台焦点。
+  - 优先使用窗口级后台操作，保持用户当前工作窗口、鼠标和键盘焦点不被抢占。目标应用已打开时直接用 `list_apps` / `list_windows` 定位，不重复调用 `launch_app`；注意 `launch_app` 与 `invoke_menu` 在部分平台上可能把窗口拉到前台。部分应用、桌面级输入或特定 Linux 合成器只支持前台交互；确需激活窗口或切到前台操作时，执行前先告知用户会短暂影响其前台焦点。
 
 ## 边界
 

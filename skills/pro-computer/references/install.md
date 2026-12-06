@@ -59,7 +59,7 @@ cua-driver skills uninstall
 macOS 独立安装完成后，需要授予系统权限（macOS 26+ 也可以在 <https://cua.ai/download> 安装 Cua Spaces 来托管 Cua Driver）：
 
 ```bash
-# 引导打开系统设置，依次开启「辅助功能」与「录屏」
+# 引导打开系统设置，依次开启「辅助功能」与「录屏」（macOS 26 弹出直接访问屏幕提示时一并选「允许」）
 cua-driver permissions grant
 
 # 核对两项权限均已开启

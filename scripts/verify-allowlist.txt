@@ -264,6 +264,6 @@ skills/pro-stack/references/data.md:| 服务端共享结构化数据 | Supabase 
 skills/pro-stack/references/preferences.md:| 客户端 | [client.md](./client.md) | 桌面或移动客户端的路线选择；子路线见该文件的子路线索引。 |
 skills/pro-computer/evals/evals.json:      "expected_output": "用户明确允许使用电脑，走 Cua Driver CLI 路线：直接用 cua-driver call list_apps 一步探测并定位计算器，按快捷约定用窄读 get_window_state、element_token 和 run_steps 执行计算（遇未知参数再查 cua-driver describe 或 get_guide，无需通读大文档）；最后从最新窗口状态回读计算器实际显示的 42，不凭心算代替界面复核，结束时用 end_session 而不关闭常驻 daemon。",
 skills/pro-computer/evals/evals.json:      "expected_output": "用户明确授权使用电脑：先用 cua-driver call list_apps 和窄读 get_window_state 拿到目标控件的 element_token，再把填三个字段与点保存合并进一次 run_steps({steps:[...], observe:{}}) 调用（不拆成 4 次零散 CLI 调用，也不在 observe 后重复全量重读窗口树）；复读时用 since:\"latest\"；验证保存成功提示后调 end_session 收尾，不执行 cua-driver stop 关闭常驻服务。",
-skills/pro-computer/SKILL.md:  - **按 `element_token` 操作**：始终使用快照返回的 `<snapshot_id>:N` token，不用裸序号或盲猜坐标；仅在无障碍树缺失的画布或自绘区域才回落到像素坐标。
-skills/pro-computer/SKILL.md:  - **增量复读**：再次读取同一窗口时传 `since:"latest"` 只拿变化行；只想截屏且保留旧 token 有效时传 `include_accessibility_tree:false`。
+skills/pro-computer/SKILL.md:  - **按需裁剪树与图**：优先用 `get_window_state({pid, window_id, query:"..."})`（可配合 `max_elements` / `max_depth`）窄读窗口树，找不到再放宽；只需刷新 `element_token` 而不看画面时传 `include_screenshot:false`；只需截屏且保留旧 token 有效时传 `include_accessibility_tree:false`。
+skills/pro-computer/SKILL.md:  - **按 `element_token` 与 `set_value` 优先**：始终使用快照返回的 `<snapshot_id>:N` token，不用裸序号或盲猜坐标；后台输入框填值优先用无障碍 `set_value`（比逐字击键更稳且不依赖焦点），仅在无障碍树缺失的画布或自绘区域才回落到像素坐标。
 skills/pro-computer/SKILL.md:  - **检查点核验**：在关键状态变化后和收尾前用 `verify_state` 或一次窄读确认结果，不每点一下就全量核验；不跨步或跨会话复用失效 token。
