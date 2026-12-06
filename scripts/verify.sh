@@ -178,29 +178,40 @@ check_links() {
 
 # --- 5. Skill frontmatter ----------------------------------------------------
 check_frontmatter() {
-  local bad=0 problems
+  local bad=0 problems max_desc_chars=250
   # 同样合并为单次 awk：只看每个 SKILL.md 的前 10 行，在文件切换与结尾处统一判定。
+  # 在 LC_ALL=C 下剥离 UTF-8 续字节（0x80-0xBF）统计 Unicode 字符数，跨 macOS/Linux/Git Bash 一致。
   problems="$(
     find skills -mindepth 2 -maxdepth 2 -name SKILL.md -print0 \
-      | xargs -0 awk '
+      | LC_ALL=C xargs -0 awk -v max_len="$max_desc_chars" '
         FNR == 1 {
           if (NR > 1) emit(prev)
-          prev = FILENAME; has_name = 0; has_desc = 0; declared = ""
+          prev = FILENAME; has_name = 0; has_desc = 0; declared = ""; desc = ""
         }
         FNR <= 10 {
           line = $0; sub(/\r$/, "", line)
           if (line ~ /^name:/ && !has_name) {
             has_name = 1; declared = line; sub(/^name:[[:space:]]*/, "", declared)
           }
-          if (line ~ /^description:/) has_desc = 1
+          if (line ~ /^description:/ && !has_desc) {
+            has_desc = 1; desc = line; sub(/^description:[[:space:]]*/, "", desc)
+            gsub(/^["'\'']|["'\'']$/, "", desc)
+          }
         }
         END { if (NR > 0) emit(prev) }
-        function emit(f,   dir, base) {
+        function utf8_len(s,   tmp) {
+          tmp = s
+          gsub(/[\200-\277]/, "", tmp)
+          return length(tmp)
+        }
+        function emit(f,   dir, base, dlen) {
           dir = f; sub(/\/SKILL\.md$/, "", dir)
           base = dir; sub(/^.*\//, "", base)
           if (!has_name) { printf "      缺少 name: %s\n", f; return }
           if (!has_desc) { printf "      缺少 description: %s\n", f; return }
           if (declared != base) printf "      name 与目录名不符: %s (name: %s)\n", f, declared
+          dlen = utf8_len(desc)
+          if (dlen > max_len) printf "      description 过长: %s (%d 字符 > %d)\n", f, dlen, max_len
         }
       '
   )"
@@ -211,7 +222,7 @@ check_frontmatter() {
   fi
 
   if [ "$bad" -eq 0 ]; then
-    pass "Skill frontmatter：全部合规"
+    pass "Skill frontmatter：全部合规（description <= ${max_desc_chars} 字符）"
   else
     fail "Skill frontmatter：$bad 处问题"
   fi

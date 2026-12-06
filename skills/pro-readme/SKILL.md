@@ -1,6 +1,6 @@
 ---
 name: pro-readme
-description: 📚 README 生成 / README 重写 / 美化 README / 标准 README / README 配 hero 图 / 统一仓库 README 家族风。用于为 GitHub 仓库生成或重写面向人类读者的 README，可采用 zker67 polished family style：居中标题块、slogan、tagline、6-badge matrix、可选的 80% hero 图（优先用真实截图）、表格化核心章节、大白话文案、仓库内文件处处加链接、面向 AI 的 AGENTS.md 交接提示和可选提交信息草案；不处理版本控制发布动作。
+description: 📚 README 生成 / README 重写 / 美化 README / 标准 README / README 配 hero 图 / 统一仓库 README 家族风。用于为 GitHub 仓库生成或重写面向人类读者的 README，可采用 zker67 polished family style（大白话、表格化、可选 hero 图、仓库文件链接、AGENTS.md 交接与可选提交信息草案）；不处理 Git 发布动作。
 ---
 
 # Pro README

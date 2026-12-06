@@ -1,6 +1,6 @@
 ---
 name: pro-computer
-description: 🖥️ 电脑桌面使用 / pro-computer / 使用电脑 / 操作电脑桌面软件。仅在用户明确要求或明确授权 AI 使用电脑（操作本机桌面软件、窗口或 GUI 界面）或点名 pro-computer / cua-driver 时触发，AI 不得自行判断该触发；即使某个任务必须操作桌面 GUI 才能完成，只要用户未明确允许 AI 使用电脑，也不得自行触发或动手操作桌面，应先告知需要操作桌面并请用户明确授权。触发后先做前置拦截与选路：能用 Shell / CLI / API / 文件读写解决的不用桌面 GUI；网页与前端预览交给 pro-browser；手机与模拟器交给 pro-mobile；确需桌面 GUI 时默认使用 Cua Driver 的纯 CLI + Skill 路线（`cua-driver call`，不挂常驻 MCP）；若当前会话已显式挂载 cua-driver MCP 工具也可直接使用。只负责显式触发约束、选路、CLI/Skill 协作、后台优先与安全边界，不复制 cua-driver 操作手册；安装、清理自动写入的 MCP、开启系统权限与守护进程属于 Skill 之外的准备工作，只说明步骤，不自行安装。
+description: 🖥️ 电脑桌面使用 / pro-computer / 使用电脑 / 操作电脑桌面软件。仅在用户明确要求或明确授权 AI 使用电脑，或点名 pro-computer / cua-driver 时触发，AI 不得自行触发或动手操作桌面（即使任务必须操作 GUI，也须先请用户明确授权）。触发后先拦截可走 Shell/CLI/API、pro-browser、pro-mobile 的任务，确需桌面 GUI 时默认走 Cua Driver CLI + Skill 路线，只说明安装步骤，不自行安装。
 ---
 
 # Pro Computer

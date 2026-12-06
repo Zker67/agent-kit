@@ -1,6 +1,6 @@
 ---
 name: pro-mobile
-description: 📱 手机使用。agent 需要操作手机、模拟器或移动 App 时触发，无论用户是否提到手机：在真机或模拟器上运行和调试自己的 App、点击与输入、截图、读取界面元素、看日志和崩溃、在手机浏览器里看本地页面、替用户在手机上查看信息或发消息等。先选路线：替用户在其私人真机上办事（非开发）时，会话已有 Pinky 的 `phone_*` 工具就优先用 Pinky（确认步骤和敏感 App 屏蔽由 Pinky 强制执行），没有时可推荐安装；Windows / Linux 上操作 iPhone 真机只能用 Pinky。开发调试时，Android 优先用 Google 官方 Android CLI（`android` 命令），本机没有时建议安装到本机，使用时把官方 android-cli skill 装到当前项目（不用 android init 做全局安装）；iOS 用 mobile-mcp，项目已配置时直接使用，未配置时推荐项目级安装同版本的 mobile-mcp 与 mobile-automation skill；adb / xcrun simctl 命令是降级路线，用于用户不想安装或只需 adb 独有能力的场景。USB 调试与无线调试是同一条真机路线，连接方法按需读取。只是网页响应式预览时交给浏览器，不触发本 skill。
+description: 📱 手机使用。agent 需要操作手机、模拟器或移动 App 时触发（无论用户是否提到手机）：运行调试 App、点击输入、截图、读界面、看日志崩溃、手机浏览器看本地页、替用户在真机上查信息或发消息等。按场景选路（私人真机办事优先 Pinky，Android 开发优先 Android CLI，iOS 用 mobile-mcp，adb / simctl 降级）并守住安全边界。仅做网页响应式预览时交给浏览器，不触发。
 ---
 
 # Pro Mobile
