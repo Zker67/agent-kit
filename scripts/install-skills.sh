@@ -97,4 +97,5 @@ printf '%s  - context7 MCP:        https://github.com/upstash/context7\n' "$pref
 printf '%s  - fast-context MCP:    https://github.com/SammySnake-d/fast-context-mcp\n' "$prefix"
 printf '%s  - smart-search CLI:    https://github.com/konbakuyomu/smartsearch\n' "$prefix"
 printf '%s  - modern-web-guidance: https://github.com/GoogleChrome/modern-web-guidance （前端/Web 外部 Skill，需 Node 22+）\n' "$prefix"
+printf '%s  - cua-driver CLI:      https://github.com/trycua/cua （桌面 GUI 驱动，配合 pro-computer，推荐纯 CLI + Skill）\n' "$prefix"
 printf '%s  详情与安装方式见 README.md#外部工具。\n' "$prefix"

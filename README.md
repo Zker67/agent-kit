@@ -4,12 +4,12 @@
 
 **面向多种 coding agent 的环境配置指南与可安装 skill 资产包**
 
-`9 类 coding environments` · `17 个 skills` · `可复制配置资产` · `内置项目文档骨架`
+`9 类 coding environments` · `18 个 skills` · `可复制配置资产` · `内置项目文档骨架`
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)
 [![Stack](https://img.shields.io/badge/stack-Markdown%20%2B%20Shell-000000?style=flat-square)](#开发栈)
 [![Install](https://img.shields.io/badge/install-copy%20skills-orange?style=flat-square)](#启动)
-[![Skills](https://img.shields.io/badge/skills-17-brightgreen?style=flat-square)](#skill-清单)
+[![Skills](https://img.shields.io/badge/skills-18-brightgreen?style=flat-square)](#skill-清单)
 [![MCP](https://img.shields.io/badge/mcp-optional%20routes-yellow?style=flat-square)](#外部工具)
 [![Status](https://img.shields.io/badge/status-source%20first-ff69b4?style=flat-square)](#启动)
 
@@ -133,7 +133,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 | **1. 选择 coding environment** | 进入对应的 [`environments/<host>/`](./environments/) 指南，确认规则入口、配置文件、skill 机制和宿主能力。 |
 | **2. 安装 skills** | 支持 skill 目录的 agent 用安装脚本复制 `skills/*`；其他 agent 可以把对应 `SKILL.md` 作为规则或 workflow 参考。 |
 | **3. 安装全局 instructions** | 只复制当前环境目录中的规则文件，并先备份宿主已有配置。模型、权限、MCP 和凭据按指南合并到宿主自己的配置文件。 |
-| **4. 补齐外部工具** | 按宿主能力补齐 `context7`、`fast-context`、`smart-search`（专业搜索 CLI）、`modern-web-guidance`（前端/Web 外部 Skill）、浏览器工具或 subagents，并让提示词中的工具名与本机配置一致。 |
+| **4. 补齐外部工具** | 按宿主能力补齐 `context7`、`fast-context`、`smart-search`（专业搜索 CLI）、`modern-web-guidance`（前端/Web 外部 Skill）、`cua-driver`（桌面 GUI 驱动）、浏览器工具或 subagents，并让提示词中的工具名与本机配置一致。 |
 | **5. 创建项目骨架** | 软件或网页应用需要选型时先用 [`pro-stack`](./skills/pro-stack/) 提出建议；调用 [`pro-newproj`](./skills/pro-newproj/) 从自身 `assets/base-project/` 复制文档结构，并默认保护已有文件。其他类型项目、技术栈已确定或只补文档时不进行该选型流程。 |
 | **6. 项目内收口** | 进入具体项目后，以项目根 `AGENTS.md` 为 AI 入口，README 面向人类读者，`docs/` 和 `plans/` 分别承载长期文档和计划索引。 |
 
@@ -191,6 +191,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 | `fast-context` MCP | [`SammySnake-d/fast-context-mcp`](https://github.com/SammySnake-d/fast-context-mcp)（Pi 对应 [`justhil/pi-fast-context`](https://github.com/justhil/pi-fast-context)） | 大仓库理解、跨文件定位、调用链梳理时优先使用。 | 注册 `fast-context-mcp` 或等价 semantic search MCP；精确字符串和文件名继续使用 `rg`、`rg --files`。 |
 | `modern-web-guidance`（外部 Skill） | [`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance) | 做 HTML/CSS/浏览器端 JS、无障碍、Core Web Vitals 性能或 Chrome 扩展开发时使用。 | 不 vendored 进本仓库；需 Node.js 22+，按需通过技能管理器或 `npx modern-web-guidance@latest install --choose` 安装（可选设 `DISABLE_TELEMETRY=1` 关闭匿名遥测）。 |
 | 浏览器 MCP / 浏览器工具 | 宿主内置或自选 | 需要打开网站、表单操作、截图或本地页面 smoke test 时使用。 | 在提供浏览器控制能力的宿主中启用；静态检查、接口检查和人工浏览器验证可以配合使用。 |
+| `cua-driver` CLI + Skill（桌面 GUI 驱动） | [`trycua/cua`](https://github.com/trycua/cua)（文档：[cua.ai/docs/cua-driver](https://cua.ai/docs/cua-driver)） | 调试本地桌面应用、操作无 API / CLI 的桌面软件或排查桌面窗口状态时使用（配合 [`pro-computer`](./skills/pro-computer/README.md)）。 | 推荐按 [`skills/pro-computer/references/install.md`](./skills/pro-computer/references/install.md) 安装独立 CLI 与官方 Skill 包，清理安装器自动写入的 MCP，通过 `cua-driver call` 按需调用以节省 MCP 上下文。 |
 | subagents / 并行代理 | 宿主内置 | 独立阅读、检索、审查任务可并行时使用。 | 在支持多代理的宿主中启用；单代理宿主按同一流程串行执行。 |
 
 真实 server URL、env、token 和本机绝对路径放在个人宿主配置中；公开 README 保留通用工具名和配置方向。
@@ -202,6 +203,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 | Skill | 用途 |
 |---|---|
 | [`pro-browser`](./skills/pro-browser/README.md) | agent 需要使用浏览器时触发并选路：默认使用 Ego 浏览器（支持多页/多任务并行只读与批处理），仅在用户明确要求时使用宿主内置浏览器；安装步骤单独说明。 |
+| [`pro-computer`](./skills/pro-computer/README.md) | agent 需要操作本机桌面软件、窗口或 GUI 界面时触发并选路：先拦截适合 Shell / CLI / API、浏览器或手机路线的任务，确需桌面 GUI 时默认走 Cua Driver 纯 CLI + Skill 路线（`cua-driver call`，不挂常驻 MCP），优先后台操作并守住桌面安全边界；安装步骤单独说明。 |
 | `pro-copy` | 搜索同类项目、借鉴成熟开源实现。 |
 | `pro-exp` | 将解法沉淀为 `.exp/` 经验文档。 |
 | `pro-explain` | 基于源码证据，按调用链、数据流或错误链面向初学者做只读解释。 |
@@ -229,7 +231,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 | **安装脚本** | POSIX Shell、PowerShell |
 | **通知发送** | `pro-notify` 使用 Python 3.10+ 标准库；系统凭据库模式额外使用 `keyring` |
 | **新项目骨架** | `pro-newproj` 内置通用目录骨架、项目级规则和文档索引 |
-| **外部能力** | `context7`、`fast-context`、`smart-search`、`modern-web-guidance`、浏览器工具、subagents |
+| **外部能力** | `context7`、`fast-context`、`smart-search`、`modern-web-guidance`、`cua-driver`、浏览器工具、subagents |
 | **质量检查** | [`scripts/verify.sh`](./scripts/verify.sh)、`find`、`grep`、`git diff --check` |
 | **许可** | MIT |
 
@@ -258,8 +260,9 @@ agent-kit/
 ├─ LICENSE
 ├─ assets/
 │  └─ hero.webp                   # README hero image
-├─ skills/                       # 17 个可安装 skill，每个目录一个 SKILL.md
+├─ skills/                       # 18 个可安装 skill，每个目录一个 SKILL.md
 │  ├─ pro-browser/                # 浏览器选路，含内置浏览器与 Ego 的安装准备
+│  ├─ pro-computer/               # 桌面 GUI 选路，含 Cua Driver 纯 CLI + Skill 安装准备与安全边界
 │  ├─ pro-copy/
 │  ├─ pro-exp/
 │  ├─ pro-explain/

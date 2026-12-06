@@ -1,0 +1,147 @@
+# 安装与准备
+
+本文件说明 `pro-computer` 默认路线（**Cua Driver 纯 CLI + Skill，不挂常驻 MCP**）的准备、验证与升级方法。安装、清理代理配置、开启系统权限与启用守护进程都属于 Skill 之外的工作：AI 只把步骤告诉用户，由用户执行，或在用户明确授权后代为执行。准备完成后回到原任务。
+
+官方文档：<https://cua.ai/docs/cua-driver> · 源头仓库：<https://github.com/trycua/cua>
+
+## 为什么推荐纯 CLI + Skill（不挂 MCP）
+
+- 代理按需读取 Skill，通过终端执行 `cua-driver call <tool>`，不会常驻占用代理的 MCP 工具上下文。
+- 跨支持终端的 coding agent（Claude Code、Codex、Cursor、Factory Droid、OpenCode、Pi、Antigravity 等）写法一致，不需要按宿主逐个维护 MCP 配置。
+- 如果用户本身希望通过 MCP 使用 Cua Driver，保留安装器注册的 MCP 节点亦可，`pro-computer` 会直接兼容会话中已挂载的 MCP 工具。
+
+---
+
+## 第 1 步：安装 CLI 并挂载官方 Skill 包
+
+### Windows（PowerShell）
+
+在当前登录的桌面会话里打开 PowerShell，按顺序执行：
+
+```powershell
+# 1. 安装独立版 cua-driver CLI（会自动加入用户 PATH）
+irm https://cua.ai/driver/install.ps1 | iex
+```
+
+重开一个新 PowerShell（已打开的终端不会自动获得新的 PATH），挂载并检查官方 Skill 包：
+
+```powershell
+# 2. 拉取版本化 Skill 包并软链到本机已检测到的代理目录
+cua-driver skills install
+
+# 3. 检查 Skill 挂载状态
+cua-driver skills status
+```
+
+若 `cua-driver skills status` 提示某个代理的 skills 目录不存在（例如 `~/.agents/skills`、`~/.claude/skills`、`~/.gemini/config/skills`），先创建对应目录再重跑 `cua-driver skills install`。
+
+### macOS / Linux
+
+在当前桌面会话的终端中执行：
+
+```bash
+# 1. 安装独立版 cua-driver CLI
+/bin/bash -c "$(curl -fsSL https://cua.ai/driver/install.sh)"
+```
+
+macOS 独立安装完成后，需要授予系统权限（macOS 26+ 也可以在 <https://cua.ai/download> 安装 Cua Spaces 来托管 Cua Driver）：
+
+```bash
+# 引导打开系统设置，依次开启「辅助功能」与「录屏」
+cua-driver permissions grant
+
+# 核对两项权限均已开启
+cua-driver permissions status
+```
+
+打开新终端后挂载官方 Skill 包：
+
+```bash
+cua-driver skills install
+cua-driver skills status
+```
+
+---
+
+## 第 2 步：清理安装器自动写入的 MCP（推荐）
+
+安装脚本通常会顺手执行一次 `cua-driver connect`，自动向本机已安装的 Claude Code、Codex、Cursor 或 Factory Droid 注册名为 `cua-driver` 的 MCP 服务。希望保持**纯 CLI + Skill、不挂 MCP** 时，手动移除该 MCP 项即可（只删 `cua-driver` 节点，不动其他配置）：
+
+| 宿主 | 清理方式 |
+|---|---|
+| Claude Code | 运行 `claude mcp remove cua-driver` |
+| Codex | 运行 `codex mcp remove cua-driver`，或从 `~/.codex/config.toml` 移除 `cua-driver` MCP 项 |
+| Cursor | 从 `~/.cursor/mcp.json`（及项目 `.cursor/mcp.json` 若有）删除 `cua-driver` 节点 |
+| Factory Droid | 从 `~/.factory/mcp.json` 删除 `cua-driver` 节点 |
+| 其他代理 | 检查对应宿主 MCP 配置文件，若存在 `cua-driver` 条目则删除 |
+
+---
+
+## 第 3 步：启动守护进程并验证桌面就绪
+
+`cua-driver call` 通过本地守护进程与桌面通信。先检查守护进程状态：
+
+```bash
+cua-driver status
+```
+
+如果未运行，按使用习惯二选一：
+
+- **设为后台常驻（推荐，不占用终端窗口）**：
+
+```bash
+cua-driver autostart enable
+cua-driver autostart kick
+cua-driver autostart status
+```
+
+- **临时在前台终端运行**：
+
+```bash
+cua-driver serve
+# 需要停止时在另一终端执行：
+cua-driver stop
+```
+
+守护进程启动后，依次运行 3 条命令完成就绪验证：
+
+```bash
+# 1. 环境诊断：完整阅读输出与全部 warning（退出码为 0 不代表桌面完全就绪）
+cua-driver doctor
+
+# 2. 确认 CLI 能正常列出工具
+cua-driver list-tools
+
+# 3. 真实读取当前桌面上的 GUI 应用列表
+cua-driver call list_apps
+```
+
+`cua-driver doctor` 无阻塞报错，且 `cua-driver call list_apps` 返回当前桌面上的已知应用，即说明准备完成。重启一次你的 AI 代理，让新挂载的 Skill 生效。
+
+---
+
+## 升级与日常维护
+
+征得用户同意后，可用以下命令升级 CLI 与官方 Skill 包：
+
+```bash
+# 升级 cua-driver CLI
+cua-driver update --apply
+
+# 刷新本地官方 Skill 包与各代理软链
+cua-driver skills update
+
+# 查看本地官方 Skill 包路径（便于未加载官方 skill 时按需阅读）
+cua-driver skills path
+```
+
+若 `cua-driver update --apply` 再次自动写入了 MCP 配置，按第 2 步重新移除即可。
+
+---
+
+## 权限模式说明
+
+Cua Driver 内置权限检查层，默认使用 `standard` 模式（允许观察与操作普通桌面应用，拒绝向 macOS 安全/隐私弹窗注入输入，且 Windows 上低权限进程无法操作提权窗口）。
+
+- 需要将代理严格限定在指定应用与目录范围内时，可按官方文档配置 `bounded` 模式与 capability manifest：<https://cua.ai/docs/cua-driver/guides/permissions>。
+- 不要在个人日常电脑上开启 `unrestricted` / `--dangerously-bypass-approvals`，该模式会关闭审批与安全弹窗保护，仅适用于可销毁的受控虚拟机。

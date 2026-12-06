@@ -82,4 +82,5 @@ Write-Host ("{0}  - context7 MCP:        https://github.com/upstash/context7" -f
 Write-Host ("{0}  - fast-context MCP:    https://github.com/SammySnake-d/fast-context-mcp" -f $Prefix)
 Write-Host ("{0}  - smart-search CLI:    https://github.com/konbakuyomu/smartsearch" -f $Prefix)
 Write-Host ("{0}  - modern-web-guidance: https://github.com/GoogleChrome/modern-web-guidance （前端/Web 外部 Skill，需 Node 22+）" -f $Prefix)
+Write-Host ("{0}  - cua-driver CLI:      https://github.com/trycua/cua （桌面 GUI 驱动，配合 pro-computer，推荐纯 CLI + Skill）" -f $Prefix)
 Write-Host ("{0}  详情与安装方式见 README.md#外部工具。" -f $Prefix)
