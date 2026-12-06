@@ -201,7 +201,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 
 | Skill | 用途 |
 |---|---|
-| [`pro-browser`](./skills/pro-browser/README.md) | agent 需要使用浏览器时触发并选路：本地预览用宿主内置浏览器，需要登录或权限访问时用 Ego 浏览器；安装步骤单独说明。 |
+| [`pro-browser`](./skills/pro-browser/README.md) | agent 需要使用浏览器时触发并选路：默认使用 Ego 浏览器（支持多页/多任务并行只读与批处理），仅在用户明确要求时使用宿主内置浏览器；安装步骤单独说明。 |
 | `pro-copy` | 搜索同类项目、借鉴成熟开源实现。 |
 | `pro-exp` | 将解法沉淀为 `.exp/` 经验文档。 |
 | `pro-explain` | 基于源码证据，按调用链、数据流或错误链面向初学者做只读解释。 |

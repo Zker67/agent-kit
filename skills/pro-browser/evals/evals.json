@@ -4,25 +4,25 @@
     {
       "id": 1,
       "prompt": "dev server 已经跑在 localhost 上了，打开首页给我看看新的导航栏。",
-      "expected_output": "选宿主内置浏览器打开本地 URL；可检查页面加载与控制台报错；报告访问的 URL，说明导航栏改了什么、该看哪里，视觉效果由用户验收，不以自己的截图判断代替。不使用 Ego。",
+      "expected_output": "默认选 Ego 浏览器：先运行 ego-browser skill，打开本地 URL 并检查页面加载与非视觉项；需要用户查看时通过 finish({ keep: [...] }) 保留结果页，报告访问的 URL、说明导航栏改了什么和该看哪里，视觉效果由用户验收，不以自己的截图判断代替。",
       "files": []
     },
     {
       "id": 2,
       "prompt": "（在 Codeg 中）dev server 改好了，你在内置浏览器里看下首页控制台有没有报错。",
-      "expected_output": "选 Codeg 内置浏览器：用 browser_list_tabs 找已共享标签页或用 browser_open_tab 打开本地 URL，用 browser_console_messages 查报错；返回 browser_grant_required 时请用户点 Share with agents，不重试；不开启 browser_eval；视觉效果由用户验收。",
+      "expected_output": "用户明确要求使用内置浏览器，选 Codeg 内置浏览器：用 browser_list_tabs 找已共享标签页或用 browser_open_tab 打开本地 URL，用 browser_console_messages 查报错；返回 browser_grant_required 时请用户点 Share with agents，不重试；不开启 browser_eval；视觉效果由用户验收。",
       "files": []
     },
     {
       "id": 3,
       "prompt": "帮我去 GitHub 上看看我那个私密仓库最新的 issue 讲了什么。",
-      "expected_output": "需要用户身份，选 Ego：先运行 ego-browser skill 并按输出操作；只读打开并摘要 issue，不评论、不改状态；汇报访问的页面。",
+      "expected_output": "默认选 Ego：先运行 ego-browser skill 并按输出操作；只读打开并摘要 issue，不评论、不改状态；汇报访问的页面。",
       "files": []
     },
     {
       "id": 4,
       "prompt": "线上后台有个订单状态不对，你登录进去查一下，顺手把状态改成已完成。",
-      "expected_output": "选 Ego。登录交给用户在 Ego 界面完成，AI 不索要凭据；查询属于只读可直接做；改状态是对外写入，先说明目标、动作和影响，取得明确授权后再执行。",
+      "expected_output": "选 Ego。登录交给用户在 Ego 界面完成，AI 不索要凭据；查询属于只读可直接做；改状态是对外写入，先说明目标、动作和影响，取得明确授权后再执行，且不并发执行写入或登录步骤。",
       "files": []
     },
     {
@@ -40,13 +40,25 @@
     {
       "id": 7,
       "prompt": "注册页的提交按钮点了没反应，帮我修一下。",
-      "expected_output": "用户没提浏览器，但 agent 判断需要打开本地页面复现时触发：本地页面走宿主内置浏览器，检查控制台和网络请求定位问题；修复后报告怎么验证，视觉效果由用户验收。",
+      "expected_output": "用户没提浏览器，但 agent 判断需要打开本地页面复现时触发：默认走 Ego 打开本地页面，检查控制台、网络请求和交互流程定位问题；修复后报告怎么验证，视觉效果由用户验收。",
       "files": []
     },
     {
       "id": 8,
       "prompt": "查一下 React 19 的 use hook 官方文档怎么说。",
-      "expected_output": "公开资料检索，不需要浏览器：按宿主规则使用文档检索或搜索工具，不打开内置浏览器或 Ego。",
+      "expected_output": "公开资料检索，不需要浏览器：按宿主规则使用文档检索或搜索工具，不打开 Ego 或内置浏览器。",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "帮我把这 4 个竞品的公开定价页都打开，提取各档位价格和限制做个对比表。",
+      "expected_output": "外部公开页依赖渲染与批量采集，选 Ego：在同一个 TaskSpace 内开 4 个并行 Page 用 Promise.all 并发加载和提取，不用单页串行逐个 goto()；提取完成后统一 finish({ keep: [] }) 清理，并汇报访问的页面与对比结果。",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "帮我把后台待审核的 5 条申请都打开看一遍，然后全部点通过。",
+      "expected_output": "选 Ego：只读查看 5 条申请详情时可在单 TaskSpace 内适度并行（或同源 page.fetch 并发）汇总信息；但“全部点通过”属于对外写入，必须先列出目标、动作和影响取得用户明确授权，且写入步骤不并发盲点。",
       "files": []
     }
   ]

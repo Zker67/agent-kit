@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `pro-browser` 调整选路与补充并行策略：需要浏览器时默认使用 Ego 浏览器（涵盖本地页面预览、外部公开交互页、需要登录或权限的页面与批量采集），宿主内置浏览器改为仅在用户明确要求时使用；补充 Ego 并行与批处理策略（多页只读在同一 TaskSpace 内适度并发、同源批量读取优先并发 `page.fetch()`、多 subagent 各自隔离 `TaskSpace`，对外写入与登录/验证码流程禁止并发）以及与官方 `ego-browser` skill 共存时的边界优先级；evals 增至 10 个，根 README 与 skill README 同步。
+
 - Claude Code、Codex、Cline、Cursor、OpenCode、Gemini、Grok 的全局规则中，本地代码搜索写明工具名和调用法：不知道标识符时先用 `fast-context`（`project_path` 用仓库根目录、`exclude_paths` 排除依赖和构建目录、`query` 用英文），再用各宿主的文本检索（Grep / rg / grep）搜它返回的标识符补全调用链；已知字符串、路径或文件名直接用文本检索。工具名按宿主写：Claude Code 为 `mcp__fast-context__fast_context_search`，Codex 为 `mcp__fast_context__fast_context_search`，其余写 `fast-context` MCP 的 `fast_context_search`。Pi 使用独立的 `pi-fast-context` 包，原规则已写明工具名与项目根目录，未改。
 - 模型档案补齐 Codex 的 GPT-6 系列：新增 `gpt-6-astra`、`gpt-6.1-sol`、`gpt-6.1-terra`、`gpt-6-luna`、`gpt-6-sol` 五份记录，依据官方 Codex 模型页与本机 `codex-cli 0.169.0` 模型目录写明官方定位、可用入口、推理档位和上下文窗口，状态均为 `supported`、项目行为待评测；GPT-6.1 Sol 的上下文窗口官方页面（500,000）与本机目录（272,000）不一致，两者并记待运行态回读。GPT-5.5（2026-10-14）与 GPT-5.4（2026-08-31）的状态改为已从 ChatGPT 登录入口退役，并写明官方替代型号。档案索引与 `docs/models/README.md` 同步。
 - 主要评测基准与示例配置换成 `gpt-6.2-sol`：新增 `gpt-6.2-sol.md`（依据官方 API 模型页：1,050,000 上下文、最大输出 128,000、拒绝 `none` 推理档位；本机 `codex-cli 0.169.0` 模型目录尚未列出，Codex 入口待更新 CLI 后回读），GPT-5.6 Sol 改记为 2026-11-18 前的基准，GPT-6 系列档案的对照基准同步。Codex 的 `config.example.toml`、`agents/default.example.toml` 改用 `gpt-6.2-sol`，benchmark profile 改名为 `profiles/gpt-6.2-sol-output-hygiene.example.toml`；Pi 的 `settings.example.json`、`models.example.json` 同步，`thinkingLevelMap` 的 `off` 改为 `null`，`contextWindow` 保持 272000（长上下文计费门槛）。
