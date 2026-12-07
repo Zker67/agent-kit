@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 退役 `skills/pro-memory`（原手工维护 `.ai_memory/` 的纯文档协议），改为在根 README 外部工具表指向独立开源仓库 `Zker67/pro-memory`（`CLI + 极薄 Hook + Skill`，支持本地优先、按需 `.pro-memory/` 跨机随行及遗留 `.ai_memory/` 提炼迁移）；同步清理 `pro-summary`、`pro-handoff`、`pro-plans`、`pro-rule` 中的 `.ai_memory/` 耦合，skill 数量从 18 调整为 17。同时改造 `scripts/install-skills.sh` / `.ps1` 的 `--clean` 为基于目标目录 `.agent-kit-manifest` 的精准清理，避免误删独立仓库安装的 `pro-*` skill。
+
 - `pro-computer` 吸收 Google AI Studio × Cua 合作指南的 4 项实战优化：`SKILL.md` 列出 12 个日常高频桌面工具、补全成对裁剪参数（仅刷新 `element_token` 时传 `include_screenshot:false`、仅截屏时传 `include_accessibility_tree:false`）、明确后台填值优先使用无障碍 `set_value`，并提醒目标应用已开时避免重复 `launch_app` 且留意 `launch_app` / `invoke_menu` 可能抢前台焦点；`references/install.md` 补充 macOS 26 直接访问屏幕确认提示。
 
 - 精简超长 skill `description` 并加验证门禁：将 `pro-mobile`、`pro-computer`、`pro-readme`、`pro-browser` 的 frontmatter `description` 精简至 250 字符以内，保留触发词、显式/隐式触发条件与排除边界，避免在列表注入时被截断；`scripts/verify.sh` 的 `check_frontmatter` 新增 `description <= 250` 字符校验。

@@ -16,7 +16,7 @@
     {
       "id": 3,
       "prompt": "这次会话聊得太长了，帮我把重点压缩一下记到项目里，下次接着聊。",
-      "expected_output": "识别为 pro-memory 场景而非交接：没有角色切换，目的是压缩长期上下文；说明应改用 pro-memory，不创建 handoff/。",
+      "expected_output": "识别为长期记忆场景（独立工具 pro-memory）而非交接：没有角色切换，目的是沉淀跨会话记忆；说明应改用 pro-memory，不创建 handoff/。",
       "files": []
     },
     {

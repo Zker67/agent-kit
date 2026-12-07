@@ -4,12 +4,12 @@
 
 **面向多种 coding agent 的环境配置指南与可安装 skill 资产包**
 
-`9 类 coding environments` · `18 个 skills` · `可复制配置资产` · `内置项目文档骨架`
+`9 类 coding environments` · `17 个 skills` · `可复制配置资产` · `内置项目文档骨架`
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)
 [![Stack](https://img.shields.io/badge/stack-Markdown%20%2B%20Shell-000000?style=flat-square)](#开发栈)
 [![Install](https://img.shields.io/badge/install-copy%20skills-orange?style=flat-square)](#启动)
-[![Skills](https://img.shields.io/badge/skills-18-brightgreen?style=flat-square)](#skill-清单)
+[![Skills](https://img.shields.io/badge/skills-17-brightgreen?style=flat-square)](#skill-清单)
 [![MCP](https://img.shields.io/badge/mcp-optional%20routes-yellow?style=flat-square)](#外部工具)
 [![Status](https://img.shields.io/badge/status-source%20first-ff69b4?style=flat-square)](#启动)
 
@@ -160,7 +160,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 | Bash 第一个参数 | 目标 skill 目录 | 传入任意 agent 的 skill 目录，例如 `./scripts/install-skills.sh "<agent-skill-dir>"`。 |
 | PowerShell `-Target` | 目标 skill 目录 | 传入任意 agent 的 skill 目录，例如 `.\scripts\install-skills.ps1 -Target "<agent-skill-dir>"`。 |
 | `--dry-run` / `-DryRun` | 关闭 | 只打印将执行的复制与删除，不写盘；输出加 `[dry-run] ` 前缀。 |
-| `--clean` / `-Clean` | 关闭 | 复制前删除目标目录中已从本仓库移除的 skill。只影响 `pro-` 前缀目录，其他 skill 保持不动。 |
+| `--clean` / `-Clean` | 关闭 | 复制前依据目标目录中的 `.agent-kit-manifest`，只删除曾由本仓库安装、现已从 `skills/` 移除的目录，不会误删独立仓库安装的 `pro-*` skill（如 `pro-memory`、`pro-image-gen` 等）。 |
 | `CODEX_HOME` | Codex 用户目录 | 省略目标参数时，脚本优先安装到 `$CODEX_HOME/skills`。 |
 | 用户默认目录 | `.codex/skills` | 省略目标参数且 `CODEX_HOME` 为空时使用。 |
 | `install-prompt` `<host>` | 必填 | 要安装全局 instructions 的宿主，例如 `bash scripts/install-prompt.sh claude-code`。 |
@@ -186,6 +186,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 
 | 能力 | 源头仓库 | 何时需要 | 建议动作 |
 |---|---|---|---|
+| `pro-memory`（独立长期记忆工具） | [`Zker67/pro-memory`](https://github.com/Zker67/pro-memory) | 需要跨多个 coding agent 共享个人习惯与项目记忆（替代本仓已退役的手写 `.ai_memory/` 协议）时使用。 | 作为独立 `CLI + 极薄 Hook + Skill` 安装；支持本地优先、按需 `.pro-memory/` 跨机随行同步及旧 `.ai_memory/` 提炼迁移。 |
 | `context7` MCP | [`upstash/context7`](https://github.com/upstash/context7) | 查询库、SDK、API、CLI 或云服务官方文档时优先使用。 | 在宿主 MCP 配置里注册 `@upstash/context7-mcp`；也可以配置官方文档搜索或专业文档 CLI 作为同类路线。 |
 | `smart-search` CLI（专业搜索 CLI） | [`konbakuyomu/smartsearch`](https://github.com/konbakuyomu/smartsearch) | 联网搜索、资料核验、网页抓取或 `fetch`/`research` 类检索时使用。 | 安装并配置 `smart-search` CLI；如果本机使用其他搜索 CLI，同步修改宿主提示词中的路由名。 |
 | `fast-context` MCP | [`SammySnake-d/fast-context-mcp`](https://github.com/SammySnake-d/fast-context-mcp)（Pi 对应 [`justhil/pi-fast-context`](https://github.com/justhil/pi-fast-context)） | 大仓库理解、跨文件定位、调用链梳理时优先使用。 | 注册 `fast-context-mcp` 或等价 semantic search MCP；精确字符串和文件名继续使用 `rg`、`rg --files`。 |
@@ -209,7 +210,6 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 | `pro-explain` | 基于源码证据，按调用链、数据流或错误链面向初学者做只读解释。 |
 | `pro-handoff` | 在项目根 `handoff/` 留下按角色分阶段的一次性交接件，让零上下文的下一个角色只看文件接着干。 |
 | `pro-idea` | 生成可分阶段落地的改进建议。 |
-| `pro-memory` | 按需维护 `.ai_memory/` 项目级长期上下文。 |
 | [`pro-mobile`](./skills/pro-mobile/README.md) | agent 需要操作手机、模拟器或移动 App 时触发并选路：替用户在其私人真机上办事时优先用 Pinky（确认与屏蔽由 Pinky 强制执行，Windows / Linux 上操作 iPhone 也靠它）；开发调试时 Android 优先用官方 Android CLI（本机安装，官方 `android-cli` skill 装到项目级），iOS 用 mobile-mcp（未配置时推荐项目级安装同版本的 MCP 与 `mobile-automation` skill），`adb` / `xcrun simctl` 命令作为降级；USB 与无线调试的连接方法按需读取。 |
 | `pro-newproj` | 新建项目或为刚创建的仓库补齐完整文档骨架。 |
 | `pro-notify` | 用户主动启用的飞书 / Lark、钉钉、企业微信群机器人纯文本通知，飞书 / Lark 应用机器人往指定群发纯文本，以及 ntfy（官方或自建）Markdown 强提醒；CLI / Python 复用本机凭据，支持默认渠道、多渠道、事件去重和限流。 |
@@ -260,7 +260,7 @@ agent-kit/
 ├─ LICENSE
 ├─ assets/
 │  └─ hero.webp                   # README hero image
-├─ skills/                       # 18 个可安装 skill，每个目录一个 SKILL.md
+├─ skills/                       # 17 个可安装 skill，每个目录一个 SKILL.md
 │  ├─ pro-browser/                # 浏览器选路，含内置浏览器与 Ego 的安装准备
 │  ├─ pro-computer/               # 桌面 GUI 选路，含 Cua Driver 纯 CLI + Skill 安装准备与安全边界
 │  ├─ pro-copy/
@@ -268,7 +268,6 @@ agent-kit/
 │  ├─ pro-explain/
 │  ├─ pro-handoff/                # 角色间一次性交接件，含 handoff / ticket 模板
 │  ├─ pro-idea/
-│  ├─ pro-memory/
 │  ├─ pro-mobile/                 # 手机选路，含 Pinky、Android CLI、mobile-mcp 项目级安装、设备连接与 adb 命令
 │  ├─ pro-newproj/                # 新项目文档骨架与安全创建脚本
 │  ├─ pro-notify/                 # 主动通知、凭据引用与多渠道发送脚本

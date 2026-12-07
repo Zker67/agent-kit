@@ -3,7 +3,6 @@
 # 由 bash scripts/verify.sh --update-allowlist 生成；新增条目须逐条人工确认
 # 不含真实凭据、内网地址、本机绝对路径或私有组织标识。
 skills/pro-summary/SKILL.md:3. **信息一致性**：在所有文档中找出对同一实体（如 skill 名称、端口号、命令格式）的全部提及，确认描述完全一致。
-skills/pro-memory/SKILL.md:2. 不记录真实凭据、token、密码、私有服务地址、客户信息、个人隐私、本地机器细节或不可公开流程。
 skills/pro-readme/assets/commit-message.md:- `table-heavy sections: 4-dimension weights / API / theme tokens / structure`
 skills/pro-readme/assets/quality-checklist.md:| Env vars match | 配置 table matches `.env.example` / actual settings — no invented vars |
 skills/pro-readme/assets/readme-template.md:### 端口约定

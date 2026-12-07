@@ -9,8 +9,8 @@
     只打印将要执行的复制与删除，不写盘。
 
 .PARAMETER Clean
-    复制前删除目标目录中名称以 pro- 开头、且不在本仓库 skills/ 内的子目录。
-    只处理 pro- 前缀，不影响用户放在同一目录的其他 skill。
+    复制前依据目标目录中的 .agent-kit-manifest，只删除曾由本仓库安装、现已从 skills/ 移除的目录。
+    不会误删独立仓库安装的 pro-* skill（如 pro-memory、pro-image-gen 等）。
 #>
 param(
     [string]$Target,
@@ -40,23 +40,29 @@ if (-not $DryRun) {
 }
 
 $SourceNames = Get-ChildItem -Path $SourceDir -Directory | ForEach-Object { $_.Name }
+$ManifestPath = Join-Path $Target ".agent-kit-manifest"
 
-# --Clean：删除目标目录里已从仓库移除的 pro- 前缀 skill。
+# --Clean：只删除 .agent-kit-manifest 中记录过、且已从本仓库移除的 skill，避免误删独立仓安装的 pro-* skill。
 if ($Clean) {
-    # 删除动作前校验目标路径非空且已存在，防止路径解析为空导致误删。
     if ([string]::IsNullOrWhiteSpace($Target)) {
         Write-Error "目标目录为空，拒绝执行清理。"
         exit 1
     }
-    if (Test-Path -Path $Target -PathType Container) {
-        Get-ChildItem -Path $Target -Directory -Filter "pro-*" | ForEach-Object {
-            if ($SourceNames -notcontains $_.Name) {
-                Write-Host ("{0}remove {1} <- {2}" -f $Prefix, $_.Name, $_.FullName)
-                if (-not $DryRun) {
-                    Remove-Item -Path $_.FullName -Recurse -Force
+    if (Test-Path -Path $ManifestPath -PathType Leaf) {
+        Get-Content -Path $ManifestPath | ForEach-Object {
+            $Name = $_.Trim()
+            if (-not [string]::IsNullOrWhiteSpace($Name) -and ($SourceNames -notcontains $Name)) {
+                $OldPath = Join-Path $Target $Name
+                if (Test-Path -Path $OldPath -PathType Container) {
+                    Write-Host ("{0}remove {1} <- {2}" -f $Prefix, $Name, $OldPath)
+                    if (-not $DryRun) {
+                        Remove-Item -Path $OldPath -Recurse -Force
+                    }
                 }
             }
         }
+    } else {
+        Write-Host ("{0}skip clean: 未找到 {1}，为防止误删独立安装的 pro-* skill 跳过本次清理；安装后将生成清单。" -f $Prefix, $ManifestPath)
     }
 }
 
@@ -76,8 +82,13 @@ Get-ChildItem -Path $SourceDir -Directory | ForEach-Object {
     }
 }
 
+if (-not $DryRun) {
+    ($SourceNames | Sort-Object) -join "`n" | Set-Content -Path $ManifestPath -Encoding UTF8
+}
+
 Write-Host ""
 Write-Host ("{0}[外部配套提醒] 以上仅安装本仓库自研 skills/，下列推荐外部能力未随脚本自动安装（如由 AI 代装，完成后请向用户汇报并询问是否补齐）：" -f $Prefix)
+Write-Host ("{0}  - pro-memory CLI:      https://github.com/Zker67/pro-memory （独立开源跨 Agent 长期记忆系统，替代旧 .ai_memory/ 协议）" -f $Prefix)
 Write-Host ("{0}  - context7 MCP:        https://github.com/upstash/context7" -f $Prefix)
 Write-Host ("{0}  - fast-context MCP:    https://github.com/SammySnake-d/fast-context-mcp" -f $Prefix)
 Write-Host ("{0}  - smart-search CLI:    https://github.com/konbakuyomu/smartsearch" -f $Prefix)

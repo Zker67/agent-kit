@@ -1,6 +1,6 @@
 ---
 name: pro-summary
-description: 💼 总结、汇总并同步 README、AGENTS.md、docs 和 plans，确保内容、链接、索引与计数保持最新一致。用于文档总结、文档汇总、文档同步或一致性检查；不负责生成 README、维护 .ai_memory 或版本控制发布。
+description: 💼 总结、汇总并同步 README、AGENTS.md、docs 和 plans，确保内容、链接、索引与计数保持最新一致。用于文档总结、文档汇总、文档同步或一致性检查；不负责生成 README、维护跨会话长期记忆或版本控制发布。
 ---
 
 # Pro Summary
@@ -15,7 +15,7 @@ description: 💼 总结、汇总并同步 README、AGENTS.md、docs 和 plans�
 
 - **README 生成委托 `pro-readme`**：用户要求生成、重写、美化、统一风格或给 README 配 hero 图时，改用 `pro-readme`；本 skill 只做一致性审查和修复。
 - **计划维护委托 `pro-plans`**：用户要求写计划、拆计划、迁移计划、runbook 或维护 `plans/README.md` 时，改用 `pro-plans`；本 skill 只检查计划索引是否一致。
-- **记忆内容维护委托 `pro-memory`**：用户明确要求 `.ai_memory`、AI 记忆或长期上下文维护时，改用 `pro-memory`；本 skill 不创建或维护 `.ai_memory`。
+- **跨会话长期记忆委托独立工具 `pro-memory`**：用户要求记录或检索跨会话长期记忆时，改用独立开源项目 `pro-memory`（CLI + Hook + Skill）；本 skill 不创建或维护旧 `.ai_memory/` 目录。
 - **规则维护委托 `pro-rule`**：文档同步中若发现稳定工作区规则，按需调用 `pro-rule`，避免在这里重复实现 `.agents/rules/` 细节。
 - **经验沉淀委托 `pro-exp`**：如果本次会话产生了可复用的解决方案经验，独立调用 `pro-exp` 生成 `.exp/` 文档；本 skill 不代劳。
 - **`handoff/` 不纳入审查**：`pro-handoff` 写入的交接件是一次性的，没有索引也不计入文档结构；本 skill 不要求为其建 README 或链接。
@@ -60,4 +60,4 @@ description: 💼 总结、汇总并同步 README、AGENTS.md、docs 和 plans�
 - 审查了哪些文档。
 - 修复了哪些一致性问题。
 - 跑过哪些验证。
-- 若用户要求的是 README 生成，说明应改用 `pro-readme`；若用户要求的是计划写作，说明应改用 `pro-plans`；若用户要求的是 AI 记忆或长期上下文，说明应改用 `pro-memory`。
+- 若用户要求的是 README 生成，说明应改用 `pro-readme`；若用户要求的是计划写作，说明应改用 `pro-plans`；若用户要求的是跨会话 AI 记忆，说明应改用独立工具 `pro-memory`。

@@ -7,8 +7,8 @@ usage() {
 
 选项:
   --dry-run   只打印将要执行的复制与删除，不写盘。
-  --clean     复制前删除目标目录中名称以 pro- 开头、且不在本仓库 skills/ 内的子目录。
-              只处理 pro- 前缀，不影响用户放在同一目录的其他 skill。
+  --clean     复制前依据目标目录中的 .agent-kit-manifest，只删除曾由本仓库安装、
+              现已从 skills/ 移除的目录，不会误删独立仓库安装的 pro-* skill。
   -h, --help  显示本帮助。
 
 目标目录省略时依次回落到 $CODEX_HOME/skills、$HOME/.codex/skills。
@@ -57,29 +57,35 @@ if [ "$dry_run" -eq 0 ]; then
   mkdir -p "$target_dir"
 fi
 
-# --clean：删除目标目录里已从仓库移除的 pro- 前缀 skill。
+manifest_path="$target_dir/.agent-kit-manifest"
+
+# --clean：只删除 .agent-kit-manifest 中记录过、且已从本仓库移除的 skill，避免误删独立仓安装的 pro-* skill。
 if [ "$clean" -eq 1 ]; then
-  # 删除动作前校验目标路径非空且已存在，防止路径解析为空导致误删。
   if [ -z "$target_dir" ]; then
     printf '目标目录为空，拒绝执行清理。\n' >&2
     exit 1
   fi
-  if [ -d "$target_dir" ]; then
-    for existing in "$target_dir"/pro-*; do
-      [ -d "$existing" ] || continue
-      name="$(basename "$existing")"
-      if [ ! -d "$source_dir/$name" ]; then
-        printf '%sremove %s <- %s\n' "$prefix" "$name" "$existing"
-        [ "$dry_run" -eq 0 ] && rm -rf "$existing"
+  if [ -f "$manifest_path" ]; then
+    while IFS= read -r name; do
+      name="$(printf '%s' "$name" | tr -d '\r')"
+      [ -z "$name" ] && continue
+      if [ ! -d "$source_dir/$name" ] && [ -d "$target_dir/$name" ]; then
+        printf '%sremove %s <- %s\n' "$prefix" "$name" "$target_dir/$name"
+        [ "$dry_run" -eq 0 ] && rm -rf "$target_dir/$name"
       fi
-    done
+    done < "$manifest_path"
+  else
+    printf '%sskip clean: 未找到 %s，为防止误删独立安装的 pro-* skill 跳过本次清理；安装后将生成清单。\n' "$prefix" "$manifest_path"
   fi
 fi
 
+installed_names=""
 for skill_dir in "$source_dir"/*; do
   [ -d "$skill_dir" ] || continue
   skill_name="$(basename "$skill_dir")"
   destination="$target_dir/$skill_name"
+  installed_names="${installed_names}${skill_name}
+"
 
   # 先删除同名目录再复制，保证已从仓库删除的单个文件不残留。
   if [ "$dry_run" -eq 0 ]; then
@@ -92,7 +98,12 @@ for skill_dir in "$source_dir"/*; do
   fi
 done
 
+if [ "$dry_run" -eq 0 ]; then
+  printf '%s' "$installed_names" | sed '/^$/d' | sort > "$manifest_path"
+fi
+
 printf '\n%s[外部配套提醒] 以上仅安装本仓库自研 skills/，下列推荐外部能力未随脚本自动安装（如由 AI 代装，完成后请向用户汇报并询问是否补齐）：\n' "$prefix"
+printf '%s  - pro-memory CLI:      https://github.com/Zker67/pro-memory （独立开源跨 Agent 长期记忆系统，替代旧 .ai_memory/ 协议）\n' "$prefix"
 printf '%s  - context7 MCP:        https://github.com/upstash/context7\n' "$prefix"
 printf '%s  - fast-context MCP:    https://github.com/SammySnake-d/fast-context-mcp\n' "$prefix"
 printf '%s  - smart-search CLI:    https://github.com/konbakuyomu/smartsearch\n' "$prefix"
