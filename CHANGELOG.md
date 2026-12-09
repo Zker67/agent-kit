@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `pro-computer` 的 `references/install.md` 升级小节补上重启守护进程：`cua-driver update --apply` 不会重启正在运行的守护进程，升级后用 `cua-driver stop` + `cua-driver autostart kick` 换用新版本，再看 `cua-driver doctor` 的 `binary` 行确认（基于 0.73.1 → 0.73.7 实测，无需 UAC）；已启用自启时不要照安装器提示执行 `serve`；Windows 下以管理员权限运行的旧守护进程被安装器报 `STALE` 时，由用户在管理员 PowerShell 中结束旧进程并 `schtasks /Run /TN cua-driver-serve`；另说明升级维护时的 `stop` 与 `SKILL.md`“不 `stop` 共享守护进程”不冲突，匿名统计设置升级后保留，安装器每次升级都会重新执行 `connect` 写入 MCP。
+
 - 退役 `skills/pro-memory`（原手工维护 `.ai_memory/` 的纯文档协议），改为在根 README 外部工具表指向独立开源仓库 `Zker67/pro-memory`（`CLI + 极薄 Hook + Skill`，支持本地优先、按需 `.pro-memory/` 跨机随行及遗留 `.ai_memory/` 提炼迁移）；同步清理 `pro-summary`、`pro-handoff`、`pro-plans`、`pro-rule` 中的 `.ai_memory/` 耦合，skill 数量从 18 调整为 17。同时改造 `scripts/install-skills.sh` / `.ps1` 的 `--clean` 为基于目标目录 `.agent-kit-manifest` 的精准清理，避免误删独立仓库安装的 `pro-*` skill。
 
 - `pro-computer` 吸收 Google AI Studio × Cua 合作指南的 4 项实战优化：`SKILL.md` 列出 12 个日常高频桌面工具、补全成对裁剪参数（仅刷新 `element_token` 时传 `include_screenshot:false`、仅截屏时传 `include_accessibility_tree:false`）、明确后台填值优先使用无障碍 `set_value`，并提醒目标应用已开时避免重复 `launch_app` 且留意 `launch_app` / `invoke_menu` 可能抢前台焦点；`references/install.md` 补充 macOS 26 直接访问屏幕确认提示。

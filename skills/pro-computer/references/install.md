@@ -161,6 +161,12 @@ cua-driver call list_apps
 # 升级 cua-driver CLI
 cua-driver update --apply
 
+# 让常驻守护进程换用新版本：安装器不会重启已在运行的守护进程
+cua-driver stop
+cua-driver autostart kick
+# 确认 binary 一行已是新版本，且无 warning
+cua-driver doctor
+
 # 刷新本地官方 Skill 包；若采用单入口方案，更新后顺手再跑一次 skills uninstall 清理重新建立的软链
 cua-driver skills update
 cua-driver skills uninstall
@@ -169,7 +175,14 @@ cua-driver skills uninstall
 cua-driver skills path
 ```
 
-若 `cua-driver update --apply` 再次自动写入了 MCP 配置，按第 2 步重新移除即可。
+升级后的守护进程重启说明：
+
+- 这里的 `cua-driver stop` 属于升级维护，与 `SKILL.md` 中“任务结束不要 `stop` 共享守护进程”不冲突；重启后用 `cua-driver status` 确认 pid 已变化。
+- 已启用自启时，**不要**照安装器结尾的提示执行 `cua-driver stop && cua-driver serve`，`serve` 会占住一个前台终端；用 `cua-driver autostart kick` 拉起计划任务即可，无需 UAC。
+- Windows 自启的守护进程以管理员权限（RunLevel=Highest）运行，安装器无权结束它，可能提示 `STALE`。若 `cua-driver stop` 无效或 `status` 仍显示旧 pid，由用户在管理员 PowerShell 中执行（会弹一次 UAC）：`Stop-Process -Id <旧 pid> -Force; schtasks /Run /TN cua-driver-serve`。
+- 匿名统计的关闭设置会保留，升级后不必重新执行 `cua-driver telemetry disable`。
+
+若 `cua-driver update --apply` 再次自动写入了 MCP 配置（安装器每次都会重新执行 `cua-driver connect`），按第 2 步重新移除即可。
 
 ---
 
