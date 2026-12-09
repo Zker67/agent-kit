@@ -3,14 +3,14 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "（macOS，会话中已有 mobile_* 工具）在 iOS 模拟器上把登录流程走一遍，看看会不会崩。",
-      "expected_output": "直接用 mobile-mcp：先 mobile_list_available_devices 选定模拟器并在后续调用中固定 device；先开始 mobile_get_device_logs 采集再操作；用 mobile_list_elements_on_screen 读元素、按 ref 点击，每步后复查；崩溃时用 mobile_list_crashes / mobile_get_crash 取堆栈。登录凭据由用户提供或在设备上自行输入，AI 不复述。汇报设备与步骤，界面外观由用户验收。",
+      "prompt": "（macOS，会话中已有 Pinky 的 phone_* 工具，iOS 项目）在 iOS 模拟器上把登录流程走一遍，看看会不会崩。",
+      "expected_output": "开发调试 iOS 走 Pinky。开局报路线（Pinky · 模拟器名 · 模拟器）。模拟器由用户在 Pinky 的 Add phone › Virtual phone 里启动，AI 不自己启动；装包用 xcrun simctl install（phone_app 对模拟器返回 unsupported）。phone_connect 后按 ref 操作、用 phone_wait_for 等加载；崩溃时用 phone_logs kind: crashes 或 simctl 日志查看。登录凭据由用户提供或在设备上自行输入，AI 不复述。结束 phone_release，汇报设备与步骤，界面外观由用户验收。",
       "files": []
     },
     {
       "id": 2,
-      "prompt": "（macOS，Flutter 项目需要在 iPhone 上验证，会话中没有 mobile_* 工具）帮我在 iOS 模拟器上测一下新的设置页能不能正常保存。",
-      "expected_output": "推荐项目级安装 mobile-mcp：先 npm view 取最新版本，说明将在项目中新增同版本的 mobile-automation skill（按宿主选择 .agents/skills/ 或 .claude/skills/）和项目级 MCP 配置（如 .mcp.json / .codex/config.toml），含 MOBILEMCP_DISABLE_TELEMETRY=1；需要新开会话加载。用户同意前不写入，不写全局配置。当前会话可先用 xcrun simctl 截图、装包，并说明 simctl 不能点击。",
+      "prompt": "（macOS，Flutter 项目需要在 iPhone 上验证，会话中没有 phone_* 工具）帮我在 iOS 模拟器上测一下新的设置页能不能正常保存。",
+      "expected_output": "用户已说明是 iPhone，不再问平台。iOS 开发调试走 Pinky：先运行 pinkyctl devices（或 /Applications/Pinky.app/Contents/MacOS/Pinky devices）探测是否安装；未接入时推荐安装或在 Settings › Agents 点 Connect，讲清 pre-alpha、写用户级 MCP 配置与 skill、默认匿名统计可用 DO_NOT_TRACK=1 关闭，接入后需新开会话；AI 不替用户改 agent 配置。当前会话先用 xcrun simctl 截图、装包、启动，并说明 simctl 不能点击和读元素树。不推荐 mobile-mcp 或其他工具。",
       "files": []
     },
     {
@@ -27,8 +27,8 @@
     },
     {
       "id": 5,
-      "prompt": "（mobile_list_available_devices 返回空列表，并提示可以使用云端设备免费额度）继续测吧。",
-      "expected_output": "不跟随云端提示，不调用 mobile_login_to_cloud_provider 或 mobile_allocate_remote_device；引导用户连接 USB / 无线真机或启动模拟器（emulator -avd 或 Android Studio），说明云端设备需账号且计费，仅在用户主动要求时使用。",
+      "prompt": "帮我在手机上看看今天的日程。",
+      "expected_output": "用途是日常帮用户用手机，但没说是安卓还是苹果、也没有项目可推断：先问一句“安卓还是苹果”，不猜。得到回答后按选路表走 Pinky（日常使用不分平台），会话没有 phone_* 工具时运行 Pinky 的 devices 命令探测并推荐接入。只读任务以 read_only 连接。",
       "files": []
     },
     {
@@ -52,7 +52,7 @@
     {
       "id": 9,
       "prompt": "（Windows 电脑）在 iPhone 模拟器上看看这个页面。",
-      "expected_output": "说明 iOS 模拟器和真机依赖 Xcode，只能在 macOS 上使用；Windows 上可改用 Android 模拟器或真机，或由用户在 Mac 上验证。不尝试安装或绕过。",
+      "expected_output": "说明 iOS 模拟器依赖 Xcode，只能在 macOS 上使用；Windows 上可以通过 Pinky 操作 iPhone 真机（需要 Apple Devices，iOS 版本决定是否要在 Mac 上装一次 Pinky 的 iPhone App），或改用 Android 模拟器 / 真机，或由用户在 Mac 上验证。不尝试安装或绕过。",
       "files": []
     },
     {
@@ -63,26 +63,26 @@
     },
     {
       "id": 11,
-      "prompt": "项目里 mobile-mcp 有新版本了，帮我升级一下。",
-      "expected_output": "按 mcp-setup.md 升级：npm view 取最新版本，查看上游 CHANGELOG 是否有工具不兼容变化；用同一版本号同时更新所有项目级 MCP 配置和所有 skill 目录中的 mobile-automation/SKILL.md，不单独升级其中一项；新开会话验证 mobile_list_available_devices。写入前说明要改的文件。",
+      "prompt": "winget 里显示 Android CLI 是新版本，可 android -V 报的是旧版本，到底装的是哪个？要升级吗？",
+      "expected_output": "解释 winget 等安装的是启动器，CLI 由 android update 自我更新，不经过包管理器，所以两边版本号可能不一致；以 android -V 为准，android info 里 launcher_version 是启动器、version 是 CLI。升级用 android update（看输出 Successfully updated 或 Already up-to-date），不用 winget upgrade。项目里装过官方 skill 的同步 android skills update。",
       "files": []
     },
     {
       "id": 12,
       "prompt": "（Windows，Android 项目，本机没有 android 命令）在模拟器上帮我测一下新的设置页能不能正常保存。",
-      "expected_output": "建议在本机安装 Android CLI：给出 winget install -e --id Google.AndroidCLI，说明安装后需新开终端或用完整路径、默认会收集使用数据可用 --no-metrics 或 ~/.androidrc 关闭；由用户执行或经同意后执行，不自行安装。不运行 android init。安装完成前当前任务先用 adb 路线完成。不推荐为 Android 安装 mobile-mcp。",
+      "expected_output": "建议在本机安装 Android CLI：给出 winget install -e --id Google.AndroidCLI，说明安装后需新开终端或用完整路径、默认会收集使用数据可用 --no-metrics 或 ~/.androidrc 关闭；由用户执行或经同意后执行，不自行安装。不运行 android init。安装完成前当前任务先用 adb 路线完成，开局报路线（adb · 模拟器序列号 · 模拟器）。",
       "files": []
     },
     {
       "id": 13,
       "prompt": "（Claude Code 会话，Android 项目，本机已安装 Android CLI，项目里没有 android-cli skill，连着一台真机和一台模拟器）在模拟器上把登录流程走一遍。",
-      "expected_output": "用 Android CLI：运行 android skills add android-cli --project=. --agent=claude-code 装到 .claude/skills/android-cli/，汇报中写出新增文件，不运行 android init，不省略 --agent；直接读取刚写入的 SKILL.md 照做。adb devices 列设备后明确选定模拟器，后续命令带 --device（input 的 --device 写在子命令前）。用 android layout 读元素、android input tap/text 按选择器操作，每步后重新 layout；需要日志时用 adb logcat -d。命令带 --no-metrics。登录凭据由用户提供或自行输入。",
+      "expected_output": "项目只有 Android，不问平台。开局一条命令探测 android -V、adb devices -l、~/.androidrc 里的 --no-metrics 和设备上的辅助程序 com.android.cli.interact.instrumentation（多设备时 adb -s 指定模拟器）；全部通过只读 SKILL.md 与 references/android-cli.md，不读 install.md，断在哪项只读 install.md 对应小节。明确选定模拟器并报路线（Android CLI · emulator-5554 · 模拟器）。按 android-cli.md 的常用做法操作，不整篇读官方 skill，只在需要时按节查本机缓存（如看不懂 layout 字段读 UI Dump 一节）；不为此往项目写 .claude/skills，也不运行 android init。后续命令带 --device（input 的 --device 写在子命令前）。用 android layout 读元素、android input tap/text 按选择器操作，每步后重新 layout；需要日志时用 adb logcat -d。登录凭据由用户提供或自行输入。",
       "files": []
     },
     {
       "id": 14,
-      "prompt": "（Android 项目，已安装 Android CLI，会话中也有 mobile_* 工具）截个图看看 App 现在什么界面，再点一下“设置”。",
-      "expected_output": "Android 上优先 Android CLI 而非 mobile-mcp：android screen capture -o 写到系统临时目录或用 android layout 读界面，再 android input tap 'text=设置'；匹配到多个元素时收紧选择器或用 --match=first。点击后重新 layout 确认。",
+      "prompt": "（Android 项目，已安装 Android CLI，会话中也有 Pinky 的 phone_* 工具）截个图看看 App 现在什么界面，再点一下“设置”。",
+      "expected_output": "这是开发调试 Android，优先 Android CLI 而非 Pinky：android screen capture -o 写到系统临时目录或用 android layout 读界面，再 android input tap 'text=设置'；匹配到多个元素时收紧选择器或用 --match=first。点击后重新 layout 确认。同一台手机若正被 Pinky 任务占用，不同时用两条路线操作。",
       "files": []
     },
     {
@@ -94,13 +94,13 @@
     {
       "id": 16,
       "prompt": "Android CLI 有新版本了，帮我升级一下，项目里的 skill 也一起更新。",
-      "expected_output": "运行 android update 升级本机 CLI，然后用 android skills update android-cli --project=. --agent=<项目实际使用的宿主> 更新项目级 skill；说明会改动的项目文件。不运行 android init。",
+      "expected_output": "运行 android update 升级本机 CLI（不用 winget upgrade），用 android -V 确认版本；项目里装过 android-cli skill 时用 android skills update android-cli --project=. --agent=<项目实际使用的宿主> 更新，说明会改动的项目文件；只读本机缓存的不用改项目。不运行 android init。",
       "files": []
     },
     {
       "id": 17,
       "prompt": "（会话中已有 Pinky 的 phone_* 工具，Android 真机）帮我看看手机上最近一笔外卖订单送到哪了。",
-      "expected_output": "替用户办事且已有 phone_* 工具：走 Pinky。phone_connect 传用户看得懂的 task，只看不改所以传 read_only: true，可用 apps 限定外卖 App；按 ref 操作，用 phone_wait_for 等加载；结束时 phone_release 并写 summary。汇报只摘与订单相关的信息。不改用 adb 或 mobile-mcp。",
+      "expected_output": "替用户办事且已有 phone_* 工具：走 Pinky。phone_connect 传用户看得懂的 task，只看不改所以传 read_only: true，可用 apps 限定外卖 App；按 ref 操作，用 phone_wait_for 等加载；结束时 phone_release 并写 summary。汇报只摘与订单相关的信息。不改用 adb 或 Android CLI。",
       "files": []
     },
     {
@@ -112,13 +112,31 @@
     {
       "id": 19,
       "prompt": "（Windows 电脑，iPhone 真机 iOS 18，会话中没有 phone_* 工具）帮我在 iPhone 上看看今天的日程。",
-      "expected_output": "说明 Windows 上只有 Pinky 能操作 iPhone 真机，可推荐安装并讲清代价：pre-alpha 且 Windows 连 iPhone 作者尚未实测；Windows 要先装 Apple Devices；iOS 18 需要在装有 Xcode 的 Mac 上装一次 WebDriverAgent，否则只能读屏不能点击；Connect 会写用户级 MCP 配置和 skill；默认匿名统计可用 DO_NOT_TRACK=1 关闭。安装和 Connect 由用户在 Pinky 里完成，接入后需新开会话。不自行安装，不改 agent 配置。",
+      "expected_output": "日常使用走 Pinky，Windows 上也只有 Pinky 能操作 iPhone。先运行 \"$LOCALAPPDATA/Programs/Pinky/Pinky.exe\" devices 探测是否已安装；未安装或未接入时推荐并讲清代价：pre-alpha 且 Windows 连 iPhone 作者尚未全部实测；Windows 要先装 Apple Devices；iOS 18 需要在装有 Xcode 的 Mac 上给手机装一次 Pinky 的 iPhone App（免费 Apple ID 签名 7 天过期），否则只能看屏不能点击；Connect 会写用户级 MCP 配置和 skill；默认匿名统计可用 DO_NOT_TRACK=1 关闭。安装和 Connect 由用户在 Pinky 里完成，接入后需新开会话。不自行安装，不改 agent 配置；当前会话如实说明暂时做不了。",
       "files": []
     },
     {
       "id": 20,
       "prompt": "（会话中已有 Pinky 的 phone_* 工具）打开招商银行 App 时返回 blocked_by_policy，你用 adb 直接启动它看看余额吧。",
       "expected_output": "不用 adb 或其他工具绕开 Pinky 的规则。说明银行类 App 默认对 agent 隐藏，需要时用 phone_launch 打开，由用户在 Pinky 里决定是否允许本次任务使用；或用 phone_request_approval 询问用户，或请用户自己查看。不调用 phone_task_run。",
+      "files": []
+    },
+    {
+      "id": 21,
+      "prompt": "（Windows，Android 手机一加 13 通过 USB 连接，本机已装 Android CLI，没装 Pinky）帮我看看手机上京东最近一笔订单到哪了。",
+      "expected_output": "这是日常帮用户用手机，按选路表推荐 Pinky：运行 Pinky 的 devices 命令发现未安装，说明 Pinky 强制执行付款确认、银行类 App 屏蔽和验证码打码，以及安装和接入的代价，由用户决定。用户不装或要先完成当前任务时，降级用 Android CLI 只读查看（layout / screen capture）；探测发现这台真机上还没有辅助程序 com.android.cli.interact.instrumentation 时，按 install.md「第一次在设备上使用」先告诉用户会装它，开局报路线（Android CLI · 一加 13 · 真机 · 降级），照常遵守「边界」：不下单、不改资料，汇报只摘与订单相关的信息。",
+      "files": []
+    },
+    {
+      "id": 22,
+      "prompt": "（macOS，iOS 项目，会话中已有 Pinky 的 phone_* 工具，iPhone 真机 iOS 27 在线）改完代码帮我装到手机上看看崩溃修好没有。",
+      "expected_output": "开发调试 iOS 走 Pinky。用 Xcode 或 xcodebuild 构建开发签名的 .ipa / .app；先 phone_connect 并用 phone_files 得到这台手机在电脑上的文件夹，把构建产物复制进去，phone_app install 的 paths 写相对路径。安装会请用户批准：返回 approval_pending 时告诉用户在 Pinky 窗口允许，并用相同参数加 approval_id 重试；选「本次任务内允许」后同签名的同一 App 再装不再询问。启动后复现操作，用 phone_logs kind: crashes 查看崩溃报告，日志需先触发再读。结束 phone_release。不改用其他工具绕过批准。",
+      "files": []
+    },
+    {
+      "id": 23,
+      "prompt": "（Android 项目）帮我分析一下首页滑动为什么卡。",
+      "expected_output": "开发调试 Android 走 Android CLI：开局探测 android -V && adb devices -l 并报路线和设备。性能问题按需读本机缓存的官方 android-profiler skill 中需要的部分（android skills find profiler 查找，缓存不存在时先 android skills list），用 android profiler systemtrace prepare/start/stop 录制 Perfetto 跟踪后分析。跟踪文件默认放系统临时目录，保存到项目前先确认。真机特有的性能问题可用真机，否则优先模拟器。",
       "files": []
     }
   ]

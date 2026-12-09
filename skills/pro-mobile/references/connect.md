@@ -1,6 +1,6 @@
 # 连接设备
 
-Android CLI、mobile-mcp 和命令路线都要先让电脑看到设备。USB 调试和无线调试是同一条真机路线：连好后在 `adb devices` 中都表现为一个序列号，USB 是设备序列号，无线是 `<ip>:<port>`，后续用法完全相同。
+Android CLI 和命令路线都要先让电脑看到设备（Pinky 自带 adb，手机在它的 Add phone 里连接，见 [安装与准备](./install.md) 的 Pinky 一节）。USB 调试和无线调试是同一条真机路线：连好后在 `adb devices` 中都表现为一个序列号，USB 是设备序列号，无线是 `<ip>:<port>`，后续用法完全相同。
 
 开启开发者选项、在手机上点授权、输入配对码这些步骤由用户在手机上完成；AI 说明步骤、运行检查命令。
 
@@ -84,10 +84,11 @@ emulator -list-avds
 emulator -avd <名称>
 ```
 
-已安装 Android CLI 时也可以用 `android emulator list` 和 `android emulator start <名称>`，见 [Android CLI](./android-cli.md)。也可以在 Android Studio 的 Device Manager 中启动。启动后在 `adb devices` 中显示为 `emulator-5554` 一类序列号。`emulator` 位于 Android SDK 的 `emulator/` 目录，不在 PATH 中时用完整路径或从 Android Studio 启动。
+已安装 Android CLI 时也可以用 `android emulator list` 和 `android emulator start <名称>`。也可以在 Android Studio 的 Device Manager 中启动。启动后在 `adb devices` 中显示为 `emulator-5554` 一类序列号。`emulator` 位于 Android SDK 的 `emulator/` 目录，不在 PATH 中时用完整路径或从 Android Studio 启动。
 
-## iOS（仅 macOS）
+## iOS
 
-- 模拟器：`xcrun simctl list devices` 查看，`xcrun simctl boot "<设备名>"` 启动，`open -a Simulator` 显示窗口。
-- 真机：用 USB 连接，在手机上点“信任此电脑”；iOS 16 及以上还需在“设置 → 隐私与安全性”中打开“开发者模式”。`xcrun devicectl list devices` 可查看已连接设备。
-- Windows 与 Linux 无法连接 iOS 设备进行调试。
+iPhone 和 iOS 模拟器都通过 Pinky 操作，连接在 Pinky 的 Add phone 里完成，各 iOS 版本的要求见 [安装与准备](./install.md) 的 Pinky 一节。
+
+- 真机：用 USB 连接，在手机上点“信任此电脑”，在“设置 → 隐私与安全性”中打开“开发者模式”。Windows 要先装 Apple Devices（或 iTunes）。macOS 上 `xcrun devicectl list devices` 可查看已连接设备。
+- 模拟器（仅 macOS，依赖 Xcode）：由用户在 Pinky 的 Add phone › Virtual phone 里 Start。只用 `simctl` 兜底时，`xcrun simctl list devices` 查看，`xcrun simctl boot "<设备名>"` 启动，`open -a Simulator` 显示窗口。

@@ -1,6 +1,6 @@
 # 命令路线（降级）
 
-这是降级路线：Android 优先用 [Android CLI](./android-cli.md)，iOS 优先用 mobile-mcp。以下情况直接用 `adb`（Android）或 `xcrun simctl`（iOS 模拟器，仅 macOS）：用户不想安装上述工具；工具还没装好或要等新会话；只需一两条命令；或需要 Android CLI 没有的能力（日志、崩溃缓冲区、`adb reverse`、录屏）。设备连接见 [连接设备](./connect.md)。
+这是兜底路线：Android 开发调试优先用 [Android CLI](./android-cli.md)，iOS 用 [Pinky](./pinky.md)。以下情况直接用 `adb`（Android）或 `xcrun simctl`（iOS 模拟器，仅 macOS）：用户不想安装上述工具；工具还没装好或要等新会话；只需一两条命令；或需要 Android CLI 没有的能力（日志、崩溃缓冲区、`adb reverse`、录屏）。设备连接见 [连接设备](./connect.md)。
 
 ## 通用约定
 
@@ -24,7 +24,7 @@ adb pull /sdcard/screen.png
 adb shell rm /sdcard/screen.png
 ```
 
-界面元素树（相当于 mobile-mcp 的元素列表）：
+界面元素树（相当于 `android layout`，但没有交互信息）：
 
 ```bash
 adb shell uiautomator dump /sdcard/ui.xml
@@ -49,7 +49,7 @@ adb shell input text "hello%sworld"                 # 空格写成 %s；不支�
 adb shell input keyevent KEYCODE_BACK               # 还有 KEYCODE_HOME、KEYCODE_ENTER、KEYCODE_APP_SWITCH
 ```
 
-中文或长文本可先写入剪贴板再粘贴，或改用 mobile-mcp 的 `mobile_type_keys`。每次操作后重新 dump 或截图确认结果。部分国产系统需在开发者选项中打开“USB 调试（安全设置）”后 `input` 才生效。
+中文或长文本可先写入剪贴板再粘贴。每次操作后重新 dump 或截图确认结果。部分国产系统需在开发者选项中打开“USB 调试（安全设置）”后 `input` 才生效。
 
 ## App
 
@@ -114,4 +114,4 @@ xcrun simctl openurl booted "<URL 或 deep link>"
 xcrun simctl spawn booted log stream --predicate 'process == "<App 名>"'
 ```
 
-`simctl` 没有点击和读取元素树的命令；iOS 需要界面交互时使用 mobile-mcp。iOS 真机构建与安装交给 Xcode 或项目框架（如 `flutter run`、`npx expo run:ios`）。
+`simctl` 没有点击和读取元素树的命令；iOS 需要界面交互时用 [Pinky](./pinky.md)（模拟器由用户在 Pinky 里启动）。iOS 真机构建与安装交给 Xcode 或项目框架（如 `flutter run`、`npx expo run:ios`）。

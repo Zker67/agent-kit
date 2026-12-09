@@ -1,43 +1,60 @@
 ---
 name: pro-mobile
-description: 📱 手机使用。agent 需要操作手机、模拟器或移动 App 时触发（无论用户是否提到手机）：运行调试 App、点击输入、截图、读界面、看日志崩溃、手机浏览器看本地页、替用户在真机上查信息或发消息等。按场景选路（私人真机办事优先 Pinky，Android 开发优先 Android CLI，iOS 用 mobile-mcp，adb / simctl 降级）并守住安全边界。仅做网页响应式预览时交给浏览器，不触发。
+description: 📱 手机使用。agent 需要操作手机、模拟器或移动 App 时触发（无论用户是否提到手机）：运行调试 App、点击输入、截图、读界面、看日志崩溃、替用户在真机上查信息或发消息等。按用途与平台选路（日常用手机和 iOS 用 Pinky，Android 开发用 Android CLI，adb / simctl 兜底）并守住安全边界。仅做网页响应式预览时不触发。
 ---
 
 # Pro Mobile
 
-教 AI 在需要手机时选对路线、连上设备、守住边界。选定路线后，按对应的参考文档操作；这些文档已经把安装、配置和用法核实过，照做即可，不必重新探索。
+教 AI 在需要手机时选对路线、连上设备、守住边界。文档分三层，按需往下读：本文件负责选路、探测和边界；选定路线后只读那条路线的用法文件；探测失败（没装、没接入、要升级）才读安装文档。
 
 ## 选路
 
-| 场景 | 路线 | 按需读取 |
-|---|---|---|
-| 替用户在其私人真机上办事（查信息、发消息、下单等，非开发），会话中已有 `phone_*` 工具 | **Pinky**（首选） | [Pinky](./references/pinky.md) |
-| 同上，会话中没有 `phone_*` 工具 | **可推荐安装 Pinky**；当前任务按下面的路线做 | [Pinky](./references/pinky.md) |
-| Windows / Linux 上操作 iPhone 真机 | **Pinky**（唯一路线） | [Pinky](./references/pinky.md) |
-| Android 真机或模拟器，本机有 `android` 命令 | **Android CLI**（首选） | [Android CLI](./references/android-cli.md) |
-| Android 真机或模拟器，本机没有 `android` 命令 | **建议在本机安装 Android CLI** | [Android CLI](./references/android-cli.md) |
-| iOS 模拟器或真机，会话中已有 `mobile_*` 工具 | **mobile-mcp** | [mobile-mcp 用法](./references/mcp-usage.md) |
-| iOS 或跨平台项目需要操作 iOS 界面，还没配置 mobile-mcp | **推荐项目级安装 mobile-mcp 与 mobile-automation skill** | [项目级安装](./references/mcp-setup.md) |
-| 用户不想安装上述工具；或只需 adb 独有能力（日志、崩溃缓冲区、`adb reverse` 映射开发服务器、录屏）；或 iOS 模拟器只需截图、装包、打开链接 | **adb / xcrun simctl 命令**（降级） | [命令路线](./references/adb.md) |
-| 设备没连上、无线调试断开、找不到设备 | 先连接设备 | [连接设备](./references/connect.md) |
-| 只看网页在窄屏下的布局 | 不用本 skill | 交给浏览器路线；只有真机特有的问题（触摸、键盘、系统浏览器差异）才转回来 |
+先定三件事：**用途**（日常帮用户用手机，还是开发调试 App）、**手机平台**（安卓还是苹果）、**电脑系统**（Windows 还是 macOS，AI 从运行环境自行判断）。再查表：
 
-判断顺序：
+| 用途 | 手机 | Windows 电脑 | macOS 电脑 |
+|---|---|---|---|
+| 日常帮用户用手机（查信息、看消息、发消息、下单等） | 安卓 / 苹果 | **Pinky** | **Pinky** |
+| 开发调试 App | 安卓 | **Android CLI**，`adb` 兜底 | **Android CLI**，`adb` 兜底 |
+| 开发调试 App | 苹果 | **Pinky** | **Pinky**，`xcrun simctl` 兜底 |
 
-0. **替用户办事，还是开发调试**：任务是在用户自己的真机上替用户做事（看消息、查订单、发消息、下单），会话里有 `phone_*` 工具就用 Pinky，因为付款等确认步骤、银行类 App 屏蔽和验证码打码由 Pinky 强制执行，不靠 AI 自觉。没有时可以推荐用户安装，并说明 [Pinky](./references/pinky.md) 中列出的代价；用户不装，就按下面的路线做，并照常遵守「边界」。开发调试自己的 App 按下面第 1 至 5 条选路；会话里只有 `phone_*` 工具、没有更合适的工具时，也可以用 Pinky 的装包、日志和设备开关工具。
-1. **Android**：`android -V` 能运行就用 Android CLI，即使会话里已有 `mobile_*` 工具也优先 Android CLI。当前项目还没有官方 `android-cli` skill 时，用 `android skills add` 按宿主装到项目级目录，在汇报中写出新增的文件；不运行 `android init`，它会装进所有检测到的 agent 的用户级目录。
-2. **Android 但本机没有 `android`**：建议用户在本机安装 Android CLI，说明安装命令和数据收集的关闭方法，由用户执行或在用户同意后执行。安装完成前，当前任务先走命令路线；会话里已有 `mobile_*` 工具时也可以用它。
-3. **iOS**：会话里有 `mobile_*` 工具就直接用，项目里装有 `mobile-automation` skill 时一并遵循。没有时，项目需要多步界面操作，就推荐项目级安装：MCP 配置和 `mobile-automation` skill 一起装，取仓库最新版本且两者版本一致；说明会新增或修改哪些文件、使用哪个版本、需要新开会话才会加载。用户同意后再写入；不写入用户级或全局配置，除非用户明确要求。
-4. 用户不想安装，或配置后要等新会话才能用，就走命令路线完成当前任务。Android CLI 路线里的日志、崩溃缓冲区、`adb reverse` 和录屏也用命令路线中的 `adb` 命令。
-5. 缺前置工具（`adb`、Node.js、Xcode）时，说明缺什么和怎么准备，不自行安装。
+只看网页在窄屏下的布局不用本 skill，交给浏览器路线；只有真机特有的问题（触摸、键盘、系统浏览器差异）才转回来。
+
+### 判断顺序
+
+1. **定用途**：在用户自己的手机上替用户做事（看消息、查订单、发消息、下单）是日常使用；运行、测试、排查正在开发的 App 是开发调试。
+2. **定平台**：用户说了就照办；项目只有一个平台（只有 `AndroidManifest.xml` / `build.gradle` 是安卓，只有 `*.xcodeproj` / `*.xcworkspace` 是苹果）就按项目定。其余情况（只说了“手机”、Flutter / React Native 等跨平台项目、日常使用没提机型）先问一句“安卓还是苹果”，不猜。
+3. **探测一步**，同时确认工具可用和设备在线：
+
+   | 路线 | 探测 | 通过后读 | 失败时读 |
+   |---|---|---|---|
+   | Pinky | 会话里有 `phone_*` 工具即通过；没有时运行 `devices` 命令看是否装了、手机是否在线：Windows `"$LOCALAPPDATA/Programs/Pinky/Pinky.exe" devices`，macOS `pinkyctl devices` 或 `/Applications/Pinky.app/Contents/MacOS/Pinky devices`（不要用 `pinky`，会撞上 coreutils 的同名命令） | [Pinky 用法](./references/pinky.md) | [安装与准备](./references/install.md) 的 Pinky 一节 |
+   | Android CLI | 一条命令查四项：`android -V && adb devices -l && grep -x -- --no-metrics ~/.androidrc && adb shell pm path com.android.cli.interact.instrumentation`（多台设备时 `adb -s <序列号> shell ...`） | [Android CLI 用法](./references/android-cli.md) | 按断在哪一项读 [安装与准备](./references/install.md) 的对应小节：`android` 不存在 →「安装」；`.androidrc` 没有 `--no-metrics` →「关闭数据收集」；最后一步没有输出（设备上没有辅助程序）→「第一次在设备上使用」；最后一步报 `no devices` 或 `unauthorized` 是设备没连好，读 [连接设备](./references/connect.md) |
+   | adb / simctl | `adb devices -l`；iOS 模拟器 `xcrun simctl list devices booted` | [命令路线](./references/adb.md) | [安装与准备](./references/install.md) 的「其他前置工具」 |
+
+   探测全部通过就只读用法文件，不读安装文档；安装文档里的事处理完一次，下次探测就会通过。工具在、设备不在（列表为空、`unauthorized`、`offline`、无线调试掉线）时读 [连接设备](./references/connect.md)。
+4. **开局报路线**：动手前先用一行告诉用户选了什么，例如“路线：Android CLI · 一加 13（723c470e）· 真机”或“路线：Pinky · iPhone 15 · 真机 · 只读”。
+5. 按所选路线的用法文件操作。
+
+### 探测失败时
+
+- **Pinky 没装或没接入当前 agent**：按安装文档推荐接入并讲清代价，接入后要新开会话。当前任务先降级：安卓走 Android CLI（没有就 adb）并照常遵守「边界」；苹果在 macOS 上只能用 `xcrun simctl` 操作模拟器（截图、装包、打开链接，不能点击），在 Windows 上做不了，如实告诉用户。
+- **本机没有 `android`**：按安装文档建议安装，由用户执行或在用户同意后执行。安装完成前当前任务先走 adb。
+- **用户不想安装**，或只需一两条命令：走 [命令路线](./references/adb.md)。
+
+### 路线之间的分工
+
+- Android CLI 路线里，日志、崩溃缓冲区、`adb reverse` 映射开发服务器和录屏仍用 `adb`，Android CLI 没有对应命令。
+- 开发调试安卓时，即使会话里有 `phone_*` 工具，也优先 Android CLI：它能按选择器操作、构建部署、管理模拟器，Pinky 不能。
+- 同一台手机同一时间只用一条路线：Pinky 任务进行中，不再用 adb 或 Android CLI 操作这台手机；Pinky 拒绝或用户拒绝的事，不换别的工具去做。
+- 会话里已经挂了其他手机 MCP 工具（如 mobile-mcp 的 `mobile_*`）时，不主动使用；用户点名要用时再按其工具说明操作，照常遵守「边界」。
 
 ## 设备
 
 - USB 调试和无线调试是同一条真机路线：连好后都只是 `adb devices` 中的一个序列号，后续用法相同。连接、配对和掉线处理见 [连接设备](./references/connect.md)。
-- 开始操作前先列设备。有多台时明确指定一台并在汇报中写出；不默认使用第一台。
-- 用户没有指定时，开发调试优先用模拟器；需要真机特有能力（相机、推送、性能、厂商系统差异）或用户指定时用真机。
-- iOS 模拟器只能在 macOS 上使用（依赖 Xcode）。iOS 真机在 macOS 上可用 mobile-mcp 或 Pinky；在 Windows 与 Linux 上只有 Pinky 能操作（iOS 17.4 以上，Pinky 作者注明这一组合尚未实测），否则只能用 Android。
-- 找不到设备时，引导用户连接本地设备或启动模拟器。mobile-mcp 在无设备时会提示改用云端设备，不跟随该提示；云端设备（包括 mobile-mcp 的云端设备和 Android CLI 的 `android device remote` 远程真机）需要账号登录、可能计费，只在用户主动要求时使用。
+- 开始操作前先列设备。有多台时明确指定一台并在开局路线里写出；不默认使用第一台。
+- 用户没有指定时，开发调试优先用模拟器；需要真机特有能力（相机、推送、性能、厂商系统差异）或用户指定时用真机。日常使用就是用户自己的真机。
+- iOS 模拟器只能在 macOS 上使用（依赖 Xcode），由用户在 Pinky 的 Add phone › Virtual phone 里启动后，Pinky 才能操作它。
+- 找不到设备时，引导用户连接本地设备或启动模拟器。云端设备（如 Android CLI 的 `android device remote` 远程真机）需要账号登录、可能计费，只在用户主动要求时使用。
 
 ## 边界
 
