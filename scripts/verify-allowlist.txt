@@ -58,7 +58,8 @@ environments/codex/platform/windows.md:- 需要 Git Bash 时，从 PowerShell �
 environments/codex/README.md:公开配置不包含 server URL、token、个人 provider 或本机路径。把这些内容留在自己的 `config.toml`、环境变量或密钥管理方案中。
 environments/claude-code/README.md:不要把 token、密码、私有组织名、内网地址或本机绝对路径写进公开文件。`settings.example.json` 只保留与身份、路径无关的中性字段；权限白名单和 hooks 与本机强绑定，不进入公开骨架。
 environments/claude-code/CLAUDE.md:- Secrets via env vars and environment files; never hardcode. Validate external input at system boundaries; use parameterized queries; keep secrets out of logs and error messages.
-environments/gemini/platform/windows.md:- **Windows 执行环境**：常规 Git 操作及类 Unix 脚本优先使用 Git Bash (`C:\Program Files\Git\bin\bash.exe`)；Windows 原生任务与 `.ps1` 使用 PowerShell。
+environments/gemini/platform/windows.md:- **Windows 执行环境**：Antigravity 的 `run_command` 外层固定为 Windows PowerShell 5.1（当前不支持切换默认 shell，且不支持 `&&` / `||` 链式语法）。Windows 原生任务、`.ps1` 与常规命令直接使用 PowerShell 语法（用 `;` 分隔并检查 `$LASTEXITCODE` / `$?`）；需要执行 `.sh` 或类 Unix/Git Bash 管道时，由 PowerShell 显式调用 `& 'C:\Program Files\Git\bin\bash.exe' -lc "..."`。
+environments/gemini/README.md:- **推荐用法**：常规命令、Windows 原生任务与 `.ps1` 直接用 PowerShell 语法（`;` 分隔并检查 `$LASTEXITCODE` / `$?`）；需要跑 `.sh` 或类 Unix/Git Bash 管道时，从 PowerShell 显式调用 `& 'C:\Program Files\Git\bin\bash.exe' -lc "..."`。
 environments/gemini/GEMINI.md:- 严禁泄露 secrets、token、密码或敏感数据；凭据走环境变量，数据库一律参数化查询。
 environments/grok/README.md:仓库中的规则正文包含经过泛化的工具路由。安装后应按本机已经启用的 MCP、skill 和模型目录调整，不要复制个人 provider 或私有服务地址。
 environments/grok/AGENTS.md:- New modules/directories must include a Chinese README.md; existing modules' READMEs must be updated when public surface (API、CLI、配置项、目录结构) changes. Pure 内部小修不必动 README。

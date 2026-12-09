@@ -1,1 +1,1 @@
-- **Windows 执行环境**：常规 Git 操作及类 Unix 脚本优先使用 Git Bash (`C:\Program Files\Git\bin\bash.exe`)；Windows 原生任务与 `.ps1` 使用 PowerShell。
+- **Windows 执行环境**：Antigravity 的 `run_command` 外层固定为 Windows PowerShell 5.1（当前不支持切换默认 shell，且不支持 `&&` / `||` 链式语法）。Windows 原生任务、`.ps1` 与常规命令直接使用 PowerShell 语法（用 `;` 分隔并检查 `$LASTEXITCODE` / `$?`）；需要执行 `.sh` 或类 Unix/Git Bash 管道时，由 PowerShell 显式调用 `& 'C:\Program Files\Git\bin\bash.exe' -lc "..."`。

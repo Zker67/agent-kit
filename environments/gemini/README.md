@@ -31,7 +31,13 @@ PowerShell：
 - **工作区规则**：项目事实与业务约束，放置于工作区 `.agents/rules/`、根目录 `GEMINI.md` 或 `AGENTS.md`。
 - **Workflows**：重复的多步骤标准流程，放置于 `~/.gemini/antigravity/global_workflows/` 或工作区 `.agents/workflows/`。
 - **Skills**：专用能力、自动化脚本与参考资产，挂载至 `~/.gemini/antigravity/skills/` 或由 `skills.json` 声明。
-- **运行时与扩展**：模型选型（如 Gemini 3.7 Flash/Thinking）、MCP 服务器（如 `fast-context`、`context7`）、权限与 hooks 统一由 `~/.gemini/settings.json` 与 `~/.gemini/config/` 管理。
+- **运行时与扩展**：模型选型（如 Gemini 3.7 Flash/Thinking）、MCP 服务器（如 `fast-context`、`context7`）、权限与 hooks 统一由 `~/.gemini/settings.json`、`~/.gemini/antigravity-cli/settings.json` 与 `~/.gemini/config/` 管理。
+
+## Windows Shell 行为与限制
+
+- **外层 Shell 不可配置切换**：对照官方 CLI 配置 Schema（`https://antigravity.google/schemas/v1/settings.json`）、CLI 文档与桌面端/IDE 设置，Antigravity 当前未提供切换 agent 命令执行器默认 shell 的配置项。
+- **固定运行在 Windows PowerShell 5.1**：Windows 下 `run_command` 外层固定为 Windows PowerShell 5.1（不支持 `&&` / `||` 链式语法；`statusLine` / `title` 自定义命令在 Windows 上固定走 `cmd /c`），不能像 Claude Code 那样原生以 Git Bash 作为命令执行器。
+- **推荐用法**：常规命令、Windows 原生任务与 `.ps1` 直接用 PowerShell 语法（`;` 分隔并检查 `$LASTEXITCODE` / `$?`）；需要跑 `.sh` 或类 Unix/Git Bash 管道时，从 PowerShell 显式调用 `& 'C:\Program Files\Git\bin\bash.exe' -lc "..."`。
 
 ## 验证
 
