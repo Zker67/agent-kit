@@ -28,7 +28,7 @@ Treat any **✗** as a blocker. **⚠** items are judgment calls — fix unless 
 | Badge anchors resolve | Every `](#anchor)` points to a heading that actually exists in the file |
 | In-repo mentions linked | Every file, folder, doc or rule named outside code blocks and the tree has a relative link; 核心能力 rows link to their implementation |
 | Local links resolve | Every relative link points to an existing file, and every `file.md#anchor` to an existing heading in that file |
-| Relative links only | Local files use `./path`, not absolute `github.com/...` blob URLs |
+| Relative links only | Local files use relative paths (`docs/config.md` or `./docs/config.md`, either form), not absolute `github.com/...` blob URLs |
 | Sibling repo links | Each 协同关系 link resolves to a real repo (or is clearly a placeholder in template form) |
 | No dead images | Every `<img>` / `![]()` path exists in the repo |
 

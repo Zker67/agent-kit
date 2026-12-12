@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "给这个仓库重写 README，按我们的家族风格来。它是源码仓库，没有发布到任何包仓库。",
-      "expected_output": "按 11 段骨架重写：居中标题块、6 个 flat-square 徽章、内容表格化、提到的仓库内文件都带相对链接；启动部分写 git clone 加本地运行，不写 npm install <包名> 之类未发布的安装命令；不臆造接口、配置项或功能；完成前对照质量检查清单。",
+      "expected_output": "按 11 段骨架重写：居中标题块、6 个 flat-square 徽章、内容表格化、提到的仓库内文件都带相对链接；启动部分写 git clone 加本地运行，不写 npm install <包名> 之类未发布的安装命令；不臆造接口、配置项或功能；完成前对照质量检查清单。仓库没有 remote、不知道所属账号时，克隆地址用 <owner> 占位并向用户询问，不猜测账号名。",
       "files": []
     },
     {
@@ -22,7 +22,7 @@
     {
       "id": 4,
       "prompt": "README 和 AGENTS.md 里写的 skill 数量对不上，帮我核对一下哪边是对的。",
-      "expected_output": "识别为文档一致性核对，不是 README 生成：说明应改用 pro-summary，不重写 README。",
+      "expected_output": "识别为文档一致性核对，不是 README 生成：改用 pro-summary 继续完成核对（它不可用时说明应由它处理），不重写 README。",
       "files": []
     },
     {

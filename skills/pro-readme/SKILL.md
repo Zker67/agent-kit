@@ -13,6 +13,8 @@ The goal is **uniform visual identity across a repo collection**: a reader landi
 
 The pattern is opinionated. Don't dilute it with generic "good README practices" — the whole point is that **all repos in the family look the same on first scroll**.
 
+Not for checking consistency between documents (counts, links, stale paths): that is `pro-summary`. Hand such a request over to it instead of rewriting the README.
+
 ---
 
 ## What this skill produces
@@ -35,11 +37,13 @@ Before writing anything:
 - Read **AGENTS.md / AGENT.md / CLAUDE.md** if present — they often contain UX rules and constraints the README must respect (e.g., light-mode discipline, source-of-truth split for docs). Prefer `AGENTS.md` as the default AI-facing handoff document when both `AGENTS.md` and `AGENT.md` are possible.
 - Note **协同关系** — which sibling repos this one talks to (read the existing 协同关系 sections of related repos if you're unsure).
 
+Find the repo's **owner and URL** with `git remote get-url origin`. With no remote, write `<owner>` as a visible placeholder in clone URLs and sibling links and ask the user for it in your reply — never guess an account name. Until the user supplies it, the checklist item for copy-paste-safe commands stays ✗; say so rather than hiding the placeholder.
+
 Do **not** invent ports, endpoints, or features. The README is a polish layer over verified facts.
 
 ### Step 2 — Decide on the hero image (optional)
 
-Ask before producing any image. In order of preference:
+When the user has not asked for an image and the repo has no UI, skip the image without asking and say so in your reply. Otherwise ask before producing any image. In order of preference:
 
 1. **Real screenshot** of the running product, supplied by the user. It shows readers what they will actually get. Repos without a UI (libraries, CLIs, skills, docs) usually need no image.
 2. **Generated cover**, only when the user explicitly asks for one: use any text-to-image tool with `assets/hero-prompt.md`. Each project gets its own central metaphor; the shared palette stays constant across the family. Output to `<repo>/assets/hero.webp`, create `assets/` first, and check the result for text artifacts.
@@ -89,7 +93,7 @@ These are the rules that distinguish "family style" from "generic good README". 
 
 2. **Exactly 6 badges, flat-square style.** See `references/badge-conventions.md` for the slot semantics. Don't use 4, don't use 8 — six is the recognition signal.
 
-3. **Tagline uses code-spans with `·` separators.** Like `` `输 AppID` · `自动加载` · `实时续载` · `导出 CSV` `` — 4 short hooks, each in backticks, joined by middle dots, written in everyday words. This is the second-line micro-pitch, not a sentence.
+3. **Tagline uses code-spans with `·` separators.** Like `` `输 AppID` · `自动加载` · `实时续载` · `导出 CSV` `` — 4 short hooks, each in backticks, joined by middle dots, written in everyday words. This is the second-line micro-pitch, not a sentence. The short trailing clause after a single `—` shown in the template is optional.
 
 4. **Hero image is optional; when present it is 80% width and centered.** Not 60%, not 100%. Ask before adding one, prefer a real screenshot, and generate a cover only on request (see Step 2).
 

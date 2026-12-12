@@ -23,6 +23,7 @@ Placeholder convention: `{{like-this}}` for single-line slots, `<!-- LIST: thing
 [![{{Slot6Label}}](https://img.shields.io/badge/{{slot6-key}}-{{slot6-value}}-ff69b4?style=flat-square)](#{{anchor6}})
 
 [{{anchor4-label}}](#{{anchor4}}) · [核心能力](#核心能力) · [启动](#启动) · [{{api-or-flow}}](#{{api-or-flow-anchor}}) · [配置](#配置) · [协同关系](#协同关系)
+<!-- If slot 4 has no section of its own and {{anchor4}} would be #核心能力, drop the first nav item instead of linking 核心能力 twice -->
 
 </div>
 
@@ -48,13 +49,13 @@ Placeholder convention: `{{like-this}}` for single-line slots, `<!-- LIST: thing
 | **{{capability-2}}** | {{...}} |
 | **{{capability-3}}** | {{...}} |
 | **{{capability-4}}** | {{...}} |
-<!-- LIST: 6~10 rows total, ordered by user-visible importance -->
+<!-- LIST: usually 6~10 rows, ordered by user-visible importance. A small repo lists what it really does, even if that is 2 or 3 rows; do not split one behavior into several rows to reach a count -->
 
 ---
 
 ## 启动
 
-[VARIANT — repo is not a service (library / CLI / skill / docs)? Say so in one line, then replace the port table, Docker and health check below with `### 安装`, `### 更新`, `### 本地修改`, each with a real command block. Badge slot 3 changes to match, see `badge-conventions.md`.]
+[VARIANT — repo is not a service (library / CLI / skill / docs)? Say so in one line, then replace everything below in this section (port table, 本地运行, Docker, 健康检查) with `### 安装`, `### 更新`, `### 本地修改`, each with a real command block. Badge slot 3 changes to match, see `references/badge-conventions.md`.]
 
 ### 端口约定
 
@@ -153,7 +154,7 @@ Invoke-RestMethod -Method Post -Uri http://localhost:{{port}}/api/{{...}} `
 |---|---|---|
 | `{{VAR_NAME}}` | `{{default}}` | {{purpose}} |
 | `{{VAR_NAME}}` | `{{default}}` | {{purpose}} |
-<!-- LIST: every env var, in order: required → optional → tuning -->
+<!-- LIST: every env var, in order: required → optional → tuning. No env vars? Use the settings or command-line flag table the repo really has (rename the first column), or write one line saying there is nothing to configure -->
 
 **说明**：
 

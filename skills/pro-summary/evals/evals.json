@@ -10,19 +10,19 @@
     {
       "id": 2,
       "prompt": "启动命令在 README、AGENTS.md 和 docs/operations.md 里各写了一遍，三处还不一样。整理一下。",
-      "expected_output": "先选定该信息的权威位置（运行说明文档或项目已声明的主维护位置），以它为准核实正确命令；其他位置改为引用或摘要，不再各自维护完整版本；说明选择依据。",
+      "expected_output": "项目自己声明了信息归属时以它为准，否则按默认判断权威位置，并以它核实正确命令；其他位置改为引用或摘要，README 可以保留一行最短启动命令并链接到权威位置；说明选择依据。",
       "files": []
     },
     {
       "id": 3,
       "prompt": "README 太朴素了，重写一版好看点的，再配个封面图。",
-      "expected_output": "识别为 README 生成与美化，不属于一致性审查：说明应改用 pro-readme，不按本流程改写 README。",
+      "expected_output": "识别为 README 生成与美化，不属于一致性审查：改用 pro-readme 继续完成（它不可用时说明应由它处理），不按一致性审查流程改写 README。",
       "files": []
     },
     {
       "id": 4,
       "prompt": "把这次迁移的实施步骤写成计划放进 plans/。",
-      "expected_output": "识别为计划写作：说明应改用 pro-plans；本 skill 只在审查时检查 plans/README.md 与实际计划是否一致。",
+      "expected_output": "识别为计划写作：改用 pro-plans 继续完成（它不可用时说明应由它处理）；本 skill 只在审查时检查 plans/README.md 与实际计划是否一致。",
       "files": []
     },
     {
