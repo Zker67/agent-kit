@@ -5,7 +5,7 @@
 - 补齐 skill 行为用例：为 `pro-plans`、`pro-summary`、`pro-readme`、`pro-explain`、`pro-rule`、`pro-struct` 新增 `evals/evals.json`，共 28 条，各覆盖正向、相邻 skill 分界和授权边界三类；`pro-copy`、`pro-idea` 待定后再补。每条用例由未看过预期结果的独立 agent 在临时目录中按 `SKILL.md` 实际执行一次，27 条按原预期通过，`pro-readme` 一条因预期偏严而修正了用例。试跑方式写入 `AGENTS.md` 验证段，结果和记录下来的 `SKILL.md` 含糊点见 `plans/2026-09-16-repo-hardening/09-implementation-report.md`；该计划状态由 `[partial]` 改为 `[done]`。
 
 - 收敛 skill 之间的三类不一致：
-  - 设备类 skill 的共同边界：`pro-mobile` 的视觉验收补上“不以自己的截图判断代替用户验收，除非用户明确要求”，`pro-browser` 补上“保存截图或录屏到项目目录前先确认，避免误提交到仓库”，`pro-computer` 的同一句改为相同措辞。`scripts/verify.sh` 新增检查：对外写入授权、凭据、隐私摘录、截图落盘确认、视觉验收和“不授予额外权限”六条核心句必须在 `pro-browser`、`pro-computer`、`pro-mobile` 的 `SKILL.md` 中原样出现，防止单独修改一份时漂移。
+  - 设备类 skill 的共同边界：`scripts/verify.sh` 新增检查，对外写入授权、凭据、隐私摘录和“不授予额外权限”四条核心句必须在 `pro-browser`、`pro-computer`、`pro-mobile` 的 `SKILL.md` 中原样出现，防止单独修改一份时漂移；三份正文的边界内容未改。
   - 目录命名：按需读取的参考文档放 `references/`，生成产物时用的模板放 `assets/`。`pro-readme` 的 `badge-conventions.md`、`commit-message.md`、`quality-checklist.md` 和 `pro-pick` 的 `protocol.md` 从 `assets/` 移到 `references/`，`SKILL.md` 中的路径同步；该约定写入 `AGENTS.md`。
   - `description` 开头的 emoji：`pro-notify`、`pro-plans`、`pro-stack` 补齐，其余文字未改。
 
