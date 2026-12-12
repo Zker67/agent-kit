@@ -237,7 +237,7 @@ Show only files that matter to a reader trying to navigate. Skip `node_modules/`
 | [`{{sibling-repo}}`](https://github.com/{{your-org}}/{{sibling-repo}}) | {{...}} |
 | [`{{sibling-repo}}`](https://github.com/{{your-org}}/{{sibling-repo}}) | {{...}} |
 
-Pick 2~4 sibling repos. Prefer real relationships over imagined ones. If you genuinely cannot find a sibling, write the relationship as "consumes the same upstream API but with different scope" or similar — never fabricate technical ties.
+List the sibling repos this one actually relates to, usually 2~4. If there are none, replace the table with a one-line note saying the repo is standalone — never fabricate ties.
 
 ---
 

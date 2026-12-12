@@ -7,13 +7,6 @@ description: 🆕 新建项目 / 初始化项目 / 项目骨架 / project scaffo
 
 为新项目建立一套可直接协作、可长期维护的文档骨架。完整模板位于 `assets/base-project/`，它是这套结构的唯一事实源；优先调用自带脚本复制（macOS / Linux 用 `scripts/new-project.sh`，Windows 用 `scripts/new-project.ps1`），不要在其他位置维护第二份模板。
 
-## 触发场景
-
-- 用户要求“新建项目”、“初始化项目”、“创建项目骨架”、“创建空仓库结构”。
-- 用户提到 `pro-newproj`、`project scaffold`、`bootstrap repo` 或“完整文档结构”。
-- 用户刚创建代码仓库，希望补齐 AI 协作入口、长期文档、外部参考和计划索引。
-- 用户希望多个新项目采用一致的 `README.md`、`AGENTS.md`、`docs/`、`references/`、`plans/` 和 `.agents/rules/` 分层。
-
 ## 与相邻 skill 的边界
 
 - **软件产品技术选型**：初始化桌面软件、移动应用、网站/Web 应用及其配套后端，且需要选择技术路线时使用 `pro-stack`；Skill、独立 MCP 和工具链项目不转入该流程。技术栈已确定或只补文档骨架时不重新协商，也不把个人偏好写入通用模板。

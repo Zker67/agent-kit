@@ -10,6 +10,7 @@ agent 需要使用浏览器时触发，教它选对浏览器、合理并行并�
 |---|---|
 | [SKILL.md](./SKILL.md) | 选路规则、Ego 并行策略与浏览器使用边界。 |
 | [安装与准备](./references/install.md) | 宿主内置浏览器的启用方式，ego lite 的安装、验证、升级与数据导入。 |
+| [Codeg 内置浏览器](./references/host-codeg.md) | 在 Codeg 中使用内置浏览器时的标签页共享与授权、`browser_*` 工具用法和返回码处理。 |
 | [行为用例](./evals/evals.json) | 选路、并行策略与授权边界的行为用例。 |
 
 ## 使用

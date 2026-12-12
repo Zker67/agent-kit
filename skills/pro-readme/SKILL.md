@@ -11,19 +11,6 @@ The pattern is illustrated throughout with a fictional **acme-suite** example fa
 
 The goal is **uniform visual identity across a repo collection**: a reader landing on any repo in the family immediately recognizes the layout, scans the value-prop in 5 seconds, and finds 启动 / API / 配置 in the same place every time.
 
----
-
-## When to use
-
-Use this skill whenever:
-
-- The user wants a polished README that matches a sibling repo's style.
-- The user wants a hero image or screenshot for a repo's README cover.
-- The user wants a fresh repo's README scaffolded from scratch.
-- The user wants several repos' READMEs unified into one family look.
-- The user explicitly references this skill by name.
-- The user asks for `pro-readme`.
-
 The pattern is opinionated. Don't dilute it with generic "good README practices" — the whole point is that **all repos in the family look the same on first scroll**.
 
 ---
@@ -112,7 +99,7 @@ These are the rules that distinguish "family style" from "generic good README". 
 
 7. **Code blocks specify language.** `bash` / `powershell` / `text` / `env` / `ts` / `mermaid` — never bare ` ``` `. `text` is for ASCII directory trees and labeled boxes.
 
-8. **协同关系 is mandatory.** Even if the repo seems standalone, find 2–4 sibling repos it relates to (shared stack, shared data source, upstream/downstream, theme protocol). This signals the repo is part of an ecosystem, not orphaned. If the repo truly has no siblings, keep the section header with a one-line note instead of fabricating ties.
+8. **协同关系 is always present, and only lists real ties.** List the sibling repos this one actually relates to (shared stack, shared data source, upstream/downstream, theme protocol) — usually 2–4. If the repo has no siblings, keep the section header with a one-line "standalone" note. Never fabricate ties to fill the table.
 
 9. **Bilingual hygiene.** Section headings are Chinese, but `License` stays English. Tech terms (`SSE`, `webhook`, `BBCode`, `IndexedDB`) stay English. Don't translate proper nouns (`Steam` 不译 `蒸汽`).
 
@@ -134,21 +121,8 @@ These are the rules that distinguish "family style" from "generic good README". 
 
 | What you need | Where to look |
 |---|---|
-| Full README skeleton with placeholders | `assets/readme-template.md` |
+| Full README skeleton with placeholders, end-to-end structural example | `assets/readme-template.md` |
 | Hero image prompt template + tool-agnostic invocation | `assets/hero-prompt.md` |
 | 6-badge matrix slot semantics + color codes | `assets/badge-conventions.md` |
 | Optional commit message draft format + body bullet conventions | `assets/commit-message.md` |
 | Pre-publish release gate (link/anchor/posture/a11y checks) | `assets/quality-checklist.md` |
-| End-to-end structural example | `assets/readme-template.md` |
-
----
-
-## Why this rigid structure
-
-Three reasons the opinionated layout pays off:
-
-1. **Family-level recognition.** A user clicking through 5 sibling repos in a row sees the same shape every time — they learn "ports live in section 5, API lives in section 6" once and never re-learn it.
-
-2. **AI handoff.** Every repo should point AI assistants to `AGENTS.md` or the closest project-specific AI document with the deep truth; the README is the cheap-to-skim human view. Keeping the README structure rigid means the AI-collab docs can stay long and dense without polluting the public face.
-
-3. **Plain words travel further than polish.** Readers skim; a README that sounds like an ad gets skipped. Tables, links and plain sentences let people find the fact they came for and click straight to the source. When generated covers are used, the shared palette in `assets/hero-prompt.md` keeps them consistent, but a real screenshot tells readers more.
