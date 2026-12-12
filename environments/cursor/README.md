@@ -59,7 +59,10 @@ New-Item -ItemType Directory -Force "$HOME\.cursor" | Out-Null
 # 备份后手动合并 environments\cursor\mcp.example.json → $HOME\.cursor\mcp.json
 ```
 
-Windows 上示例使用 `cmd /c npx ...`；macOS / Linux 可改为直接 `"command": "npx"` 与对应 `args`。改完后重载 Cursor 或重启，再在 Agent 会话中确认 MCP 已连接。
+- `context7` 在示例中直接连接官方远程 HTTP MCP（`https://mcp.context7.com/mcp`），跨平台通用、不拉本地进程，也可避免 Windows 弹出控制台窗口；如需更高限额可在该节点下追加 `"headers": { "Authorization": "Bearer <YOUR_API_KEY>" }`（不要写入公开仓库）。
+- `fast-context` 需读取本地仓库，仅支持本地 stdio：Windows 上示例使用 `cmd /c npx ...`，macOS / Linux 可改为直接 `"command": "npx"` 与对应 `args`。注意 Cursor Windows 版内置 `cursor-mcp` 扩展存在 `windowsHide` 打包缺陷，本地 stdio MCP 会保留 1 个控制台窗口在后台运行，不要手动关闭该窗口，否则 `fast-context` 会断线。
+
+改完后重载 Cursor 或重启，再在 Agent 会话中确认 MCP 已连接。
 
 ## 安装 Skills
 
