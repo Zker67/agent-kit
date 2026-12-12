@@ -13,7 +13,7 @@ description: 🧩 整理工作区提示规则 / 偏好沉淀 / .agents/rules / �
 ## 协同与互斥
 
 - 被 `pro-summary` 在文档一致性审查时调用，也可与独立工具 `pro-memory` 分层协同（`pro-memory` 负责自动热记忆，本 skill 负责人工拍板入库的正式 `.agents/rules/` 规则）；用户单独调用时可独立运行。
-- 与 `pro-exp` 区分：`pro-exp` 记录 **通用解决方案经验**，`pro-rule` 记录 **用户偏好 / 工作区硬性指令**。
+- 与 `pro-exp` 区分：`pro-exp` 把 **已验证的解法和操作流程** 沉淀到项目文档，`pro-rule` 记录 **用户偏好 / 工作区硬性指令**；`pro-exp` 分流出的项目约束由本 skill 落盘。
 - 与 `.windsurfrules` / `CLAUDE.md` 等 IDE 级规则文件区分：本 skill 只维护 `.agents/rules/`，不动 IDE 自带的规则文件（除非用户明确要求）。
 
 ## 执行要求

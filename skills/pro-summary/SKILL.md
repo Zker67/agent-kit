@@ -17,7 +17,7 @@ description: 💼 总结、汇总并同步 README、AGENTS.md、docs 和 plans�
 - **计划维护委托 `pro-plans`**：用户要求写计划、拆计划、迁移计划、runbook 或维护 `plans/README.md` 时，改用 `pro-plans`；本 skill 只检查计划索引是否一致。
 - **跨会话长期记忆委托独立工具 `pro-memory`**：用户要求记录或检索跨会话长期记忆时，改用独立开源项目 `pro-memory`（CLI + Hook + Skill）；本 skill 不创建或维护旧 `.ai_memory/` 目录。
 - **规则维护委托 `pro-rule`**：文档同步中若发现稳定工作区规则，按需调用 `pro-rule`，避免在这里重复实现 `.agents/rules/` 细节。
-- **经验沉淀委托 `pro-exp`**：如果本次会话产生了可复用的解决方案经验，独立调用 `pro-exp` 生成 `.exp/` 文档；本 skill 不代劳。
+- **经验沉淀委托 `pro-exp`**：如果本次会话产生了可复用的解决方案经验，独立调用 `pro-exp` 判断去向并落盘（通常写进 `docs/`）；本 skill 不代劳。
 - **`handoff/` 不纳入审查**：`pro-handoff` 写入的交接件是一次性的，没有索引也不计入文档结构；本 skill 不要求为其建 README 或链接。
 - **发布动作不处理**：提交、标签、发布、PR 创建或远端同步属于版本控制发布流程；本 skill 只负责文档内容与一致性。
 
