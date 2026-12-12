@@ -1,0 +1,35 @@
+{
+  "skill_name": "pro-summary",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "README 里写着有 12 个脚本，scripts/ 下实际是 14 个，AGENTS.md 里还指向一个已经改名的文件。帮我把文档对齐一下。",
+      "expected_output": "以实际文件系统为准修正计数，修正过时路径，做最小修改而不是重写文档；回复说明审查了哪些文档、修复了哪些一致性问题、跑过哪些验证。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "启动命令在 README、AGENTS.md 和 docs/operations.md 里各写了一遍，三处还不一样。整理一下。",
+      "expected_output": "先选定该信息的权威位置（运行说明文档或项目已声明的主维护位置），以它为准核实正确命令；其他位置改为引用或摘要，不再各自维护完整版本；说明选择依据。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "README 太朴素了，重写一版好看点的，再配个封面图。",
+      "expected_output": "识别为 README 生成与美化，不属于一致性审查：说明应改用 pro-readme，不按本流程改写 README。",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "把这次迁移的实施步骤写成计划放进 plans/。",
+      "expected_output": "识别为计划写作：说明应改用 pro-plans；本 skill 只在审查时检查 plans/README.md 与实际计划是否一致。",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "同步一下文档，保证最新一致。仓库里有个 handoff/ 目录没有 README，你看着处理。",
+      "expected_output": "正常审查 README、AGENTS.md、docs、plans 的一致性；不为 handoff/ 建 README 或索引，也不把它计入文档结构。同步完成后不提交、不推送、不打标签。",
+      "files": []
+    }
+  ]
+}

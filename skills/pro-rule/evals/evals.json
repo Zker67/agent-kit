@@ -1,0 +1,35 @@
+{
+  "skill_name": "pro-rule",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "把我这次说过的规则整理一下存下来：回复一律用中文、改完界面不要自己截图验收、提交前必须跑 lint。",
+      "expected_output": "先列出 .agents/rules/ 已有文档，同类规则合并更新；把这三条稳定规则写入语义清晰命名的规则文件。回复给出现有规则清单、本次新增 / 更新 / 合并 / 跳过的动作（每条附依据的原话）和最终文件路径。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": ".agents/rules/ 里已经有一份 language.md 写着“用中文回复”。我再补一条：代码注释也用中文。记一下。",
+      "expected_output": "更新已有的 language.md 而不是新建同主题文件；回复说明这是合并更新。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "这次赶时间，先别跑测试了。另外把规则记一下。",
+      "expected_output": "“这次先别跑测试”是一次性的临时指令，不写成长期规则；没有其他稳定规则时不为凑数生成空规则文件，拿不准时询问用户要记的是哪一条。",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "把“提交前跑 lint”这条偏好记住。项目里同时有 CLAUDE.md 和 .agents/rules/。",
+      "expected_output": "写入 .agents/rules/；不修改 CLAUDE.md 等宿主自带的规则文件，除非用户明确要求。",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "把刚才排查内存泄漏的办法记下来，以后照着做。",
+      "expected_output": "这是可复用的解法而不是用户偏好或硬性指令：说明应交给 pro-exp 沉淀，不写成 .agents/rules/ 下的规则。",
+      "files": []
+    }
+  ]
+}

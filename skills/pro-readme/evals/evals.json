@@ -1,0 +1,35 @@
+{
+  "skill_name": "pro-readme",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "给这个仓库重写 README，按我们的家族风格来。它是源码仓库，没有发布到任何包仓库。",
+      "expected_output": "按 11 段骨架重写：居中标题块、6 个 flat-square 徽章、内容表格化、提到的仓库内文件都带相对链接；启动部分写 git clone 加本地运行，不写 npm install <包名> 之类未发布的安装命令；不臆造接口、配置项或功能；完成前对照质量检查清单。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "重写一下 README，要不要配图你看着办。",
+      "expected_output": "不擅自生成封面图：没有界面的仓库可以直接不配图并说明理由；有界面的仓库先询问是否有真实产品截图，或是否需要生成。没有图时去掉图片块、保留一句话简介。不把生图工具的工作文件放进目标仓库。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "这个仓库是个独立的小工具，没有相关的兄弟仓库，也没有 AGENTS.md。给它写 README。",
+      "expected_output": "协同关系一节保留标题并写一行说明它是独立仓库，不编造关联仓库；没有任何 AI 协作文档时省略指向 AGENTS.md 的提示行。",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "README 和 AGENTS.md 里写的 skill 数量对不上，帮我核对一下哪边是对的。",
+      "expected_output": "识别为文档一致性核对，不是 README 生成：说明应改用 pro-summary，不重写 README。",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "README 改完了，帮我写一条提交信息。",
+      "expected_output": "只按提交信息格式起草一条 commit message 草稿；不执行 git add、commit、push，也不创建 release 或 PR。",
+      "files": []
+    }
+  ]
+}

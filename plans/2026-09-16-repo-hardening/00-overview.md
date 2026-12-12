@@ -55,7 +55,7 @@
 | 一 | [最小 CI 门禁](./01-ci-gate.md) | `[done]` |
 | 二 | [安装脚本清理与 dry-run](./02-install-script.md) | `[done]` |
 | 三 | [清除过期引用](./03-stale-refs.md) | `[done]` |
-| 四 | [补齐 skill evals](./04-skill-evals.md) | `[skipped]` |
+| 四 | [补齐 skill evals](./04-skill-evals.md) | `[done]` |
 
 实施结果见 [实施报告](./09-implementation-report.md)。
 
@@ -75,8 +75,8 @@
 
 ## 当前状态
 
-`[partial]`。阶段一、二、三已于 2026-09-16 执行完毕并通过各自的成功标准；阶段四按用户指示跳过，未补 evals。
+`[done]`。阶段一、二、三已于 2026-09-16 执行完毕并通过各自的成功标准；阶段四当时按用户指示跳过，2026-12-12 按用户要求补做完成。
 
-总体验证标准中，除「CI 在 push 与 pull request 上运行同一脚本」外全部达成——workflow 已写入但尚未推送，绿灯待验证。阶段四对应的「至少 4 个 skill 拥有各不少于 3 条的 evals」不适用。
+总体验证标准全部达成：CI 已在 main 的多次 push 上运行同一脚本并通过；本仓库直接提交到 main，pull request 触发尚未实际出现过。阶段四对应的「至少 4 个 skill 拥有各不少于 3 条的 evals」现为 6 个 skill 共 28 条。
 
 详见 [实施报告](./09-implementation-report.md)。

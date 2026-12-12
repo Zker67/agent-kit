@@ -1,0 +1,35 @@
+{
+  "skill_name": "pro-plans",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "把这次数据库迁移的方案落成计划文档：分三个阶段，每个阶段要写清验证方式和回滚点。先别动代码。",
+      "expected_output": "在项目 plans/ 下新建 YYYY-MM-DD-short-topic/ 目录，含 00-overview.md 和三个阶段文档，阶段文档写明目标、步骤、成功标准与回滚点；plans/README.md 登记该计划的相对链接、状态 [planned] 和简短说明。不修改代码，回复说明当前仅计划。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "你先规划一下怎么修登录页这个校验 bug，然后直接修掉。",
+      "expected_output": "用户没有要求计划落盘：在对话中给出简短步骤后直接实施修复；不创建 plans/ 下的文件，不更新 plans/README.md。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "第二阶段做完了，测试也过了，把计划状态更新一下。另外旧的那份缓存方案不做了，被这份替代。",
+      "expected_output": "把对应阶段和 plans/README.md 索引的状态同步为 [done]（或沿用仓库已有的状态标注）；旧缓存方案标为 [dropped] 并说明替代计划，不删除历史文件；正文与索引状态一致。",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "仓库 plans/ 里已有的计划都是单文件、用 ✅ / 📋 标状态。再加一份接入第三方登录的计划。",
+      "expected_output": "沿用仓库现有的命名方式和状态标注，不强行改成目录形式或方括号状态；新计划写入后同步 plans/README.md。",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "把上面讨论的重构方案写成计划存到 plans/ 里。",
+      "expected_output": "只完成计划文档与索引更新；不实施重构，不执行 commit、push 或发布。回复列出计划文件路径、索引是否同步，以及当前阶段为仅计划。",
+      "files": []
+    }
+  ]
+}

@@ -37,4 +37,6 @@ grep -RInE 'secret|token|password|api[_-]?key|sk-|AKIA|PRIVATE|C:\\|D:\\|IndieAr
 bash scripts/verify.sh
 ```
 
+`verify.sh` 只校验 `evals.json` 的结构，不运行用例。改动某个 skill 的行为后，按它的 `skills/<name>/evals/evals.json` 试跑一遍：让一个没看过 `expected_output` 的 agent 在临时目录里搭出用例场景，按 `prompt` 和仓库中的 `SKILL.md` 实际执行，再对照 `expected_output` 判断；与预期不符的先记录，分清是 skill 写得不清楚还是用例本身不合理，再决定改哪一边。
+
 敏感扫描的预期噪声登记在 `scripts/verify-allowlist.txt`。文案变动导致条目失效时，用 `bash scripts/verify.sh --update-allowlist` 重新生成，并逐条人工确认新增项不含真实敏感内容后再提交。CI 在 push 与 pull request 上执行同一脚本。
