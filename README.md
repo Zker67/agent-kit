@@ -205,11 +205,11 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 |---|---|
 | [`pro-browser`](./skills/pro-browser/README.md) | agent 需要使用浏览器时触发并选路：默认使用 Ego 浏览器（支持多页/多任务并行只读与批处理），仅在用户明确要求时使用宿主内置浏览器；安装步骤单独说明。 |
 | [`pro-computer`](./skills/pro-computer/README.md) | 仅在用户明确要求或明确授权 AI 使用电脑（操作本机桌面软件、窗口或 GUI 界面）时触发，AI 不得自行使用电脑（即使任务必须操作桌面也须先征得明确同意）；触发后先拦截适合 Shell / CLI / API、浏览器或手机路线的任务，确需桌面 GUI 时默认走 Cua Driver 纯 CLI + Skill 路线（`cua-driver call`，不挂常驻 MCP），优先后台操作并守住桌面安全边界；安装步骤单独说明。 |
-| `pro-copy` | 搜索同类项目、借鉴成熟开源实现。 |
+| `pro-copy` | 搜索同类项目、借鉴成熟开源实现；先查项目里已有的调研，再把对比、推荐、参考了什么和不采纳的原因登记到 `references/external-repos/`，以后接着用。 |
 | `pro-exp` | 沉淀经验并按性质分流：可重复的操作流程和已验证解法写成一份项目文档并登记索引，短的坑交给长期记忆，硬约束交给 `pro-rule`，跨项目方法只建议做成 skill；已有 `.exp/` 的仓库沿用原位置。 |
 | `pro-explain` | 基于源码证据，按调用链、数据流或错误链面向初学者做只读解释。 |
 | `pro-handoff` | 在项目根 `handoff/` 留下按角色分阶段的一次性交接件，让零上下文的下一个角色只看文件接着干。 |
-| `pro-idea` | 生成可分阶段落地的改进建议。 |
+| `pro-idea` | 基于项目现状给出可分阶段落地的改进建议；先读候选清单和已放弃的想法，不重复提，用户选中的记进 `docs/backlog.md`，明确否决的记进已放弃清单。 |
 | [`pro-mobile`](./skills/pro-mobile/README.md) | agent 需要操作手机、模拟器或移动 App 时触发，按用途、手机平台和电脑系统选路：日常帮用户用手机（安卓或苹果）和开发调试 iOS 用 Pinky（唯一挂 MCP 的路线，确认与屏蔽由 Pinky 强制执行），开发调试 Android 用官方 Android CLI（本机安装，按 pro-mobile 的常用做法操作，官方 `android-cli` skill 按需查本机缓存的某一节），`adb` / `xcrun simctl` 兜底；没说安卓还是苹果时先问，动手前一步探测并报出路线和设备；USB 与无线调试的连接方法按需读取。 |
 | `pro-newproj` | 新建项目或为刚创建的仓库补齐完整文档骨架。 |
 | `pro-notify` | 用户主动启用的飞书 / Lark、钉钉、企业微信群机器人纯文本通知，飞书 / Lark 应用机器人往指定群发纯文本，以及 ntfy（官方或自建）Markdown 强提醒；CLI / Python 复用本机凭据，支持默认渠道、多渠道、事件去重和限流。 |
@@ -263,11 +263,11 @@ agent-kit/
 ├─ skills/                       # 17 个可安装 skill，每个目录一个 SKILL.md
 │  ├─ pro-browser/                # 浏览器选路，含内置浏览器与 Ego 的安装准备
 │  ├─ pro-computer/               # 桌面 GUI 选路，含 Cua Driver 纯 CLI + Skill 安装准备与安全边界
-│  ├─ pro-copy/
+│  ├─ pro-copy/                   # 开源参考调研与登记，含调研记录模板
 │  ├─ pro-exp/                    # 经验分流与项目文档沉淀，含行为用例
 │  ├─ pro-explain/
 │  ├─ pro-handoff/                # 角色间一次性交接件，含 handoff / ticket 模板
-│  ├─ pro-idea/
+│  ├─ pro-idea/                   # 改进建议与取舍记录，含候选清单与已放弃清单模板
 │  ├─ pro-mobile/                 # 手机选路，含 Pinky、Android CLI、设备连接与 adb / simctl 命令
 │  ├─ pro-newproj/                # 新项目文档骨架与安全创建脚本
 │  ├─ pro-notify/                 # 主动通知、凭据引用与多渠道发送脚本

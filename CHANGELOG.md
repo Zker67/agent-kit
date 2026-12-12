@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `pro-copy` 与 `pro-idea` 从“只在对话里出一张表”改为留痕并可接着用：
+  - `pro-copy`：调研前先读 `references/external-repos/README.md`，已有结论直接复用，已标未采纳的不再推荐。调研后登记：每次调研一份 `references/external-repos/surveys/YYYY-MM-DD-<主题>.md`（问题、查了哪里、候选对比、推荐、排除的候选和原因、参考了什么、后续），读过代码的候选都进仓库索引表并写明状态，值得长期对照的仓库另建 `owner__repo/README.md`，索引新增「调研记录」表；记录查阅日期和 commit，采纳或放弃后回写状态。新增 `assets/survey-template.md`。用户只想在对话里看、或不在项目里时不落盘。
+  - `pro-idea`：提建议前先读候选清单（默认 `docs/backlog.md`）、已放弃清单（默认 `docs/archive/dropped-ideas.md`）、已实现功能和进行中的计划；已实现、已排期、已放弃的不提，已在候选里的不当新建议。建议带编号请用户表态：选中的记进候选清单，明确否决的记进已放弃清单并写原因，没表态的不写；清单不存在时按需创建并登记到 `docs/README.md`。新增 `assets/backlog-template.md`、`assets/dropped-ideas-template.md`。
+  - 配套：新项目模板的 `references/external-repos/README.md` 补上 `surveys/` 与「调研记录」表；`pro-plans` 在计划来自候选清单的条目时，把该条目移到「已排进计划」并链接。两个 skill 各新增 5 条行为用例。
+
 - 补齐 skill 行为用例：为 `pro-plans`、`pro-summary`、`pro-readme`、`pro-explain`、`pro-rule`、`pro-struct` 新增 `evals/evals.json`，共 28 条，各覆盖正向、相邻 skill 分界和授权边界三类；`pro-copy`、`pro-idea` 待定后再补。每条用例由未看过预期结果的独立 agent 在临时目录中按 `SKILL.md` 实际执行一次，27 条按原预期通过，`pro-readme` 一条因预期偏严而修正了用例。试跑方式写入 `AGENTS.md` 验证段，结果和记录下来的 `SKILL.md` 含糊点见 `plans/2026-09-16-repo-hardening/09-implementation-report.md`；该计划状态由 `[partial]` 改为 `[done]`。
 
 - 收敛 skill 之间的三类不一致：

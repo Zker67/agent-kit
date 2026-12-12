@@ -1,6 +1,6 @@
 # [done] 阶段四：补齐 skill evals
 
-> 2026-09-16 按用户指示跳过；2026-12-12 用户要求补做，已执行。范围在原定 4 个 skill 之外加了 `pro-rule`、`pro-struct`，另有 `pro-exp` 在同日改写时已带 7 条用例。结果见 [实施报告](./09-implementation-report.md) 的「阶段四」。
+> 2026-09-16 按用户指示跳过；2026-12-12 用户要求补做，已执行。范围在原定 4 个 skill 之外加了 `pro-rule`、`pro-struct`，另有 `pro-exp`、`pro-copy`、`pro-idea` 在同日改写时各自带了用例。结果见 [实施报告](./09-implementation-report.md) 的「阶段四」。
 
 ## 目标
 
