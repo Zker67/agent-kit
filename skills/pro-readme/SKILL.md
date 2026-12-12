@@ -21,7 +21,7 @@ For each target repo, produce these artifacts:
 
 1. **`README.md`** — rewritten in the 11-section skeleton (see `assets/readme-template.md`).
 2. **Optional hero image** — only when the user wants one. Prefer a real screenshot of the product the user provides (`assets/hero.webp` or `.png`); generate a metaphor image with `assets/hero-prompt.md` only when the user explicitly asks for a generated cover. With no image, drop the image block and keep the one-line intro.
-3. **Optional commit message draft** — following the format in `assets/commit-message.md` when the user asks for a commit message. Do not execute Git actions from this skill.
+3. **Optional commit message draft** — following the format in `references/commit-message.md` when the user asks for a commit message. Do not execute Git actions from this skill.
 
 ---
 
@@ -71,11 +71,11 @@ The 11 sections, in order. All are required with two exceptions: #2 is omitted w
 
 ### Step 4 — Verify before finishing
 
-Run the full **`assets/quality-checklist.md`** against the rendered README. It is the release gate: link/anchor integrity, plain-language copy, in-repo files linked, real image file when there is one, copy-paste-safe commands, honest distribution posture, accessible alt text, emoji discipline, and the 3-second/scan/family reader tests. Treat any `✗` as a blocker — surface it to the user rather than shipping a silently-broken README.
+Run the full **`references/quality-checklist.md`** against the rendered README. It is the release gate: link/anchor integrity, plain-language copy, in-repo files linked, real image file when there is one, copy-paste-safe commands, honest distribution posture, accessible alt text, emoji discipline, and the 3-second/scan/family reader tests. Treat any `✗` as a blocker — surface it to the user rather than shipping a silently-broken README.
 
 ### Step 5 — Optional commit message draft
 
-If the user asks for a commit message, draft one using `assets/commit-message.md`. Do not stage files, commit, push, create releases, or create PRs from this skill.
+If the user asks for a commit message, draft one using `references/commit-message.md`. Do not stage files, commit, push, create releases, or create PRs from this skill.
 
 When the user explicitly requests Git actions, follow the host/project Git rules outside this README-generation workflow.
 
@@ -87,7 +87,7 @@ These are the rules that distinguish "family style" from "generic good README". 
 
 1. **Centered title block is non-negotiable.** Every README in the family starts with `<div align="center">` wrapping the title, slogan, tagline, badges, and anchor nav. Stop the div before the AGENTS.md hint blockquote.
 
-2. **Exactly 6 badges, flat-square style.** See `assets/badge-conventions.md` for the slot semantics. Don't use 4, don't use 8 — six is the recognition signal.
+2. **Exactly 6 badges, flat-square style.** See `references/badge-conventions.md` for the slot semantics. Don't use 4, don't use 8 — six is the recognition signal.
 
 3. **Tagline uses code-spans with `·` separators.** Like `` `输 AppID` · `自动加载` · `实时续载` · `导出 CSV` `` — 4 short hooks, each in backticks, joined by middle dots, written in everyday words. This is the second-line micro-pitch, not a sentence.
 
@@ -123,6 +123,6 @@ These are the rules that distinguish "family style" from "generic good README". 
 |---|---|
 | Full README skeleton with placeholders, end-to-end structural example | `assets/readme-template.md` |
 | Hero image prompt template + tool-agnostic invocation | `assets/hero-prompt.md` |
-| 6-badge matrix slot semantics + color codes | `assets/badge-conventions.md` |
-| Optional commit message draft format + body bullet conventions | `assets/commit-message.md` |
-| Pre-publish release gate (link/anchor/posture/a11y checks) | `assets/quality-checklist.md` |
+| 6-badge matrix slot semantics + color codes | `references/badge-conventions.md` |
+| Optional commit message draft format + body bullet conventions | `references/commit-message.md` |
+| Pre-publish release gate (link/anchor/posture/a11y checks) | `references/quality-checklist.md` |

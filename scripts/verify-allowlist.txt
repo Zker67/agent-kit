@@ -3,14 +3,14 @@
 # 由 bash scripts/verify.sh --update-allowlist 生成；新增条目须逐条人工确认
 # 不含真实凭据、内网地址、本机绝对路径或私有组织标识。
 skills/pro-summary/SKILL.md:3. **信息一致性**：在所有文档中找出对同一实体（如 skill 名称、端口号、命令格式）的全部提及，确认描述完全一致。
-skills/pro-readme/assets/commit-message.md:- `table-heavy sections: 4-dimension weights / API / theme tokens / structure`
-skills/pro-readme/assets/quality-checklist.md:| Env vars match | 配置 table matches `.env.example` / actual settings — no invented vars |
+skills/pro-readme/references/commit-message.md:- `table-heavy sections: 4-dimension weights / API / theme tokens / structure`
+skills/pro-readme/references/quality-checklist.md:| Env vars match | 配置 table matches `.env.example` / actual settings — no invented vars |
 skills/pro-readme/assets/readme-template.md:### 端口约定
 skills/pro-readme/assets/readme-template.md:| 通道 | 端口 |
 skills/pro-readme/assets/readme-template.md:{{1~2 sentence note about what npm start does, e.g. "同时启前后端；浏览器始终从前端访问，/api/* 内部代理到后端。"}}
 skills/pro-readme/assets/readme-template.md:**自定义端口**（只保留项目实际支持平台的代码块）：
 skills/pro-readme/assets/readme-template.md:- {{risk-1, written as honest engineering limitation, not marketing fluff}}
-skills/pro-plans/SKILL.md:description: 创建、拆分、维护和归档项目 plans/ 计划文档，并同步 plans/README.md 索引。仅在用户要求计划落盘或项目规则明确要求时使用；对话中的规划、只读分析或实施任务的内部步骤不触发文件创建。本 Skill 不自动授权执行计划，也不阻断用户已明确授权的后续实施。
+skills/pro-plans/SKILL.md:description: 📋 创建、拆分、维护和归档项目 plans/ 计划文档，并同步 plans/README.md 索引。仅在用户要求计划落盘或项目规则明确要求时使用；对话中的规划、只读分析或实施任务的内部步骤不触发文件创建。本 Skill 不自动授权执行计划，也不阻断用户已明确授权的后续实施。
 skills/pro-newproj/SKILL.md:信息未知时保留明确占位注释或 `-`，不要猜测端口、命令、框架、部署方式、API 或业务功能。
 skills/pro-newproj/SKILL.md:5. 没有真实凭据、本机绝对路径、运行态数据或私有组织信息。
 skills/pro-notify/scripts/notify.py:    value = os.environ.get(name)

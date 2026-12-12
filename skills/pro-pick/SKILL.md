@@ -74,7 +74,7 @@ pick/
 
 **陈列**
 
-1. 用 `assets/gallery-template.html` 生成 `index.html`，协议见 `assets/protocol.md`。
+1. 用 `assets/gallery-template.html` 生成 `index.html`，协议见 `references/protocol.md`。
 2. 页面上每个 slot 一个单位：名字、场景、约束、AI 建议（若有）、候选并排（图片可放大、音视频可播放、HTML 可在内嵌框中查看、文本内联）、操作区。
 3. 人对每个 slot 做一件事：选一个候选，或点“都不要，再找”；可写批注（例如“要再暗一点”“节奏慢一些”“间距改回 8px”）。
 4. 页面底部一键导出 `result.json`，人放回目录或把内容贴回对话。

@@ -412,6 +412,35 @@ check_whitespace() {
   fi
 }
 
+# --- 10. 设备类 skill 共同边界 --------------------------------------------------
+# pro-browser / pro-computer / pro-mobile 各自独立安装，共同的授权与隐私边界只能各写一份。
+# 下列核心句必须在三份 SKILL.md 中原样出现，防止单独修改其中一份时措辞或约束漂移。
+check_device_boundaries() {
+  local bad=0 skill sentence
+  local skills=(pro-browser pro-computer pro-mobile)
+  local sentences=(
+    "需要用户对目标、动作和影响的明确授权"
+    "AI 不索要、不记录、不复述凭据"
+    "只摘录与任务相关的部分"
+    "保存截图或录屏到项目目录前先确认"
+    "不以自己的截图判断代替用户验收，除非用户明确要求"
+    "本 skill 不授予额外权限"
+  )
+  for skill in "${skills[@]}"; do
+    for sentence in "${sentences[@]}"; do
+      if ! grep -qF -- "$sentence" "skills/$skill/SKILL.md"; then
+        printf '      %s 缺少边界句: %s\n' "$skill" "$sentence"
+        bad=$((bad + 1))
+      fi
+    done
+  done
+  if [ "$bad" -eq 0 ]; then
+    pass "设备类 skill 边界：${#sentences[@]} 条核心句在 ${#skills[@]} 个 skill 中一致"
+  else
+    fail "设备类 skill 边界：$bad 处缺失"
+  fi
+}
+
 printf '== agent-kit verify ==\n'
 check_sensitive
 check_counts
@@ -422,6 +451,7 @@ check_evals
 check_platform_prompts
 check_newproj_scripts
 check_whitespace
+check_device_boundaries
 
 printf '\n'
 if [ "$errors" -gt 0 ]; then

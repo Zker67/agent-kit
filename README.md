@@ -241,7 +241,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 bash scripts/verify.sh
 ```
 
-覆盖敏感扫描、skill 与 environment 数量对账、README Skill 清单对账、Markdown 相对链接、`SKILL.md` frontmatter、`evals.json` 结构和 `git diff --check`。敏感扫描的预期噪声登记在 `scripts/verify-allowlist.txt`，文案变动后用 `bash scripts/verify.sh --update-allowlist` 重新生成并人工复核。
+覆盖敏感扫描、skill 与 environment 数量对账、README Skill 清单对账、Markdown 相对链接、`SKILL.md` frontmatter、`evals.json` 结构、`git diff --check`，以及三个设备类 skill（`pro-browser`、`pro-computer`、`pro-mobile`）共同边界句的一致性。敏感扫描的预期噪声登记在 `scripts/verify-allowlist.txt`，文案变动后用 `bash scripts/verify.sh --update-allowlist` 重新生成并人工复核。
 
 `pro-notify` 的离线脚本测试（不使用真实凭据或发送消息）也在 CI 中运行：
 
