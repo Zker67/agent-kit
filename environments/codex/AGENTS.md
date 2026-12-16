@@ -37,7 +37,9 @@
 - 使用 Skill 时说明用途，完整阅读入口，按需读取引用资料。多个 Skill 共用一个主流程，复用已有结果。内容编辑、安装和部署分别按授权执行。
 - Skill 导致暂停或改变方向时，链接到实际读取的文件及相关条款，区分明确要求与解释判断。
 - 已知路径直接读取，精确匹配用 rg。未知标识符先用 `mcp__fast_context__fast_context_search`（仓库根目录作 `project_path`，`exclude_paths` 排除依赖和构建目录，`query` 用英文），再用 rg 核对调用链。
-- 仅在任务需要外部证据或宿主要求时联网，遵循专门来源限制和宿主工具要求。使用 smart-search-cli，已知 URL 先用 `smart-search fetch "<url>" --format json`，其他检索先用 `smart-search exa-search "<query>" --num-results 5 --format json`。证据不足、来源冲突、需综合多源或用户要求完整研究时再用 `smart-search research "<query>" --budget standard --format json`。
+- 仅在任务需要外部证据或宿主要求时联网，遵循专门来源限制和宿主工具要求。优先用当前会话的原生联网工具搜索、打开已知 URL 和页内查找。核对正文是否回答问题，时效性信息还要核对日期或版本。
+- 原生能力缺失、访问失败、证据不足或需交叉核验时，用 Smart Search 补充。查来源用 `smart-search exa-search "<query>" --num-results 5 --format json`，读指定页面用 `smart-search fetch "<url>" --format json`。深度调研或多源综合可用 `smart-search research "<query>" --budget standard --format json`。
+- Codex 允许同一任务混用两条路线。仅在需要 Smart Search 时参考 `smart-search-cli` 的用法，其要求 CLI 优先、独占或禁用原生联网的条款在 Codex 中不适用。
 - 网页技术检查使用可用的 Codex 内置 Browser。需要已有登录态时使用用户通过 Chrome 扩展连接的浏览器。安装扩展和更改登录状态另行确认。
 - 独立读取和检索可并行，有依赖或共享编辑时串行。多代理和多模型仅在宿主允许、已有授权且确有收益时使用，明确分工与交付范围。
 

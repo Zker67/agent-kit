@@ -61,11 +61,23 @@ Codex 专用 skill 配置参考见 [`skills/README.md`](./skills/README.md)；�
 
 - 文档检索使用 Context7。
 - 语义代码搜索使用 `mcp__fast_context__fast_context_search`。
-- 联网检索使用 `smart-search` 的 `exa-search`、`fetch` 和 `research` 路线。
+- 联网检索优先使用当前会话的原生工具，按需用 [Smart Search](https://github.com/konbakuyomu/smartsearch) 补充或兜底。
 - 本地网页验证使用 Codex 内置 Browser；依赖用户已有 Chrome 登录态时使用 Chrome 扩展连接的浏览器。
 - 独立 TOML 定义的 subagent 角色。
 
 公开配置不包含 server URL、token、个人 provider 或本机路径。把这些内容留在自己的 `config.toml`、环境变量或密钥管理方案中。
+
+### 联网检索
+
+按当前会话实际提供的能力选择工具。原生搜索和网页读取可以分别使用，已知 URL 直接打开，长文档可用页内查找定位原文。原生结果足够时，无需加载 `smart-search-cli` 或运行 `doctor`。
+
+| 场景 | 做法 |
+|---|---|
+| 原生搜索不可用、缺少一手来源或需要交叉核验 | 用 `exa-search` 补充来源，再打开原文核对。 |
+| 无法打开指定 URL、正文缺失或版本存疑 | 用 `fetch` 补读，对照目标段落、日期或版本。请求成功仍可能拿到过期或不完整的内容。 |
+| 深度调研或多源综合 | 可用 `research` 补充，核查关键原文并说明仍未解决的分歧。 |
+
+[Codex 全局规则](./AGENTS.md#工具与-skill) 明确允许混用原生工具和 CLI。即使外部 Skill 要求 `doctor` 成功后只用 CLI，也继续按 Codex 规则选路。无需修改其他宿主共用的 Skill。若两条路线都无法取得所需证据，说明未核实的部分。
 
 ## 验证
 
@@ -77,6 +89,8 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 ```
 
 还应在 Codex 中检查实际模型、权限、MCP 和子代理是否被当前会话加载；不要只凭文件存在判断运行时已经生效。
+
+安装后新开 Codex 会话，检查工具调用记录。查一份公开文档时应先用可用的原生工具。再指定一个原生无法读取的 URL，确认能用 `fetch` 补读，且同一任务仍可用原生工具核验其他来源。
 
 ## 任务输入建议
 
