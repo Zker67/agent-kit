@@ -6,11 +6,11 @@
 
 | 文件 | 用途 | 安装位置 |
 |---|---|---|
-| [`AGENTS.md`](./AGENTS.md) | 用户级全局 instructions | `~/.codex/AGENTS.md` |
+| [`AGENTS.md`](./AGENTS.md) | 用户级全局协作规则 | `~/.codex/AGENTS.md` |
 | [`platform/`](./platform/) | `AGENTS.md` 中 `{{PLATFORM}}` 的 macOS / Windows 片段 | 由安装脚本按平台填入 |
-| [`config.example.toml`](./config.example.toml) | 主任务模型与推理强度示例 | 参考后合并到 `~/.codex/config.toml` |
-| [`agents/default.example.toml`](./agents/default.example.toml) | 子代理角色示例 | 参考后写入 `~/.codex/agents/<role>.toml` |
-| [`profiles/`](./profiles/) | 可选模型/推理参数 overlay 示例 | 参考后按 Codex profile 机制合并 |
+| [`config.example.toml`](./config.example.toml) | 主任务与计划模式的推理配置 | 参考后合并到 `~/.codex/config.toml` |
+| [`agents/default.example.toml`](./agents/default.example.toml) | 通用子代理示例，其他角色见 [agents](./agents/) | 参考后写入 `~/.codex/agents/<role>.toml` |
+| [`profiles/`](./profiles/) | 可选的模型和推理配置 | 参考后按 Codex profile 机制合并 |
 
 ## 安装全局 instructions
 
@@ -30,14 +30,18 @@ PowerShell：
 
 ## 配置分工
 
-- `AGENTS.md`：语言与回复、授权边界、工作原则、验证、安全和具体工具路由，以及最终回复自成一体、收尾自查、代码可读性、测试新增条件和前端界面取舍等 GPT 系列输出 guard。
+- `AGENTS.md`：协作偏好、授权、独立判断、任务完成、风险验证、界面取舍和工具路由。
 - `config.toml`：主模型、推理强度、权限、sandbox、MCP 和宿主功能。
 - `agents/*.toml`：子代理角色、模型和推理强度。
-- `profiles/*.toml`：可选模型和推理参数 overlay；统一输出 guard 仍在 `AGENTS.md`。
+- `profiles/*.toml`：可选模型和推理参数，交付规则统一放在 `AGENTS.md`。
 - 项目根 `AGENTS.md`：项目技术栈、测试命令、目录边界和部署约束。
 - `skills/`：重复工作流、脚本、模板和专门能力。
 
-配置示例是质量优先的起点，不代表永久的最新模型或所有项目的最优档位。模型名称和可用推理档位应以当前 Codex 模型目录及官方文档为准。
+## 模型与推理档位
+
+[主配置示例](./config.example.toml) 使用 [GPT-6.3 Astra](../../docs/models/codex-gpt-family/gpt-6.3-astra.md)，日常任务用 `medium`，计划模式用 `high`。快速定位可用 `low`，复杂排查可用 `high`。上下文窗口和自动压缩沿用宿主配置。
+
+[子代理示例](./agents/) 中通用和执行角色默认继承主任务。探索和审查角色分别指定 Astra `low` 与 `high`。安装前核对模型选择器或 `codex debug models`，按需使用 [GPT-6.2 Sol 对照配置](./profiles/gpt-6.2-sol-output-hygiene.example.toml)。若所有角色都要跟随主模型，请同时移除角色中的固定模型和档位。
 
 ## Skills 与工具
 
@@ -90,6 +94,6 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 ## 官方参考
 
 - [Prompting Codex](https://learn.chatgpt.com/docs/prompting#prompting-codex)
-- [Using the latest model](https://developers.openai.com/api/docs/guides/latest-model)：`AGENTS.md` 中的输出 guard 参考其 GPT-6.2 prompting best practices，按本仓授权边界改写，不含自动开 draft PR、建 worktree 等 Git 写操作。
-- [Prompting guidance for GPT-5.6 Sol](https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6)
+- [GPT-6.3 Astra 提示词指南](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md#prompting-best-practices)
+- [Codex 模型与推理档位](https://learn.chatgpt.com/docs/models?surface=cli)
 - [Codex Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agent-file-schema)

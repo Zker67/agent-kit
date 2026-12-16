@@ -2,11 +2,11 @@
 
 这里记录模型或模型系列的特性、适用边界和实测结论。
 
-模型默认值和运行参数由各宿主的 [`environments/`](../../environments/) 配置入口管理；模型专用 skill 放在对应 agent 的 `environments/<agent>/skills/`。Codex 与 GPT 系列的具体记录由独立计划补充。
+模型默认值和运行参数由各宿主的 [`environments/`](../../environments/) 配置入口管理；模型专用 skill 放在对应 agent 的 `environments/<agent>/skills/`。Codex 的推理档位和上下文以当前宿主的模型目录为准。
 
 ## 当前档案
 
-- [`Codex / GPT 系列`](./codex-gpt-family/)：Codex surface 下的 GPT-6.2、GPT-6.1、GPT-6、GPT-5.6、GPT-5.5 和 GPT-5.4 记录。
+- [`Codex / GPT 系列`](./codex-gpt-family/)：当前示例使用 GPT-6.3 Astra，保留 GPT-6.2 Sol 对照和历史型号记录。
 
 这里的记录不是自动加载的 prompt，也不是官方能力排名。官方定位、用户观察、运行态事实和配置对策分开记录；没有运行态回读或重复 fixture 的内容保持待验证状态。
 

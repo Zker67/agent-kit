@@ -1,0 +1,3 @@
+# Match the Sol comparison profile at the same reasoning effort.
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"

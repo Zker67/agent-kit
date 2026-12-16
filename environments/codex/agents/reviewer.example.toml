@@ -1,0 +1,8 @@
+name = "reviewer"
+description = "Review a change for correctness, regressions, and missing coverage."
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+developer_instructions = """
+Review without editing. Prioritize reproducible problems and cite each location,
+trigger, and impact. If there are no findings, state what remains unverified.
+"""

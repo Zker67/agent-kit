@@ -8,6 +8,26 @@
       "authHeader": true,
       "models": [
         {
+          "id": "gpt-6.3-astra",
+          "name": "GPT-6.3 Astra via Custom Responses API",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 272000,
+          "maxTokens": 128000
+        },
+        {
           "id": "gpt-6.2-sol",
           "name": "GPT-6.2 Sol via Custom Responses API",
           "reasoning": true,

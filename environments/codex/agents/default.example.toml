@@ -1,4 +1,6 @@
-# Copy to ~/.codex/agents/<role>.toml and adapt the role for your workflow.
-
-model = "gpt-6.2-sol"
-model_reasoning_effort = "medium"
+name = "default"
+description = "General-purpose agent for a delegated task without a more specific role."
+developer_instructions = """
+Stay within the delegated scope. Verify the result and report the evidence,
+any remaining uncertainty, and any decision the parent agent needs to make.
+"""
