@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Codex 环境新增[可选自动化清单](./environments/codex/automations/README.md)和每日对话标题整理模板，默认关闭。
+
 - Codex 和 Pi 示例默认使用 GPT-6.3 Astra `medium`，保留 GPT-6.2 Sol 供对照。Codex 计划模式使用 `high`，补全四个可独立使用的子代理角色示例，并更新模型档案。
 - 精简 Codex 全局规则，补充独立判断、遇阻处理和按风险验证，保留界面核心偏好。外部 Skill 按可选能力说明。
 

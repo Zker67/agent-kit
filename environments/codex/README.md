@@ -11,6 +11,9 @@
 | [`config.example.toml`](./config.example.toml) | 主任务与计划模式的推理配置 | 参考后合并到 `~/.codex/config.toml` |
 | [`agents/default.example.toml`](./agents/default.example.toml) | 通用子代理示例，其他角色见 [agents](./agents/) | 参考后写入 `~/.codex/agents/<role>.toml` |
 | [`profiles/`](./profiles/) | 可选的模型和推理配置 | 参考后按 Codex profile 机制合并 |
+| [`automations/`](./automations/) | 可选定时任务，默认关闭 | 按清单逐项配置到本机 Codex |
+
+配置环境时，先向用户展示[自动化清单](./automations/README.md)，说明执行时间及会修改的内容。仅安装用户选定的任务。全局规则和 Skill 安装脚本均不会创建或更新自动化。
 
 ## 安装全局 instructions
 

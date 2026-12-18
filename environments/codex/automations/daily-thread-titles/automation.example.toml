@@ -1,0 +1,8 @@
+# agent-kit 选装参数。由安装者读取，勿覆盖 Codex 的 automation.toml。
+name = "每日对话标题整理"
+enabled = false
+frequency = "daily"
+local_time = "23:30"
+execution_environment = "local"
+prompt_file = "prompt.md"
+script_file = "scripts/daily_thread_titles.py"

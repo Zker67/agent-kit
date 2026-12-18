@@ -54,6 +54,7 @@
 |---|---|
 | 运行形态 | source-first 资产包 |
 | 环境配置 | `environments/<host>/` 下的指南与可复制资产 |
+| [Codex 可选自动化](./environments/codex/automations/README.md) | 每日对话标题整理，按需单独启用，默认关闭 |
 | 脚本安装内容 | `skills/*` 下的全部 skill 目录 |
 | 默认宿主 | Codex / ChatGPT coding agent |
 | 安装脚本 | Bash / PowerShell |
@@ -286,6 +287,7 @@ agent-kit/
 │  │  ├─ platform/                # {{PLATFORM}} 的 macOS / Windows 片段
 │  │  ├─ config.example.toml
 │  │  ├─ agents/
+│  │  ├─ automations/            # 默认关闭的可选定时任务
 │  │  └─ skills/
 │  ├─ cline/
 │  │  ├─ README.md
