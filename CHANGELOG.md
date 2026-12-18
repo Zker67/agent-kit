@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Claude Code 环境新增[每日 Claude 内容重命名](./environments/claude-code/automations/daily-session-titles/README.md)，可在 CodeG 中单独配置，默认关闭。
+
 - Codex 环境新增[可选自动化清单](./environments/codex/automations/README.md)和每日对话标题整理模板，默认关闭。
 
 - Codex 和 Pi 示例默认使用 GPT-6.3 Astra `medium`，保留 GPT-6.2 Sol 供对照。Codex 计划模式使用 `high`，补全四个可独立使用的子代理角色示例，并更新模型档案。

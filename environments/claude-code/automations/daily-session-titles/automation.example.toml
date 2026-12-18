@@ -1,0 +1,10 @@
+# CodeG 手动配置参考
+name = "每日 Claude 内容重命名"
+enabled = false
+agent_type = "claude_code"
+frequency = "daily"
+local_time = "07:00"
+timezone = "Asia/Shanghai"
+execution_environment = "local"
+prompt_file = "prompt.md"
+script_file = "scripts/session_titles.py"

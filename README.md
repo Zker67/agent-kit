@@ -55,6 +55,7 @@
 | 运行形态 | source-first 资产包 |
 | 环境配置 | `environments/<host>/` 下的指南与可复制资产 |
 | [Codex 可选自动化](./environments/codex/automations/README.md) | 每日对话标题整理，按需单独启用，默认关闭 |
+| [Claude Code 可选自动化](./environments/claude-code/automations/README.md) | 每日 Claude 内容重命名，按需单独启用，默认关闭 |
 | 脚本安装内容 | `skills/*` 下的全部 skill 目录 |
 | 默认宿主 | Codex / ChatGPT coding agent |
 | 安装脚本 | Bash / PowerShell |
@@ -310,6 +311,7 @@ agent-kit/
 │  ├─ claude-code/
 │  │  ├─ README.md
 │  │  ├─ CLAUDE.md
+│  │  ├─ automations/            # 默认关闭的可选定时任务
 │  │  ├─ platform/
 │  │  └─ settings.example.json
 │  ├─ gemini/

@@ -6,9 +6,12 @@
 
 | 文件 | 用途 | 安装位置 |
 |---|---|---|
+| [`automations/`](./automations/README.md) | 可选定时任务，默认关闭 | 由 CodeG 调度 Claude Code 执行 |
 | [`CLAUDE.md`](./CLAUDE.md) | 用户级全局 instructions | `~/.claude/CLAUDE.md` |
 | [`platform/`](./platform/) | `CLAUDE.md` 中 `{{PLATFORM}}` 的 macOS / Windows 片段 | 由安装脚本按平台填入 |
 | [`settings.example.json`](./settings.example.json) | 去敏后的 settings 骨架 | 参考后合并到 `~/.claude/settings.json` |
+
+配置环境时，先展示[自动化清单](./automations/README.md)，核对本机已有任务，仅安装用户选定的项。安装全局规则或 Skill 不会创建定时任务。
 
 ## 安装全局 instructions
 

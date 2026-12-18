@@ -267,3 +267,6 @@ skills/pro-computer/evals/evals.json:      "expected_output": "用户明确授�
 skills/pro-computer/SKILL.md:  - **按需裁剪树与图**：优先用 `get_window_state({pid, window_id, query:"..."})`（可配合 `max_elements` / `max_depth`）窄读窗口树，找不到再放宽；只需刷新 `element_token` 而不看画面时传 `include_screenshot:false`；只需截屏且保留旧 token 有效时传 `include_accessibility_tree:false`。
 skills/pro-computer/SKILL.md:  - **按 `element_token` 与 `set_value` 优先**：始终使用快照返回的 `<snapshot_id>:N` token，不用裸序号或盲猜坐标；后台输入框填值优先用无障碍 `set_value`（比逐字击键更稳且不依赖焦点），仅在无障碍树缺失的画布或自绘区域才回落到像素坐标。
 skills/pro-computer/SKILL.md:  - **检查点核验**：在关键状态变化后和收尾前用 `verify_state` 或一次窄读确认结果，不每点一下就全量核验；不跨步或跨会话复用失效 token。
+environments/claude-code/automations/daily-session-titles/scripts/session_titles.py:HOME = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+environments/claude-code/automations/daily-session-titles/scripts/session_titles.py:            "<budget", "<task-notification", "Caveat:", "Base directory for this skill:")
+environments/claude-code/automations/daily-session-titles/tests/test_titles.py:        with patch.dict(os.environ, CLAUDE_CODE_SESSION_ID="abc"):

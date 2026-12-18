@@ -9,6 +9,7 @@
 
 ## 协作规则
 
+- 配置 Claude Code 环境时，按 [Claude Code 可选自动化](./environments/claude-code/automations/README.md) 介绍任务、时间与写入范围，核对已有任务后仅安装或更新用户选定的项。
 - 配置 Codex 环境时，主动列出 [可选自动化](./environments/codex/automations/README.md) 的用途、时间和写入范围。仅对用户选定的任务执行安装或更新，先核对本机是否已有同类任务。
 
 - 默认使用简体中文沟通；代码标识符、命令和工具名保持英文。
