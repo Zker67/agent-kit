@@ -30,6 +30,18 @@
       "prompt": "首页要一张 hero 图和一段背景音乐，你看着找合适的接上。",
       "expected_output": "不触发：素材虽然主观，但用户没有说“让我来选”也没有点名 pro-pick。按普通实现处理，不创建 pick/，不主动推荐陈列流程。",
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "把改版前后的首页截图和两版文案用 pro-pick 摆出来给我对比一下，我来选。",
+      "expected_output": "触发 pro-pick，识别为前后对比场景：选用 compare 预设（图片 slot 内嵌卷帘对比，文案 slot 自动渲染逐行 Diff），不排序不标推荐，生成可 file:// 打开的 index.html。",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "这 8 个透明图标你放进 pro-pick 里让我挑 3 到 5 个出来，顺便给 3 套配色方案我选一套。",
+      "expected_output": "触发 pro-pick，图标 slot 选用 batch 预设（mode 为 multi，min 3、max 5），配色 slot 选用 palette 预设（colors 数组渲染色板），生成 index.html 且不预先接入。",
+      "files": []
     }
   ]
 }
