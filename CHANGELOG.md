@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 新增 [`pro-deadline`](./skills/pro-deadline/README.md)：为时间感知强的前沿编码模型（如 GPT-6.3 Astra、Claude Opus 5.5/5.6）提供任务截止时间与控时预算。本体内置基于 8,200+ 轮真实会话统计校准的 S0–S5 基准速查表、努力程度与慢动作修正因子、时长与具体时刻双写模板及 80% 止损收口规则；按需分层索引努力程度校准说明与四类参考案例（含网页/软件开发与游戏开发可玩切片迭代差异），并附 7 条行为用例。同步更新根 `README.md` 的 skill 数量、清单与目录结构。
+
 - `pro-copy` 泛化并重命名为 `pro-research`：从“搜索 GitHub 开源仓库”升级为统一的外部调研与学习方法论，覆盖开源仓库、官方文档、标准规范、社区经验、技术文章与案例；支持选型对比与综合学习两种输出形态。新建调研记录统一落到 `references/surveys/YYYY-MM-DD-<主题>.md` 并登记到 `references/README.md` 的「调研记录」表（兼容老项目已有的 `references/external-repos/surveys/`）；精读过的仓库与文档/社区资料分别登记到 `external-repos/` 与 `external-docs/`，统一记录参考点与排除原因。同步更新 `pro-newproj` 的 `references/` 骨架、`pro-stack`、`pro-idea`、`README.md` 与 6 条行为用例。
 
 - Claude Code 环境新增[每日 Claude 内容重命名](./environments/claude-code/automations/daily-session-titles/README.md)，可在 CodeG 中单独配置，默认关闭。

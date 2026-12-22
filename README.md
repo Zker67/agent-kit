@@ -4,12 +4,12 @@
 
 **面向多种 coding agent 的环境配置指南与可安装 skill 资产包**
 
-`9 类 coding environments` · `17 个 skills` · `可复制配置资产` · `内置项目文档骨架`
+`9 类 coding environments` · `18 个 skills` · `可复制配置资产` · `内置项目文档骨架`
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)
 [![Stack](https://img.shields.io/badge/stack-Markdown%20%2B%20Shell-000000?style=flat-square)](#开发栈)
 [![Install](https://img.shields.io/badge/install-copy%20skills-orange?style=flat-square)](#启动)
-[![Skills](https://img.shields.io/badge/skills-17-brightgreen?style=flat-square)](#skill-清单)
+[![Skills](https://img.shields.io/badge/skills-18-brightgreen?style=flat-square)](#skill-清单)
 [![MCP](https://img.shields.io/badge/mcp-optional%20routes-yellow?style=flat-square)](#外部工具)
 [![Status](https://img.shields.io/badge/status-source%20first-ff69b4?style=flat-square)](#启动)
 
@@ -207,6 +207,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 |---|---|
 | [`pro-browser`](./skills/pro-browser/README.md) | agent 需要使用浏览器时触发并选路：默认使用 Ego 浏览器（支持多页/多任务并行只读与批处理），仅在用户明确要求时使用宿主内置浏览器；安装步骤单独说明。 |
 | [`pro-computer`](./skills/pro-computer/README.md) | 仅在用户明确要求或明确授权 AI 使用电脑（操作本机桌面软件、窗口或 GUI 界面）时触发，AI 不得自行使用电脑（即使任务必须操作桌面也须先征得明确同意）；触发后先拦截适合 Shell / CLI / API、浏览器或手机路线的任务，确需桌面 GUI 时默认走 Cua Driver 纯 CLI + Skill 路线（`cua-driver call`，不挂常驻 MCP），优先后台操作并守住桌面安全边界；安装步骤单独说明。 |
+| [`pro-deadline`](./skills/pro-deadline/README.md) | 任务截止时间与控时预算：提供分档耗时速查表、努力程度修正、时长与时刻双写模板、80% 止损协议及分层案例索引（含网页/软件与游戏开发迭代差异）。 |
 | `pro-exp` | 沉淀经验并按性质分流：可重复的操作流程和已验证解法写成一份项目文档并登记索引，短的坑交给长期记忆，硬约束交给 `pro-rule`，跨项目方法只建议做成 skill；已有 `.exp/` 的仓库沿用原位置。 |
 | `pro-explain` | 基于源码证据，按调用链、数据流或错误链面向初学者做只读解释。 |
 | `pro-handoff` | 在项目根 `handoff/` 留下按角色分阶段的一次性交接件，让零上下文的下一个角色只看文件接着干。 |
@@ -262,9 +263,10 @@ agent-kit/
 ├─ LICENSE
 ├─ assets/
 │  └─ hero.webp                   # README hero image
-├─ skills/                       # 17 个可安装 skill，每个目录一个 SKILL.md
+├─ skills/                       # 18 个可安装 skill，每个目录一个 SKILL.md
 │  ├─ pro-browser/                # 浏览器选路，含内置浏览器与 Ego 的安装准备
 │  ├─ pro-computer/               # 桌面 GUI 选路，含 Cua Driver 纯 CLI + Skill 安装准备与安全边界
+│  ├─ pro-deadline/               # 任务截止时间速查表、努力程度校准与分层参考案例索引
 │  ├─ pro-exp/                    # 经验分流与项目文档沉淀，含行为用例
 │  ├─ pro-explain/
 │  ├─ pro-handoff/                # 角色间一次性交接件，含 handoff / ticket 模板
