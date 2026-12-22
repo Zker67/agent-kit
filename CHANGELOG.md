@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `pro-copy` 泛化并重命名为 `pro-research`：从“搜索 GitHub 开源仓库”升级为统一的外部调研与学习方法论，覆盖开源仓库、官方文档、标准规范、社区经验、技术文章与案例；支持选型对比与综合学习两种输出形态。新建调研记录统一落到 `references/surveys/YYYY-MM-DD-<主题>.md` 并登记到 `references/README.md` 的「调研记录」表（兼容老项目已有的 `references/external-repos/surveys/`）；精读过的仓库与文档/社区资料分别登记到 `external-repos/` 与 `external-docs/`，统一记录参考点与排除原因。同步更新 `pro-newproj` 的 `references/` 骨架、`pro-stack`、`pro-idea`、`README.md` 与 6 条行为用例。
+
 - Claude Code 环境新增[每日 Claude 内容重命名](./environments/claude-code/automations/daily-session-titles/README.md)，可在 CodeG 中单独配置，默认关闭。
 
 - Codex 环境新增[可选自动化清单](./environments/codex/automations/README.md)和每日对话标题整理模板，默认关闭。

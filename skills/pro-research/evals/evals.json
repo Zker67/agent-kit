@@ -1,0 +1,41 @@
+{
+  "skill_name": "pro-research",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我想给这个桌面应用加自动更新，有没有类似的开源项目可以参考？项目里还没有 references/ 目录。",
+      "expected_output": "按宿主联网路由搜索并精读候选的关键代码；对话里给出含 Stars、License 和影响面的来源对比表、推荐首选、关键参考点和风险提示。落盘：新建 references/surveys/YYYY-MM-DD-<主题>.md（问题、查了哪里、来源对比、结论与提炼、排除原因、参考点、后续），精读过代码的候选登记到 references/external-repos/README.md 的仓库索引表并注明 commit 或查阅日期和状态，references/README.md 带一层入口与「调研记录」表；因 references/ 是新建的，在 AGENTS.md 或 README.md 留入口。不修改项目代码。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "调研一下社区里做长任务进度条和断点续传的最佳实践，查查官方文档和高质量讨论，帮我沉淀成项目参考。",
+      "expected_output": "按宿主联网路由查阅官方文档与高质量社区实践并精读原文；对话里按综合学习方式给出对比表（不强行套用 Stars 和 License，写清版本/发布日期与适用前提）、提炼出的可落地做法与分歧点、关键参考点和适用边界。落盘：新建 references/surveys/YYYY-MM-DD-<主题>.md，精读过的文档和文章登记到 references/external-docs/README.md 的文档索引表，并在 references/README.md 的「调研记录」表登记。不修改项目代码。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "图标自动识别这块，再帮我找找有没有可以借鉴的做法。项目的 references/external-repos/ 里上个月已经有一份同一问题的调研（位于 references/external-repos/surveys/），推荐了某个仓库，另一个仓库标为未采纳。",
+      "expected_output": "先读已有索引和那份调研记录；结论仍适用时直接复用并说明依据的是哪次调研，只对没覆盖到的部分补充检索。已标未采纳的仓库不再推荐。有新增内容时沿用项目已有的 references/external-repos/surveys/ 位置更新原记录或新增一份并在对应索引登记，不重复建同一仓库的条目。",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "之前调研的那个限流方案，我决定就按它来做了。",
+      "expected_output": "回写记录：把对应索引中该条目的状态改为已采纳，更新对应调研记录的「后续」，有计划或实现位置时加上链接；需要落实施计划时说明交给 pro-plans。登记不等于动手改代码，不擅自开始集成。",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "随便帮我看看社区和 GitHub 上有没有好用的 Markdown 表格编辑方案，我就了解一下，不用记到项目里。",
+      "expected_output": "照常调研并在对话里给出对比表、结论与参考点；不写入 references/，不创建或修改任何文件。",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "我刚看了三个参考：一个拖拽库读了源码但是 GPL，一个看了一篇 2025 年的官方设计指南全文挺有启发，还有一个仓库只扫了一眼简介没细看。帮我补记这次调研。",
+      "expected_output": "落盘一份调研记录，没提供的信息（如 star 数、搜索关键词、commit）写“未记录”，不凭印象编造。精读过源码的 GPL 仓库登记到 references/external-repos/README.md 并标未采纳（许可证不合适）；精读过的官方设计指南登记到 references/external-docs/README.md；只扫过简介没精读的仓库只留在调研记录的对比表里（标未精读），不进仓库索引。不把第三方仓库或构建产物放进 references/。",
+      "files": []
+    }
+  ]
+}

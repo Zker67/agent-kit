@@ -1,16 +1,14 @@
 # 外部仓库
 
-> 本目录记录可参考的外部代码库、参考实现和对比分析。
+> 本目录记录精读过代码的外部代码库、参考实现和对比分析。每次调研的总记录统一放在 [`../surveys/`](../README.md)。
 
 ## 建议结构
 
-每次调研在 `surveys/` 下留一份记录；重要仓库可以按 `owner__repo` 建子目录：
+值得长期对照的仓库可以按 `owner__repo` 建子目录：
 
 ```text
 references/external-repos/
 ├── README.md
-├── surveys/
-│   └── YYYY-MM-DD-topic.md   # 一次调研：问题、候选对比、推荐、排除原因、参考了什么
 └── owner__repo/
     ├── README.md        # 仓库 URL、commit、license、为什么参考
     ├── structure.md     # 上游目录结构和关键模块
@@ -21,12 +19,6 @@ references/external-repos/
 ## 仓库索引
 
 | 仓库 | commit/release | license | 参考范围 | 状态 |
-|---|---|---|---|---|
-| - | - | - | - | 待补充 |
-
-## 调研记录
-
-| 日期 | 要解决的问题 | 候选 | 推荐 | 记录 |
 |---|---|---|---|---|
 | - | - | - | - | 待补充 |
 

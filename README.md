@@ -184,7 +184,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 
 > **安装提醒**：本仓库安装脚本只复制 `skills/` 下的自研 skill，**不会**自动安装下列外部 MCP、CLI 或第三方 Skill。无论是手动安装还是由 AI 代装，完成后都请逐项核对下列配套能力；AI 助手在帮用户安装本仓库 skill 时，也必须主动汇报未装项并询问是否继续补齐。
 
-采用 [`environments/`](./environments/) 中的全局 instructions，或使用 `pro-copy`、前端开发等依赖外部能力的场景时，下面这些外部能力会成为优先路线；按自己的宿主配置补齐 MCP/CLI/外部 Skill，或把规则里的工具名改成宿主实际提供的名字。
+采用 [`environments/`](./environments/) 中的全局 instructions，或使用 `pro-research`、前端开发等依赖外部能力的场景时，下面这些外部能力会成为优先路线；按自己的宿主配置补齐 MCP/CLI/外部 Skill，或把规则里的工具名改成宿主实际提供的名字。
 
 | 能力 | 源头仓库 | 何时需要 | 建议动作 |
 |---|---|---|---|
@@ -207,7 +207,6 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 |---|---|
 | [`pro-browser`](./skills/pro-browser/README.md) | agent 需要使用浏览器时触发并选路：默认使用 Ego 浏览器（支持多页/多任务并行只读与批处理），仅在用户明确要求时使用宿主内置浏览器；安装步骤单独说明。 |
 | [`pro-computer`](./skills/pro-computer/README.md) | 仅在用户明确要求或明确授权 AI 使用电脑（操作本机桌面软件、窗口或 GUI 界面）时触发，AI 不得自行使用电脑（即使任务必须操作桌面也须先征得明确同意）；触发后先拦截适合 Shell / CLI / API、浏览器或手机路线的任务，确需桌面 GUI 时默认走 Cua Driver 纯 CLI + Skill 路线（`cua-driver call`，不挂常驻 MCP），优先后台操作并守住桌面安全边界；安装步骤单独说明。 |
-| `pro-copy` | 搜索同类项目、借鉴成熟开源实现；先查项目里已有的调研，再把对比、推荐、参考了什么和不采纳的原因登记到 `references/external-repos/`，以后接着用。 |
 | `pro-exp` | 沉淀经验并按性质分流：可重复的操作流程和已验证解法写成一份项目文档并登记索引，短的坑交给长期记忆，硬约束交给 `pro-rule`，跨项目方法只建议做成 skill；已有 `.exp/` 的仓库沿用原位置。 |
 | `pro-explain` | 基于源码证据，按调用链、数据流或错误链面向初学者做只读解释。 |
 | `pro-handoff` | 在项目根 `handoff/` 留下按角色分阶段的一次性交接件，让零上下文的下一个角色只看文件接着干。 |
@@ -218,6 +217,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 | `pro-pick` | 为需要人拍板的接入点（图、音、视频、布局、文案）陈列候选到离线交互 HTML，人勾选后返回 JSON 再接入。 |
 | `pro-plans` | 在项目根 `plans/` 下创建、拆分和维护计划文档。 |
 | `pro-readme` | 生成或重写面向人类读者的 README。 |
+| `pro-research` | 外部调研与学习借鉴（开源仓库、官方文档、规范、社区经验与案例）；先查已有调研，再将对比或提炼结论、参考点与排除原因沉淀到 `references/`，以后接着用。 |
 | `pro-rule` | 将稳定偏好整理为 `.agents/rules/`。 |
 | [`pro-stack`](./skills/pro-stack/README.md) | 为桌面软件、移动应用、网站/Web 应用及其配套后端提供技术选型建议。 |
 | `pro-struct` | 目录结构整理、组件化和复用性治理。 |
@@ -265,7 +265,6 @@ agent-kit/
 ├─ skills/                       # 17 个可安装 skill，每个目录一个 SKILL.md
 │  ├─ pro-browser/                # 浏览器选路，含内置浏览器与 Ego 的安装准备
 │  ├─ pro-computer/               # 桌面 GUI 选路，含 Cua Driver 纯 CLI + Skill 安装准备与安全边界
-│  ├─ pro-copy/                   # 开源参考调研与登记，含调研记录模板
 │  ├─ pro-exp/                    # 经验分流与项目文档沉淀，含行为用例
 │  ├─ pro-explain/
 │  ├─ pro-handoff/                # 角色间一次性交接件，含 handoff / ticket 模板
@@ -276,6 +275,7 @@ agent-kit/
 │  ├─ pro-pick/                   # 候选陈列 HTML 模板与 manifest / result 协议
 │  ├─ pro-plans/
 │  ├─ pro-readme/                 # README 生成 skill，含模板与检查清单
+│  ├─ pro-research/               # 外部调研学习与参考点登记，含调研记录模板
 │  ├─ pro-rule/
 │  ├─ pro-stack/                 # README 索引选型流程、技术偏好、官方文档入口与行为用例
 │  ├─ pro-struct/
