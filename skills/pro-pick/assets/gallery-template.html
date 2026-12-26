@@ -4137,11 +4137,18 @@ try {
     if (s.suggestion && !(isReview(s) ? (s.blind ?? M.blind) : masked(s))) {
       var ai = el('div', 'slot-ai');
       ai.appendChild(withIcon(el('span', 'ai-k'), 'sparkles', 'AI 建议'));
-      var advice = s.options && /^选\s*([A-Z])。\s*([\s\S]+)$/.exec(s.suggestion);
-      var suggested = advice && s.options[advice[1].charCodeAt(0)-65];
-      if (suggested) {
+      var advice = /^(选\s*([A-Z](?:、[A-Z])*)|标记[^。]+|不标记|通过|打回重做)[。，]\s*(\S[\s\S]*)$/.exec(s.suggestion);
+      if (advice) {
+        var heading = advice[1];
+        if (advice[2]) {
+          var letters = advice[2].split('、');
+          var index = letters[0].charCodeAt(0)-65;
+          var label = isReview(s) ? s.options?.[index] : cands[index]?.label;
+          heading = '选 '+advice[2];
+          if (letters.length === 1 && label && label.length <= 16) heading += '　'+label;
+        }
         ai.classList.add('with-choice');
-        ai.append(el('strong',null,'选 '+advice[1]+'　'+suggested),el('div',null,advice[2]));
+        ai.append(el('strong',null,heading),el('div',null,advice[3]));
       } else ai.appendChild(el('div',null,s.suggestion));
       card.appendChild(ai);
     }

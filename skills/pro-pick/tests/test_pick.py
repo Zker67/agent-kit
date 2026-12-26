@@ -59,6 +59,24 @@ class PickTest(unittest.TestCase):
         page = self.output.read_text(encoding="utf-8")
         return json.loads(page.split('<script id="manifest" type="application/json">')[1].split("</script>")[0])
 
+    def test_advice_notice_includes_unsampled_slots_without_answering(self):
+        first, batch = self.manifest["slots"]
+        self.manifest["focus"] = ["S1"]
+        first["suggestion"] = "选 B。标题更短。"
+        batch["action"] = "flag"
+        self.assertIn("1 道非盲选题缺少 AI 建议（S2）", self.invoke("build"))
+        self.assertEqual(self.embedded(), self.manifest)
+        batch["blind"] = True
+        self.assertNotIn("缺少 AI 建议", self.invoke("build"))
+
+    def test_advice_notice_for_review_questions_only(self):
+        slot = self.review_fixture()
+        self.assertIn("缺少 AI 建议（S1）", self.invoke("build"))
+        self.manifest["blind"] = True
+        self.assertNotIn("缺少 AI 建议", self.invoke("build"))
+        slot.update(blind=False, options=[])
+        self.assertNotIn("缺少 AI 建议", self.invoke("build"))
+
     def test_build_escapes_embedded_html_and_protects_custom_page(self):
         text = "<!-- </ScRiPt><div>示例</div> -->"
         self.manifest["slots"][0]["candidates"][0].update(type="code", content=text)

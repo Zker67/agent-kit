@@ -551,6 +551,13 @@ def main():
         questions = [s for s in slots.values() if "referenceFor" not in s]
         print(f"第 {manifest['round']} 轮，{len(questions)} 项，{sum(len(s['candidates']) for s in questions)} 个候选")
         if args.action == "build":
+            missing = [s["id"] for s in questions
+                       if not s.get("blind", manifest.get("blind"))
+                       and (s.get("options") if is_review(s, manifest) else len(s["candidates"]) > 1)
+                       and not nonempty(s.get("suggestion"))]
+            if missing:
+                examples = "、".join(missing[:5]) + ("…" if len(missing) > 5 else "")
+                print(f"提示：{len(missing)} 道非盲选题缺少 AI 建议（{examples}），请核对推荐项和理由。")
             require(args.manifest.name.lower() != "index.html", "不能覆盖输入清单")
             if args.feedback is not None:
                 require(args.feedback.resolve() != directory / "index.html", "不能覆盖输入反馈")
