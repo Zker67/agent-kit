@@ -17,7 +17,7 @@
 
 给它一段界面录屏、预期行为表和相关组件代码，让它按时间点列出差异，定位触发条件，再为修复补一条回归测试。验收时逐项核对原录屏和测试结果。这是建议的试用任务，尚未在本库跑过。
 
-[Antigravity](https://antigravity.google/docs/models/) 的 Orchestrator 支持 Neon 做规划或执行。两端同时选 Neon 且档位相同，宿主直接用单模型运行。若两端档位不同，仍会交接。
+Neon 可以负责规划或执行。参见 [Antigravity 的交接条件](../../agents/subagents.md#antigravity)和[跨模型分工示例](../../practices/subagent-delegation.md#gemini-4-neon)。闭卷问答中的低幻觉率能说明什么，见[评测与局限](../../evaluations/subagent-orchestration.md)。
 
 2026-12-26 核对 [Google 模型规格](https://docs.cloud.google.com/gemini/platform/models/gemini/4-neon)和[开发指南](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-neon)。
 

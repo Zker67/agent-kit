@@ -4,13 +4,15 @@
 
 ## 按任务查型号
 
-2026-12-26 核对各厂商指南。下表按任务列出已收录的候选，列序不代表排名。跨厂商同题评测待补充。
+2026-12-26 核对各厂商指南。下表按任务列出已收录的候选，列序不代表排名。本库跨厂商同题实测待补充。
 
 | 任务 | [OpenAI · GPT](./gpt/README.md) | [Google · Gemini](./gemini/README.md) | [Anthropic · Claude](./claude/README.md) |
 |---|---|---|---|
 | 追踪跨服务故障、大规模改造、反复验证 | [GPT-6.3 Astra](./gpt/gpt-6.3-astra.md) | [Gemini 4 Carbon](./gemini/gemini-4-carbon.md) | [Claude Opus 5.6](./claude/claude-opus-5-6.md) |
 | 日常改代码、修明确的缺陷、频繁调用工具 | [GPT-6.2 Sol](./gpt/gpt-6.2-sol.md) | [Gemini 4 Neon](./gemini/gemini-4-neon.md) | [Claude Sonnet 5.6](./claude/claude-sonnet-5-6.md) |
 | 结合视觉材料工作 | [GPT-6.3 Astra · 按设计稿实现界面](./gpt/gpt-6.3-astra.md) | [Gemini 4 Neon · 联读录屏与文档](./gemini/gemini-4-neon.md) | [Claude Opus 5.6 · 读密集图表、处理空间关系](./claude/claude-opus-5-6.md) |
+
+需要多模型协作时，先看[子代理与多代理专题](../mechanisms/subagents/README.md)，再查[闭卷幻觉率和指挥能力的区别](../evaluations/subagent-orchestration.md)。
 
 ## 社区使用反馈
 

@@ -15,6 +15,8 @@
 
 2026-12-26 核对 [模型规格与接入条件](https://platform.claude.com/docs/en/models/opus-5-6/overview)、[提示指南](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)和[发布说明](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)。
 
+交付首版后，可让未参与实现的代理独立验收。参见[分工示例](../../practices/subagent-delegation.md#claude-opus-56)与 [Claude Code 的上下文规则](../../agents/subagents.md#claude-code)。
+
 ## 社区反馈与使用技巧
 
 2026-12-26 整理。下列体验来自社区，技巧和示例由本库提炼，尚未在本项目复现。[查看样本与筛选依据](../../../references/surveys/2026-12-26-model-community.md)

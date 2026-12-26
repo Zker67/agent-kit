@@ -27,7 +27,7 @@
 
 给出要交付的文件、必须保留的约束和能判断成败的检查。允许在检查失败后更换实现方法，替换交付目标前先确认。按[官方提示指南](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md#prompting-best-practices)，先用现有提示跑同一批任务，再逐条删减泛化的格式和风格要求，保留项目依赖的输出约定。
 
-[通用与执行角色](../../../environments/codex/agents/)继承父任务，探索与审查另设档位。实际委派遵循[宿主规则](../../../environments/codex/AGENTS.md)与授权。
+多模块排查可参考[两个子代理并行取证、一人修复](../../practices/subagent-delegation.md#gpt-63-astra)。角色档位见 [Codex 委派设置](../../agents/subagents.md#codex)，实际委派遵循[宿主规则](../../../environments/codex/AGENTS.md)与授权。
 
 ## 社区反馈与使用技巧
 

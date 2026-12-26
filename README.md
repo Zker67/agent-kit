@@ -33,7 +33,7 @@
 
 | 能力 | 实现 |
 |---|---|
-| **AI 知识库** | [按任务查 GPT、Gemini 和 Claude](./docs/models/README.md)，或从[知识总索引](./docs/README.md)查宿主资料、评测依据和待补充专题。 |
+| **AI 知识库** | [按任务查 GPT、Gemini 和 Claude](./docs/models/README.md)，或从[知识总索引](./docs/README.md)查宿主差异、子代理协作、评测和实践。 |
 | **跨宿主 skill 分发** | [`skills/`](./skills/) 保存可公开分发的自研 skill；安装脚本按目录复制到目标宿主读取的位置。 |
 | **任意目标目录安装** | [`scripts/install-skills.sh`](./scripts/install-skills.sh) 接收第一个路径参数；[`scripts/install-skills.ps1`](./scripts/install-skills.ps1) 接收 `-Target`。 |
 | **按平台装配全局 instructions** | [`scripts/install-prompt.sh`](./scripts/install-prompt.sh) / [`scripts/install-prompt.ps1`](./scripts/install-prompt.ps1) 把 `environments/<host>/platform/` 中当前平台（macOS 或 Windows）的片段填入 `{{PLATFORM}}` 后安装，宿主只看到一套平台规则。 |

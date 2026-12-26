@@ -2,7 +2,13 @@
 
 [返回 AI 知识总索引](../README.md)
 
-按 Agent 查阅宿主指南。各宿主的规则文件、默认配置和专用 Skill 由[环境配置索引](../../environments/README.md)统一维护。跨宿主差异分析待补充。
+按 Agent 查阅宿主指南。各宿主的规则文件、默认配置和专用 Skill 由[环境配置索引](../../environments/README.md)统一维护。
+
+## 跨宿主对照
+
+[子代理的模型与上下文](./subagents.md)对照 Codex、Claude Code 和 Antigravity 的官方说明与仓库配置。工作原理见[子代理与多代理](../mechanisms/subagents/README.md)。
+
+## 配置指南
 
 | Agent | 配置入口 |
 |---|---|
