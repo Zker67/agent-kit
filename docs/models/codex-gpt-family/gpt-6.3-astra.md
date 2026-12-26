@@ -1,5 +1,7 @@
 # GPT-6.3 Astra
 
+[返回 Codex / GPT 系列](./README.md)
+
 | 项 | 记录 |
 |---|---|
 | 模型 ID | `gpt-6.3-astra` |

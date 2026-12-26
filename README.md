@@ -2,7 +2,7 @@
 
 # agent-kit
 
-**面向多种 coding agent 的环境配置指南与可安装 skill 资产包**
+**AI Agent 知识库与实践工具集**
 
 `9 类 coding environments` · `18 个 skills` · `可复制配置资产` · `内置项目文档骨架`
 
@@ -13,7 +13,7 @@
 [![MCP](https://img.shields.io/badge/mcp-optional%20routes-yellow?style=flat-square)](#外部工具)
 [![Status](https://img.shields.io/badge/status-source%20first-ff69b4?style=flat-square)](#启动)
 
-[Skill 清单](#skill-清单) · [核心能力](#核心能力) · [启动](#启动) · [使用流程](#使用流程) · [配置](#配置) · [外部工具](#外部工具) · [协同关系](#协同关系)
+[AI 知识库](./docs/README.md) · [Skill 清单](#skill-清单) · [核心能力](#核心能力) · [启动](#启动) · [使用流程](#使用流程) · [配置](#配置) · [外部工具](#外部工具) · [协同关系](#协同关系)
 
 </div>
 
@@ -25,7 +25,7 @@
   <img src="./assets/hero.webp" alt="neon blueprint panels connected by light beams, representing an agent skill kit copied into different coding assistants" width="80%">
 </p>
 
-> 把“配置不同 coding agent 并安装同一套工作流”这件事——环境指南 + 全局 instructions + skills + 新项目文档骨架——收口到一个公开仓库。
+> 查模型特点、Agent 差异和评测记录，从 [AI 知识总索引](./docs/README.md) 开始。配置开发环境或安装工作流，见[环境指南](./environments/README.md)和 [Skill 清单](#skill-清单)。
 
 ---
 
@@ -33,6 +33,7 @@
 
 | 能力 | 实现 |
 |---|---|
+| **AI 知识库** | [按主题查阅](./docs/README.md)模型档案、宿主资料与评测依据。工作机制、能力边界和最佳实践已预留专题入口。 |
 | **跨宿主 skill 分发** | [`skills/`](./skills/) 保存可公开分发的自研 skill；安装脚本按目录复制到目标宿主读取的位置。 |
 | **任意目标目录安装** | [`scripts/install-skills.sh`](./scripts/install-skills.sh) 接收第一个路径参数；[`scripts/install-skills.ps1`](./scripts/install-skills.ps1) 接收 `-Target`。 |
 | **按平台装配全局 instructions** | [`scripts/install-prompt.sh`](./scripts/install-prompt.sh) / [`scripts/install-prompt.ps1`](./scripts/install-prompt.ps1) 把 `environments/<host>/platform/` 中当前平台（macOS 或 Windows）的片段填入 `{{PLATFORM}}` 后安装，宿主只看到一套平台规则。 |
@@ -330,8 +331,13 @@ agent-kit/
 │  ├─ verify.sh                   # 发布前验证门禁
 │  └─ verify-allowlist.txt        # 敏感扫描预期噪声清单
 └─ docs/
-   ├─ agents/                    # agent 介绍
-   └─ models/                    # 模型介绍与特性记录
+   ├─ README.md                  # AI 知识总索引
+   ├─ models/                    # 模型系列与单型号档案
+   ├─ agents/                    # Agent 与宿主配置入口
+   ├─ mechanisms/                # 工作机制
+   ├─ capabilities/              # 能力边界
+   ├─ evaluations/               # 评测方案与实测记录
+   └─ practices/                 # 最佳实践
 ```
 
 ---
@@ -343,8 +349,7 @@ agent-kit/
 | [AGENTS.md](./AGENTS.md) | AI 协作约束、公开分发约定和发布前验证规则。 |
 | [Coding Environments](./environments/README.md) | 不同 coding agent 的配置入口、资产分层和项目规则兼容方式。 |
 | [Skill 分层](./environments/README.md) | 通用 skill 与各 agent 专用 skill 的配置入口。 |
-| [Agent 介绍](./docs/agents/README.md) | 不同 coding agent 的定位和配置边界。 |
-| [模型介绍](./docs/models/README.md) | 模型或模型系列的特性与记录入口。 |
+| [AI 知识总索引](./docs/README.md) | 按问题进入模型、Agent、工作机制、能力边界、评测与最佳实践。 |
 | [Changelog](./CHANGELOG.md) | 当前资产包变更记录。 |
 
 ---

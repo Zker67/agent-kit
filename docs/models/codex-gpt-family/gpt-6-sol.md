@@ -1,5 +1,7 @@
 # GPT-6 Sol
 
+[返回 Codex / GPT 系列](./README.md)
+
 | 项 | 记录 |
 |---|---|
 | model id / alias | `gpt-6-sol` / GPT-6 Sol |

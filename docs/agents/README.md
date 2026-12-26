@@ -1,17 +1,17 @@
-# Agent 介绍
+# Agent 档案
 
-这里说明不同 coding agent 的定位、配置边界和差异。
+[返回 AI 知识总索引](../README.md)
 
-具体默认配置、宿主文件和 skill 修改方式以 [`environments/`](../../environments/) 为准；每个 agent 的专用 skill 位于对应的 `environments/<agent>/skills/`。
+按 Agent 查阅宿主指南。各宿主的规则文件、默认配置和专用 Skill 由[环境配置索引](../../environments/README.md)统一维护。跨宿主差异分析待补充。
 
 | Agent | 配置入口 |
 |---|---|
-| Codex / ChatGPT coding agent | [`environments/codex/`](../../environments/codex/) |
-| Cline | [`environments/cline/`](../../environments/cline/) |
-| Cursor | [`environments/cursor/`](../../environments/cursor/) |
-| OpenCode | [`environments/opencode/`](../../environments/opencode/) |
-| Pi | [`environments/pi/`](../../environments/pi/) |
-| Claude Code | [`environments/claude-code/`](../../environments/claude-code/) |
-| Gemini / Antigravity 风格工具 | [`environments/gemini/`](../../environments/gemini/) |
-| Grok CLI | [`environments/grok/`](../../environments/grok/) |
-| Windsurf | [`environments/windsurf/`](../../environments/windsurf/) |
+| Codex / ChatGPT coding agent | [`environments/codex/README.md`](../../environments/codex/README.md) |
+| Cline | [`environments/cline/README.md`](../../environments/cline/README.md) |
+| Cursor | [`environments/cursor/README.md`](../../environments/cursor/README.md) |
+| OpenCode | [`environments/opencode/README.md`](../../environments/opencode/README.md) |
+| Pi | [`environments/pi/README.md`](../../environments/pi/README.md) |
+| Claude Code | [`environments/claude-code/README.md`](../../environments/claude-code/README.md) |
+| Gemini / Antigravity 风格工具 | [`environments/gemini/README.md`](../../environments/gemini/README.md) |
+| Grok CLI | [`environments/grok/README.md`](../../environments/grok/README.md) |
+| Windsurf | [`environments/windsurf/README.md`](../../environments/windsurf/README.md) |

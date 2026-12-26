@@ -1,5 +1,7 @@
 # GPT-5.4
 
+[返回 Codex / GPT 系列](./README.md)
+
 | 项 | 记录 |
 |---|---|
 | model id / alias | `gpt-5.4` / GPT-5.4 |

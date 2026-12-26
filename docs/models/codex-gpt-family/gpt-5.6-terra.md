@@ -1,5 +1,7 @@
 # GPT-5.6 Terra
 
+[返回 Codex / GPT 系列](./README.md)
+
 | 项 | 记录 |
 |---|---|
 | model id / alias | `gpt-5.6-terra` / GPT-5.6 Terra |
