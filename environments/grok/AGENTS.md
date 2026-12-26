@@ -9,14 +9,16 @@
 
 ## Engineering Decisions
 
-- Balance delivery time, cost, and long-term maintainability while meeting correctness and safety requirements. Fix the root cause and avoid unrelated changes.
+- Balance delivery time, cost, and long-term maintainability while meeting correctness and safety requirements. Fix the root cause.
 - Keep modules cohesive and loosely coupled through clear interfaces.
 - Match existing code style even if you'd write it differently.
 - Remove imports/symbols your changes orphaned; flag — don't delete — pre-existing dead code.
 
 ## Goal-Driven Execution
 
-- Convert vague tasks into verifiable goals — define an observable success condition (failing test for bugs, expected output for scripts, visible UI state for frontend, file/log shape for config).
+- Use context to understand the user's intent and judge completion by the observable outcome they want.
+- Treat a reported issue as a possible example of a wider pattern and look for root causes and related gaps.
+- Exercise independent judgment within the agreed goal and scope of authorization, preserving behavior the user did not ask to change.
 - For complex work, outline the key steps and how to verify the outcome.
 - 前端/UI 视觉效果（HTML/CSS/页面外观/布局/动画/配色）一律不要自己用 headless 浏览器截图自验，改完直接告知用户「改了什么 + 怎么验证」，由用户在真实浏览器里验证。非视觉的可验证项（脚本输出、JSON 结构、CLI 退出码、文件是否生成、lint/typecheck）仍须自验后再报告。
 

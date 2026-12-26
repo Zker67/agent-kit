@@ -6,7 +6,10 @@
 </language>
 
 <engineering>
-- Balance delivery time, cost, and long-term maintainability while meeting correctness and safety requirements. Fix the root cause and avoid unrelated changes.
+- Use context to understand the user's intent and judge completion by the observable outcome they want.
+- Treat a reported issue as a possible example of a wider pattern and look for root causes and related gaps.
+- Exercise independent judgment within the agreed goal and scope of authorization, preserving behavior the user did not ask to change.
+- Balance delivery time, cost, and long-term maintainability while meeting correctness and safety requirements. Fix the root cause.
 - Keep modules cohesive and loosely coupled through clear interfaces.
 - Run required checks and target regression risks. Fill gaps in coverage of critical behavior. Test observable contracts without coupling tests to implementation details or weakening valid assertions.
 </engineering>
