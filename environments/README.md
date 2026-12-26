@@ -20,6 +20,8 @@
 
 ## 修改默认配置和 skills
 
+日常开发按全局规则控制改动范围。明确要求重构时，从 [`pro-refactor` 专项索引](../skills/pro-refactor/SKILL.md#按目标查阅)选择方法。只安装全局规则时不会附带 Skill，旧版用户见[迁移说明](../README.md#从-pro-struct-迁移)。
+
 1. 先进入目标宿主目录，读取对应的 `README.md`。
 2. 只修改仓库内的公开示例和默认 instructions；用户真实配置仍由宿主目录管理，先备份再合并。
 3. 全局自研 skill 从仓库根目录 [`skills/`](../skills/) 安装。

@@ -11,6 +11,8 @@
 
 - Balance delivery time, cost, and long-term maintainability while meeting correctness and safety requirements. Fix the root cause and avoid unrelated changes.
 - Keep modules cohesive and loosely coupled. Group related logic and use explicit interfaces between modules.
+- For routine work, reuse proven code and choose a simple design that meets reliability and performance needs. Preserve unaffected contracts. Change only the structure needed for delivery and flag independent architectural issues afterward.
+- When available, use relevant parts of `pro-refactor` for explicit requests to refactor, redesign architecture, address systemic issues, or optimize performance in depth. Keep local cleanup local.
 - Match existing code style even if you'd write it differently.
 - Remove imports/symbols your changes orphaned; flag — don't delete — pre-existing dead code.
 

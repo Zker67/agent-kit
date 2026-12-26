@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 将 `pro-struct` 升级为 [`pro-refactor`](./skills/pro-refactor/SKILL.md)，保留结构整理、组件化和安全归档，增加架构、技术债、性能与可靠性专项。九套全局规则区分日常开发与明确要求的重构。见[迁移说明](./README.md#从-pro-struct-迁移)和[工程实践](./docs/practices/engineering/README.md)。
+
 - 更新 `pro-stack` 中的 MyGo 信息至最新官方文档：官网与文档入口从 `mygo.egoist.dev` 迁至 `mygo.run`（补充移动端与浏览器 WebAssembly 入口）；更新平台覆盖说明（MyGo Web 页面与原生 UI 均已支持 iOS / Android 移动端，原生 UI 支持编译为 WebAssembly / WebGL 2 在浏览器运行，且原生 UI 窗口内可直接嵌入 Web 页面），同步更新客户端路线分工、确认项、`web-react.md` 与行为用例 12、14。
 
 - 新增 [`pro-deadline`](./skills/pro-deadline/README.md)：为时间感知强的前沿编码模型（如 GPT-6.3 Astra、Claude Opus 5.5/5.6）提供任务截止时间与控时预算。本体内置基于 8,200+ 轮真实会话统计校准的 S0–S5 基准速查表、努力程度与慢动作修正因子、时长与具体时刻双写模板及 80% 止损收口规则；按需分层索引努力程度校准说明与四类参考案例（含网页/软件开发与游戏开发可玩切片迭代差异），并附 7 条行为用例。同步更新根 `README.md` 的 skill 数量、清单与目录结构。

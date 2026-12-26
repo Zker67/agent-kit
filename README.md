@@ -40,6 +40,7 @@
 | **Codex 默认路径兼容** | 省略目标参数时，脚本优先使用 `$CODEX_HOME/skills`，再回落到用户目录下的 `.codex/skills`。 |
 | **Coding environment 指南** | [`environments/`](./environments/) 按 Codex、Cline、Cursor、OpenCode、Pi、Claude Code、Gemini、Grok 和 Windsurf 分别说明全局 instructions、运行时配置、skills、工具和验证方式。 |
 | **新项目初始化** | [`pro-newproj`](./skills/pro-newproj/) 自带完整的 `AGENTS.md`、`.agents/rules/`、`docs/`、`references/` 和 `plans/` 文档骨架。 |
+| **开发与重构** | [工程实践](./docs/practices/README.md)说明如何划定改动范围。日常开发沿调用链解决当前需求，明确要求重构时用 [`pro-refactor`](./skills/pro-refactor/SKILL.md) 选择专项。 |
 | **软件与网页技术选型** | [`pro-stack`](./skills/pro-stack/) 为桌面软件、移动应用、网站/Web 应用及其配套后端，直接依据随附偏好和需求提出建议。 |
 | **外部工具前置说明** | [`environments/`](./environments/) 和部分 skill 会优先路由到 MCP、专业搜索 CLI、浏览器工具或 subagents；README 给出宿主侧准备清单。 |
 
@@ -98,6 +99,10 @@ PowerShell：
 ```
 
 每个 skill 在复制前会先删除目标同名目录，因此放在 `skills/<name>/` 内的本地改动会在重装时丢失；需要保留的内容请放在该目录之外。
+
+### 从 pro-struct 迁移
+
+新版名为 [`pro-refactor`](./skills/pro-refactor/SKILL.md)。先备份本地定制，核对上面的清理预览。脚本只能清理安装清单中有记录的旧目录。使用技能管理器时，将新版加入原预设并分发到原宿主，核对新入口与专项文件后再移除旧版。同步更新自定义提示词中的旧名。全局规则按[环境指南](./environments/README.md#修改默认配置和-skills)单独合并。
 
 ### pro-stack 的个人偏好
 
@@ -219,10 +224,10 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 | `pro-pick` | 生成[离线选择页](./skills/pro-pick/SKILL.md)，先看代表项和 AI 建议，可只选几题或标问题。AI 根据反馈补全同类项，按授权继续做样板或接入。 |
 | `pro-plans` | 在项目根 `plans/` 下创建、拆分和维护计划文档。 |
 | `pro-readme` | 局部修改 README 时保留现有风格，整篇生成或重写时按需读取家族模板。 |
+| [`pro-refactor`](./skills/pro-refactor/SKILL.md) | 整理目录、组件化、清理废弃代码，按要求深入重构架构、治理技术债与可靠性问题、优化性能并验证收益。 |
 | `pro-research` | 外部调研与学习借鉴（开源仓库、官方文档、规范、社区经验与案例）；先查已有调研，再将对比或提炼结论、参考点与排除原因沉淀到 `references/`，以后接着用。 |
 | `pro-rule` | 将稳定偏好整理为 `.agents/rules/`。 |
 | [`pro-stack`](./skills/pro-stack/README.md) | 为桌面软件、移动应用、网站/Web 应用及其配套后端提供技术选型建议。 |
-| `pro-struct` | 目录结构整理、组件化和复用性治理。 |
 | `pro-summary` | 按范围核对 README、AGENTS.md、docs 与 plans，提供[链接与计数检查脚本](./skills/pro-summary/references/checks.md)。只要求审查时不改文件。 |
 
 ---
@@ -280,10 +285,10 @@ agent-kit/
 │  ├─ pro-pick/                   # 候选陈列 HTML 模板与 manifest / result 协议
 │  ├─ pro-plans/
 │  ├─ pro-readme/                 # README 生成 skill，含模板与检查清单
+│  ├─ pro-refactor/               # 重构流程、按目标查阅的专项指南和行为用例
 │  ├─ pro-research/               # 外部调研学习与参考点登记，含调研记录模板
 │  ├─ pro-rule/
 │  ├─ pro-stack/                 # README 索引选型流程、技术偏好、官方文档入口与行为用例
-│  ├─ pro-struct/
 │  └─ pro-summary/                # 文档一致性审查 skill
 ├─ environments/                 # 各 coding agent 的完整环境配置指南
 │  ├─ README.md
