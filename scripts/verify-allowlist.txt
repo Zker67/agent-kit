@@ -269,3 +269,5 @@ skills/pro-computer/SKILL.md:  - **检查点核验**：在关键状态变化后�
 environments/claude-code/automations/daily-session-titles/scripts/session_titles.py:HOME = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
 environments/claude-code/automations/daily-session-titles/scripts/session_titles.py:            "<budget", "<task-notification", "Caveat:", "Base directory for this skill:")
 environments/claude-code/automations/daily-session-titles/tests/test_titles.py:        with patch.dict(os.environ, CLAUDE_CODE_SESSION_ID="abc"):
+docs/models/gemini/gemini-4-carbon.md:- **说要调用工具，界面却没反应。** [Antigravity VS Code 扩展 1.14.0 的报告](https://discuss.ai.google.dev/t/bug-gemini-4-carbon-systematic-dropped-tool-calls-and-empty-chat-text-before-ask-question-in-plan-mode/217107)中，Carbon High 在长上下文里写完多段说明后，有几次没有发出提问调用。单独发起调用时成功。该现象限于报告中的扩展和会话。
+references/surveys/2026-12-26-model-community.md:| [Google AI 论坛 · 提问调用](https://discuss.ai.google.dev/t/bug-gemini-4-carbon-systematic-dropped-tool-calls-and-empty-chat-text-before-ask-question-in-plan-mode/217107) | 12-23，VS Code 扩展 1.14.0，WSL2 | 用户日志对照 | 长说明与单独提问的差异，根因未确认 |

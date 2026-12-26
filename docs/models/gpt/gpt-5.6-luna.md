@@ -1,10 +1,10 @@
-# GPT-5.6 Terra
+# GPT-5.6 Luna
 
-[返回 Codex / GPT 系列](./README.md)
+[历史档案](./history.md) · [当前选型](./README.md) · 同系列查看 [GPT-6 Luna](./gpt-6-luna.md)
 
 | 项 | 记录 |
 |---|---|
-| model id / alias | `gpt-5.6-terra` / GPT-5.6 Terra |
+| model id / alias | `gpt-5.6-luna` / GPT-5.6 Luna |
 | surface | Codex CLI / ChatGPT coding agent |
 | verified_at | 2026-08-25 |
 | status | `supported`; 项目行为待评测 |
@@ -13,7 +13,7 @@
 
 ## 特性与边界
 
-官方定位是日常工作与编码的均衡型号，适合作为 GPT-5.5 的迁移对照。该定位不等于对文档或前端输出卫生的行为结论。
+当时侧重速度与成本，适合清晰可重复的任务。速度和成本定位不能替代对具体文档、前端和最终化任务的行为评测。
 
 ## 配置对策
 

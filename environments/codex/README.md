@@ -42,7 +42,7 @@ PowerShell：
 
 ## 模型与推理档位
 
-[主配置示例](./config.example.toml) 使用 [GPT-6.3 Astra](../../docs/models/codex-gpt-family/gpt-6.3-astra.md)，日常任务用 `medium`，计划模式用 `high`。快速定位可用 `low`，复杂排查可用 `high`。上下文窗口和自动压缩沿用宿主配置。
+[主配置示例](./config.example.toml) 使用 [GPT-6.3 Astra](../../docs/models/gpt/gpt-6.3-astra.md)，日常任务用 `medium`，计划模式用 `high`。快速定位可用 `low`，复杂排查可用 `high`。上下文窗口和自动压缩沿用宿主配置。
 
 [子代理示例](./agents/) 中通用和执行角色默认继承主任务。探索和审查角色分别指定 Astra `low` 与 `high`。安装前核对模型选择器或 `codex debug models`，按需使用 [GPT-6.2 Sol 对照配置](./profiles/gpt-6.2-sol-output-hygiene.example.toml)。若所有角色都要跟随主模型，请同时移除角色中的固定模型和档位。
 

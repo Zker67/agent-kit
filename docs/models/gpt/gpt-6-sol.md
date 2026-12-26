@@ -1,6 +1,6 @@
 # GPT-6 Sol
 
-[返回 Codex / GPT 系列](./README.md)
+[历史档案](./history.md) · [当前选型](./README.md) · 同系列查看 [GPT-6.2 Sol](./gpt-6.2-sol.md)
 
 | 项 | 记录 |
 |---|---|
@@ -15,7 +15,7 @@
 
 ## 特性与边界
 
-本机目录描述为上一代主力型号，官方推荐型号列表已不包含它。官方页面把它列为 `gpt-5.4` 退役后的替代；本机目录中 GPT-5.6 Sol 的升级目标也是 `gpt-6-sol`。ChatGPT desktop app 的 Power 预设包含 GPT-6 Sol Light 和 Medium。
+本机目录描述为上一代主力型号，当时的官方推荐列表已不包含它。官方页面把它列为 `gpt-5.4` 退役后的替代；本机目录中 GPT-5.6 Sol 的升级目标也是 `gpt-6-sol`。ChatGPT desktop app 的 Power 预设包含 GPT-6 Sol Light 和 Medium。
 
 ## 配置对策
 
@@ -23,4 +23,4 @@
 
 ## 重新核对条件
 
-模型入口、alias/snapshot、Codex 版本、reasoning effort、工具可用性或上下文策略变化时，与[当前基准](./README.md)使用同一组任务 重测。
+模型入口、alias/snapshot、Codex 版本、reasoning effort、工具可用性或上下文策略变化时，与[当前基准](./README.md)使用同一组任务重测。

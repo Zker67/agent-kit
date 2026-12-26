@@ -33,7 +33,7 @@
 
 | 能力 | 实现 |
 |---|---|
-| **AI 知识库** | [按主题查阅](./docs/README.md)模型档案、宿主资料与评测依据。工作机制、能力边界和最佳实践已预留专题入口。 |
+| **AI 知识库** | [按任务查 GPT、Gemini 和 Claude](./docs/models/README.md)，或从[知识总索引](./docs/README.md)查宿主资料、评测依据和待补充专题。 |
 | **跨宿主 skill 分发** | [`skills/`](./skills/) 保存可公开分发的自研 skill；安装脚本按目录复制到目标宿主读取的位置。 |
 | **任意目标目录安装** | [`scripts/install-skills.sh`](./scripts/install-skills.sh) 接收第一个路径参数；[`scripts/install-skills.ps1`](./scripts/install-skills.ps1) 接收 `-Target`。 |
 | **按平台装配全局 instructions** | [`scripts/install-prompt.sh`](./scripts/install-prompt.sh) / [`scripts/install-prompt.ps1`](./scripts/install-prompt.ps1) 把 `environments/<host>/platform/` 中当前平台（macOS 或 Windows）的片段填入 `{{PLATFORM}}` 后安装，宿主只看到一套平台规则。 |
@@ -332,6 +332,7 @@ agent-kit/
 │  ├─ install-prompt.ps1
 │  ├─ verify.sh                   # 发布前验证门禁
 │  └─ verify-allowlist.txt        # 敏感扫描预期噪声清单
+├─ references/                   # 外部调研记录与来源
 └─ docs/
    ├─ README.md                  # AI 知识总索引
    ├─ models/                    # 模型系列与单型号档案
@@ -352,6 +353,7 @@ agent-kit/
 | [Coding Environments](./environments/README.md) | 不同 coding agent 的配置入口、资产分层和项目规则兼容方式。 |
 | [Skill 分层](./environments/README.md) | 通用 skill 与各 agent 专用 skill 的配置入口。 |
 | [AI 知识总索引](./docs/README.md) | 按问题进入模型、Agent、工作机制、能力边界、评测与最佳实践。 |
+| [外部调研](./references/README.md) | 官方资料、社区反馈、查阅日期与采纳依据。 |
 | [Changelog](./CHANGELOG.md) | 当前资产包变更记录。 |
 
 ---

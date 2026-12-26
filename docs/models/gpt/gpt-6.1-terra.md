@@ -1,6 +1,8 @@
 # GPT-6.1 Terra
 
-[返回 Codex / GPT 系列](./README.md)
+[返回 GPT 选型](./README.md)
+
+2026-12-26 复核[官方任务定位](https://learn.chatgpt.com/docs/models?surface=cli)。下表保留原始核对日期，本机目录参数未重测。
 
 | 项 | 记录 |
 |---|---|
@@ -23,4 +25,4 @@
 
 ## 重新核对条件
 
-模型 alias/snapshot、Codex 版本、reasoning effort、工具可用性或上下文策略变化时，与[当前基准](./README.md)使用同一组任务 重测。
+模型 alias/snapshot、Codex 版本、reasoning effort、工具可用性或上下文策略变化时，与[当前基准](./README.md)使用同一组任务重测。

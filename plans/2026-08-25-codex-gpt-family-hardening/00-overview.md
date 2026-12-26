@@ -15,7 +15,7 @@
 - 不自动清理现有文档、前端注释或用户配置。
 - 不以一次成功输出证明模型缺陷消失。
 ## 计划文件
-    docs/models/codex-gpt-family/
+    docs/models/gpt/
     ├── README.md
     ├── gpt-5.6-sol.md
     ├── gpt-5.6-terra.md

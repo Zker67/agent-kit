@@ -4,7 +4,7 @@
 
 | 想查什么 | 入口 | 收录情况 |
 |---|---|---|
-| 某个型号有什么特点，哪些参数核对过？ | [模型档案](./models/README.md) | 已收录 Codex / GPT 系列，按型号查阅 |
+| 任务适合哪些模型，使用时有什么限制？ | [模型档案](./models/README.md) | GPT、Gemini、Claude，分列官方说明与[社区反馈](./models/README.md#社区使用反馈)，旧版另列 |
 | 不同 Agent 的规则和配置在哪里？ | [Agent 档案](./agents/README.md) | 已关联各宿主指南 |
 | 记忆、上下文、子代理等如何工作？ | [工作机制](./mechanisms/README.md) | 已建专题，正文待补充 |
 | 编程、视觉、设备操作等能力有哪些限制？ | [能力边界](./capabilities/README.md) | 已建专题，正文待补充 |

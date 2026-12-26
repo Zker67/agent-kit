@@ -1,6 +1,6 @@
 # GPT-5.4
 
-[返回 Codex / GPT 系列](./README.md)
+[历史档案](./history.md) · [当前选型](./README.md)
 
 | 项 | 记录 |
 |---|---|

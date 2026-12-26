@@ -1,6 +1,6 @@
 # GPT-6.1 Sol
 
-[返回 Codex / GPT 系列](./README.md)
+[历史档案](./history.md) · [当前选型](./README.md) · 同系列查看 [GPT-6.2 Sol](./gpt-6.2-sol.md)
 
 | 项 | 记录 |
 |---|---|
@@ -15,7 +15,7 @@
 
 ## 特性与边界
 
-官方定位是性能接近 Astra、成本低于 Astra 的型号，适合重复、长时间运行的代码、应用和文档工作。官方 `config.toml` 示例使用 `model = "gpt-6.1-sol"`；GPT-5.5 从 ChatGPT 登录入口退役后，Plus、Pro、Business、Enterprise 和 Edu 方案的官方替代是本型号。
+2026-11-18 的记录将该版本用于重复、长时间运行的代码、应用和文档工作。官方 `config.toml` 示例使用 `model = "gpt-6.1-sol"`；GPT-5.5 从 ChatGPT 登录入口退役后，Plus、Pro、Business、Enterprise 和 Edu 方案的官方替代是本型号。
 
 ## 配置对策
 
@@ -23,4 +23,4 @@
 
 ## 重新核对条件
 
-与[当前基准](./README.md)使用同一组任务 对照；模型 alias/snapshot、Codex 版本、reasoning effort、工具可用性或上下文策略变化时重测；上下文窗口的官方说法与目录不一致，运行态回读后更新本档案。
+与[当前基准](./README.md)使用同一组任务对照；模型 alias/snapshot、Codex 版本、reasoning effort、工具可用性或上下文策略变化时重测；上下文窗口的官方说法与目录不一致，运行态回读后更新本档案。
