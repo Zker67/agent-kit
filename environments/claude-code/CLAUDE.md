@@ -13,9 +13,7 @@
 
 ## Engineering Decisions
 - Balance delivery time, cost, and long-term maintainability while meeting correctness and safety requirements. Fix the root cause and avoid unrelated changes.
-- Keep modules cohesive and loosely coupled. Group related logic and use explicit interfaces between modules.
-- For routine work, reuse proven code and choose a simple design that meets reliability and performance needs. Preserve unaffected contracts. Change only the structure needed for delivery and flag independent architectural issues afterward.
-- When available, use relevant parts of `pro-refactor` for explicit requests to refactor, redesign architecture, address systemic issues, or optimize performance in depth. Keep local cleanup local.
+- Keep modules cohesive and loosely coupled through clear interfaces.
 - Match existing code style even if you would write it differently.
 - Remove imports or symbols your changes orphaned; flag, rather than delete, pre-existing dead code.
 - Look at the target file and existing diff before editing; preserve the user's uncommitted changes.
@@ -34,9 +32,7 @@
 ## Code Quality
 - Strong typing (TS interfaces, Python type hints). Run the project's linter/formatter before a requested commit.
 - Secrets via env vars and environment files; never hardcode. Validate external input at system boundaries; use parameterized queries; keep secrets out of logs and error messages.
-- Follow user and project test requirements. Choose checks by regression risk, reuse existing coverage, and fill meaningful gaps. Exercise real integration boundaries when the risk lies there.
-- Test observable behavior. A test should catch a specific regression and survive equivalent implementations. Pin counts, wording, versions, or snapshots only when required by a contract or fixed fixture.
-- Check that the test reaches the intended scenario. Distinguish product regressions from stale tests and environment failures. Update or retire obsolete cases as requirements change. Preserve valid checks and never weaken assertions just to pass.
+- Run required checks and target regression risks. Fill gaps in coverage of critical behavior. Test observable contracts without coupling tests to implementation details or weakening valid assertions.
 
 ## Shell
 {{PLATFORM}}

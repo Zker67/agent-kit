@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- 将 `pro-struct` 升级为 [`pro-refactor`](./skills/pro-refactor/SKILL.md)，保留结构整理、组件化和安全归档，增加架构、技术债、性能与可靠性专项。九套全局规则区分日常开发与明确要求的重构。见[迁移说明](./README.md#从-pro-struct-迁移)和[工程实践](./docs/practices/engineering/README.md)。
+- 将 `pro-struct` 升级为 [`pro-refactor`](./skills/pro-refactor/SKILL.md)，保留结构整理、组件化和安全归档，增加架构、技术债、性能与可靠性专项。见[迁移说明](./README.md#从-pro-struct-迁移)和[工程实践](./docs/practices/engineering/README.md)。
 
 - 更新 `pro-stack` 中的 MyGo 信息至最新官方文档：官网与文档入口从 `mygo.egoist.dev` 迁至 `mygo.run`（补充移动端与浏览器 WebAssembly 入口）；更新平台覆盖说明（MyGo Web 页面与原生 UI 均已支持 iOS / Android 移动端，原生 UI 支持编译为 WebAssembly / WebGL 2 在浏览器运行，且原生 UI 窗口内可直接嵌入 Web 页面），同步更新客户端路线分工、确认项、`web-react.md` 与行为用例 12、14。
 
