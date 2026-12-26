@@ -324,7 +324,7 @@ class PickTest(unittest.TestCase):
             self.assertEqual(peaks[1], peaks[0])
             for call, name in zip(decode.call_args_list, ("sample.mp4", "sound.wav"), strict=True):
                 args = call.args[0]
-                self.assertEqual(Path(args[args.index("-i")+1]), self.root / name)
+                self.assertEqual(Path(args[args.index("-i")+1]), self.root.resolve() / name)
                 self.assertEqual(float(args[args.index("-ss")+1]), .5)
                 self.assertEqual(float(args[args.index("-t")+1]), 1.5)
             decode.reset_mock()
