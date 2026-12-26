@@ -45,6 +45,8 @@ class PickTest(unittest.TestCase):
         if feedback is not None:
             result = {"id": "example", "round": 1, "decisions": [], **feedback}
             self.result.write_text(json.dumps(result), encoding="utf-8")
+            if action == "build":
+                args.append("--feedback")
             args.append(str(self.result))
         if force:
             args.append("--force")
@@ -157,6 +159,100 @@ class PickTest(unittest.TestCase):
                      {"id": "S2", "chosen": ["a", "b", "c"]}):
             with self.subTest(item=item):
                 self.invoke(feedback={"decisions": [{"id": "S1", **item}]}, ok=False)
+
+    def review_fixture(self):
+        for name in ("sample.mp4", "still.jpg", "sound.wav"):
+            (self.root / name).touch()
+        slot = self.manifest["slots"][0]
+        self.manifest.update(preset="review", fps=24, slots=[slot])
+        slot.update(candidates=[dict(candidate("a"), type="video", src="sample.mp4")],
+                    options=["看得清", "太快了"], clip=[12, 48], audio="sound.wav",
+                    frames=[{"label": "对照", "src": "still.jpg", "frame": 50,
+                             "boxes": [[0, 5, 30, 95, "文字"]]}])
+        return slot
+
+    def test_review_counts_and_legacy_presets(self):
+        slot = self.review_fixture()
+        for preset in ("review", "media", "approve"):
+            self.manifest["preset"] = preset
+            for item, status in (({"answer": "看得清", "chosen": None}, "选择"),
+                                 ({"answer": "太快了", "more": True, "verdict": "重做"}, "再找"),
+                                 ({"verdict": "保留", "chosen": "a"}, "选择"),
+                                 ({"verdict": "微调"}, "再找"), ({"verdict": "再看"}, "仅反馈"),
+                                 ({"priority": True}, "仅反馈"), ({"note": "再慢一点"}, "仅反馈"),
+                                 ({"reviewed": True, "answer": None}, "跳过"),
+                                 ({"previousFeedback": {"id": "S1", "answer": "旧选项"}}, "跳过")):
+                with self.subTest(preset=preset, item=item):
+                    report = self.invoke(feedback={"decisions": [{"id": "S1", **item}]})
+                    self.assertIn(status + " 1", report)
+        del self.manifest["preset"], slot["options"]
+        self.assertIn("仅反馈 1", self.invoke(feedback={"decisions": [{"id": "S1", "priority": True}]}))
+
+    def test_review_manifest_validation(self):
+        slot = self.review_fixture()
+        for fields in ({"fps": 0}, {"fps": True}, {"blind": 1}, {"spoiler": "true"},
+                       {"action": "flag"}, {"main": ["missing"]}, {"previous": {"round": 1}}):
+            with self.subTest(fields=fields), patch.dict(self.manifest, fields):
+                self.invoke(ok=False)
+        for fields in ({"options": ["a", "a"]}, {"options": [" "]}, {"clip": [0, 0]},
+                       {"clip": [-1, 10]}, {"clip": [0, True]}, {"mode": "multi"},
+                       {"audio": "../sound.wav"}, {"frames": {}}, {"compare": 1}):
+            with self.subTest(fields=fields), patch.dict(slot, fields):
+                self.invoke(ok=False)
+        for fields in ({"frame": -1}, {"src": "https://example.invalid/image"},
+                       {"boxes": [[80, 0, 25, 10, "越界"]]}, {"boxes": [[0, 0, 0, 5, "空"]]},
+                       {"boxes": [[0, 0, 10, 10]]}, {"boxes": [[True, 0, 10, 10, "位置"]]}):
+            with self.subTest(fields=fields), patch.dict(slot["frames"][0], fields):
+                self.invoke(ok=False)
+        slot["candidates"][0].update(type="image", src="still.jpg")
+        self.invoke(ok=False)
+        del slot["clip"], self.manifest["fps"]
+        slot["frames"][0]["frame"] = None
+        pin = {"src": "still.jpg", "frame": None, "x": 0, "y": 1}
+        self.assertIn("仅反馈 1", self.invoke(feedback={"decisions": [{"id": "S1", "pins": [pin]}]}))
+        (self.root / "other.jpg").touch()
+        slot["frames"][0]["src"] = "other.jpg"
+        self.assertIn("仅反馈 1", self.invoke(feedback={"decisions": [{"id": "S1", "pins": [pin]}]}))
+        slot["frames"] *= 2
+        self.invoke(ok=False)
+
+    def test_review_decisions_and_pin_bounds(self):
+        self.review_fixture()
+        pin = {"src": "sample.mp4", "frame": 12, "x": .25, "y": 1, "note": "左下角"}
+        still = dict(pin, src="still.jpg", frame=50)
+        row = {"id": "S1", "pins": [pin, dict(pin, frame=47), still]}
+        self.assertIn("仅反馈 1", self.invoke(feedback={"decisions": [row]}))
+        for item in ({"answer": "未提供"}, {"priority": 1}, {"verdict": "未知"},
+                     {"verdict": "保留", "candidateNotes": [{"id": "a", "issue": True}]},
+                     {"previousFeedback": {"id": "S1", "pins": [None]}},
+                     {"verdict": "保留", "more": True}, {"verdict": "微调", "chosen": "a"},
+                     {"issue": True, "verdict": "保留"}, {"previousFeedback": {"id": "other"}},
+                     {"pins": [pin] * 51}, {"pins": [dict(pin, frame=48)]},
+                     {"pins": [dict(pin, frame=11)]}, {"pins": [dict(pin, x=True)]},
+                     {"pins": [dict(pin, y=1.2)]}, {"pins": [dict(pin, src="missing.jpg")]},
+                     {"pins": [dict(still, frame=None)]}):
+            with self.subTest(item=item):
+                self.invoke(feedback={"decisions": [{"id": "S1", **item}]}, ok=False)
+
+    def test_build_feedback_is_validated_and_keeps_prior_round_separate(self):
+        self.review_fixture()
+        previous = {"id": "S1", "note": "字太小", "interpretation": "放大文字"}
+        self.manifest.update(round=2, main=["S1"], previous={"round": 1, "decisions": [previous]})
+        row = {"id": "S1", "answer": "看得清", "previousFeedback": previous, "note": "</script>"}
+        feedback = {"round": 2, "decisions": [row]}
+        self.invoke("build", feedback=feedback)
+        page = self.output.read_text(encoding="utf-8")
+        embedded = json.loads(page.split('<script id="manifest" type="application/json">')[1].split("</script>")[0])
+        self.assertEqual(embedded["focus"], self.manifest["main"])
+        self.assertEqual(embedded["initialFeedback"]["decisions"], [row])
+        self.assertTrue(embedded["feedbackRevision"])
+        self.assertEqual(json.loads(self.file.read_text(encoding="utf-8-sig")), self.manifest)
+        for changes in ({"id": "other"}, {"round": 1}, {"decisions": [dict(row, answer="陌生回答")]}):
+            stale = {**feedback, **changes}
+            self.invoke("build", feedback=stale, ok=False)
+            self.assertEqual(self.output.read_text(encoding="utf-8"), page)
+            with patch.dict(self.manifest, initialFeedback={"id": "example", **stale}):
+                self.invoke(ok=False)
 
 
 if __name__ == "__main__":

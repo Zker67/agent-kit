@@ -1487,6 +1487,76 @@ try {
   @media (prefers-reduced-motion:reduce) {
     *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
   }
+  /* Review keeps the frame and annotation layer in the same coordinate space. */
+  .canvas:has(.preset-review:not(.hidden)) { --measure:1240px; }
+  .quiz .canvas:has(.preset-review:not(.hidden)) .brief { padding-top:clamp(0px,50vh - 370px,40px); }
+  @media (min-width:901px) and (max-height:760px) {
+    .quiz .canvas:has(.preset-review:not(.hidden)) { padding-top:10px; --measure:clamp(920px,270dvh - 725px,1240px); }
+    .quiz .canvas:has(.preset-review:not(.hidden)) #progress { margin-bottom:10px; }
+  }
+  .rv-panel { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(310px,1fr); gap:clamp(22px,3vw,44px); padding-block:4px; }
+  .rv-view, .rv-side { min-width:0; }
+  .rv-stage { border-radius:16px; overflow:hidden; position:relative; background:#151515; }
+  .rv-surface { position:relative; cursor:crosshair; }
+  .rv-surface > :is(img,video), .rv-pair img { display:block; width:100%; height:auto; }
+  .rv-surface > video, .rv-surface > img { aspect-ratio:auto 16/9; }
+  .rv-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; }
+  .rv-pair button.rv-tool { display:grid; padding:0 0 8px; color:white; border-radius:0; cursor:zoom-in; }
+  .rv-pair button.rv-tool:hover { background:#333; }
+  .rv-layer, .rv-error { position:absolute; inset:0; pointer-events:none; }
+  .rv-error { display:grid; place-items:center; color:#fff; background:#232323; }
+  .rv-box { position:absolute; border:2px solid #ffda84; border-radius:5px; box-shadow:0 0 0 1px #0006; }
+  .rv-box span, .rv-mark-list b, .rv-dot { display:grid; place-items:center; background:#ffda84; color:#382308; font-size:12px; width:20px; height:20px; font-weight:650; border-radius:50%; }
+  .rv-box span { border-radius:2px 0 6px 0; }
+  .rv-dot { position:absolute; width:24px; height:24px; pointer-events:auto; transform:translate(-50%,-50%); background:#ab3925; color:white; border:2px solid white; box-shadow:0 2px 6px #0005; }
+  .rv-mark-list, .rv-mark-list > span { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+  .rv-mark-list { font-size:13px; color:var(--ink-2); gap:8px 18px; }
+  .rv-mark-list:not(:empty), .rv-pins:not(:empty) { margin-top:10px; }
+  .rv-row, .rv-tool { display:flex; align-items:center; gap:5px; min-width:0; }
+  .rv-row { flex-wrap:wrap; }
+  .rv-tool { border-radius:20px; padding:6px 10px; font-size:13px; min-height:34px; color:var(--ink-2); justify-content:center; }
+  .rv-tool svg { font-size:17px; }
+  .rv-tool:hover { background:var(--surface-2); }
+  .rv-tool[aria-pressed=true] { background:var(--brand-soft); color:var(--brand); font-weight:600; }
+  .rv-tools { margin-top:8px; }
+  .rv-tools .rv-tool:nth-last-child(2) { margin-left:auto; }
+  .rv-player { flex-wrap:nowrap; margin-top:7px; gap:2px; }
+  .rv-player .rv-tool { padding-inline:7px; }
+  .rv-player input { flex:1; min-width:42px; margin-inline:6px; accent-color:var(--brand); }
+  .rv-time, .rv-origin { font-size:12px; color:var(--ink-3); white-space:nowrap; }
+  .rv-pins input { flex:1; min-width:72px; color:var(--ink); background:var(--surface); border:1px solid var(--border); font-size:14px; padding:8px; border-radius:10px; }
+  .rv-pins .rv-row { margin-top:5px; }
+  .rv-view:fullscreen { background:var(--bg); padding:16px; overflow:auto; }
+  .rv-view:fullscreen .rv-stage { width:min(100%,135dvh); margin:auto; }
+  .rv-choices { display:grid; gap:10px; }
+  .rv-answer { display:flex; align-items:flex-start; gap:12px; text-align:left; padding:13px 16px; border-radius:14px; background:var(--surface); border:1px solid var(--border); font-size:15px; line-height:1.6; overflow-wrap:anywhere; }
+  .rv-answer:hover { border-color:var(--accent-border); }
+  .rv-answer[aria-pressed=true] { border-color:var(--accent-border); color:var(--brand); background:var(--brand-soft); }
+  .rv-key { display:grid; place-items:center; flex:none; width:24px; height:24px; font-size:13px; border:1px solid var(--border-strong); border-radius:50%; color:var(--ink-2); }
+  .rv-answer[aria-pressed=true] .rv-key { color:var(--surface); background:var(--brand); border-color:transparent; }
+  .rv-side .slot-head { margin-bottom:16px; }
+  .rv-side .slot-title-row { display:inline; }
+  .rv-side .context-name { display:none; }
+  .rv-side .slot-head h2 { display:inline; vertical-align:middle; font-size:clamp(19px,1.75vw,24px); }
+  .rv-side .slot-ai { margin:20px 0 14px; }
+  .rv-side select { color:var(--ink-2); background:transparent; border:0; font-family:inherit; cursor:pointer; }
+  .rv-side .rv-row { margin-top:10px; }
+  .rv-origin { margin-left:auto; }
+  .rv-side audio { width:100%; margin-top:12px; }
+  .rv-past { margin:12px 0; white-space:pre-line; font-size:14px; color:var(--ink-2); overflow-wrap:anywhere; }
+  .rv-locked { align-items:center; gap:10px; padding:48px 0; text-align:center; }
+  .workspace:not(.quiz) .rv-locked .ghost { display:none; }
+  @media (max-width:900px) {
+    .rv-panel { grid-template-columns:minmax(0,1fr); gap:20px; }
+    .quiz .canvas:has(.preset-review:not(.hidden)) .brief { padding-top:0; }
+  }
+  @media (max-width:540px) {
+    .rv-player .rv-tool { padding-inline:5px; }
+    .rv-tools { gap:2px; }
+    .rv-tools .rv-tool { padding-inline:8px; }
+    .rv-time { display:none; }
+    .rv-surface { min-height:1px; }
+  }
 </style>
 </head>
 <body>
@@ -1653,6 +1723,10 @@ try {
     'circle-dashed': '<circle cx="12" cy="12" r="9" stroke-dasharray="3.5 3.5"/>',
     'undo': '<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
     'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    'flag': '<path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/>',
+    'scan': '<path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4"/><rect x="8" y="9" width="8" height="6" rx="1"/>',
+    'mute': '<path d="M11 4 5 9H2v6h3l6 5zM16 10l5 5m0-5-5 5"/>',
+    'sound': '<path d="M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8M18 5q7 7 0 14"/>',
     'sparkles': '<path d="M12 3l1.7 4.7L18.5 9.5l-4.8 1.8L12 16l-1.7-4.7L5.5 9.5l4.8-1.8z"/>',
     'ruler': '<path d="M21.3 8.7 8.7 21.3a1 1 0 0 1-1.4 0l-4.6-4.6a1 1 0 0 1 0-1.4L15.3 2.7a1 1 0 0 1 1.4 0l4.6 4.6a1 1 0 0 1 0 1.4Z"/><path d="m7.5 10.5 2 2M10.5 7.5 12.5 9.5M13.5 4.5 15.5 6.5"/>',
     'maximize': '<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>',
@@ -1739,6 +1813,11 @@ try {
   var M = JSON.parse($('manifest').textContent);
   var slots = M.slots || [];
   var KEY = 'pro-pick:' + M.id + ':r' + (M.round || 1);
+  var prior = new Map((Array.isArray(M.previous?.decisions) ? M.previous.decisions : []).map(d => [d.id,d]));
+  var baseline = new Map();
+  var hasReviews = slots.some(isReview);
+  if (hasReviews) KEY += ':review:' + location.pathname;
+  if (M.initialFeedback && M.feedbackRevision) KEY += ':' + M.feedbackRevision;
   var byId = new Map(slots.map(s => [s.id, s]));
   var groups = new Set(slots.map(s => s.group).filter(Boolean));
   var state = new Map(), groupNotes = new Map(), overall = '';
@@ -1750,7 +1829,7 @@ try {
 
   function sampleIds() {
     if (M.review === 'all') return new Set(byId.keys());
-    var ids = new Set((M.focus || []).filter(id => byId.has(id)));
+    var ids = new Set((M.focus || M.main || []).filter(id => byId.has(id)));
     if (!ids.size) slots.filter(s => s.featured).forEach(s => ids.add(s.id));
     if (ids.size) return ids;
     if (slots.length <= 6) return new Set(byId.keys());
@@ -1769,9 +1848,48 @@ try {
     return ids;
   }
 
+  function isReview(s) {
+    var preset = s.preset || M.preset;
+    return preset === 'review' || ((!preset || ['media','approve'].includes(preset)) &&
+      !!(s.frames || s.clip || s.options));
+  }
+  function reviewFrames(s) {
+    var c = s.candidates[0], frames = [...(s.frames || [])];
+    if (c.type === 'image' && !frames.some(f => f.src === c.src))
+      frames.unshift({src:c.src,label:c.label || '原图'});
+    return frames;
+  }
+  function reviewData(s,d,check,str,flag,history = false) {
+    check(d?.id === s.id, s.name + ' 的反馈不匹配');
+    flag(d.reviewed); flag(d.changed); flag(d.issue); flag(d.more);
+    str(d.note); str(d.interpretation);
+    var media = s.candidates[0], frames = reviewFrames(s);
+    var answer = d.answer ?? null, verdict = d.verdict ?? (d.chosen ? '保留' : d.more ? '重做' : null);
+    check(answer === null || (history ? str(answer).trim() : (s.options || []).includes(answer)), s.name + ' 的回答不在选项中');
+    check([null,'保留','微调','重做','再看'].includes(verdict), s.name + ' 的处理意见无效');
+    var more = ['微调','重做'].includes(verdict);
+    check((!d.chosen || verdict === '保留') && (!d.more || more) && !((more || verdict === '保留') && d.issue), s.name + ' 的意见冲突');
+    check(Array.isArray(d.pins ?? []) && (d.pins || []).length <= 50, s.name + ' 的标记列表无效');
+    var pins = (d.pins || []).map(p => {
+      if (history && typeof p?.src === 'string' && p.src.startsWith('media/') && media.src.startsWith('../'))
+        p = {...p,src:'../'+p.src};
+      var still = frames.find(f => f.src === p?.src);
+      var movie = s.clip && p?.src === media.src && Number.isInteger(p.frame) && p.frame >= s.clip[0] && p.frame < s.clip[1];
+      check((movie || still && (p.frame ?? null) === (still.frame ?? null)) &&
+        [p.x,p.y].every(v => Number.isFinite(v) && v >= 0 && v <= 1), s.name + ' 的画面或标记位置无效');
+      return {src:p.src,frame:p.frame ?? null,x:p.x,y:p.y,note:str(p.note)};
+    });
+    if (history) return {id:s.id,answer,verdict,more,chosen:d.chosen ?? null,priority:flag(d.priority),
+      pins,note:str(d.note),interpretation:str(d.interpretation)};
+    if (verdict === '保留') check(!d.candidateNotes?.some(n => n.issue), s.name + ' 的候选批注有冲突');
+    var previousFeedback = d.previousFeedback == null ? undefined : reviewData(s,d.previousFeedback,check,str,flag,true);
+    previousFeedback = prior.get(s.id) || previousFeedback;
+    return {answer,verdict,more,chosen:verdict === '保留' ? media.id : null,priority:flag(d.priority),pins,previousFeedback};
+  }
   function isMulti(s) { return s.mode === 'multi' || (!s.mode && resolvePreset(s) === 'batch'); }
   function blank(s) {
-    return {id:s.id, chosen:isMulti(s) ? [] : null, note:'', more:false, issue:false, candidateNotes:[]};
+    return {id:s.id, chosen:isMulti(s) ? [] : null, note:'', more:false, issue:false, candidateNotes:[],
+      ...(isReview(s) ? {answer:null,verdict:null,priority:false,pins:[],previousFeedback:prior.get(s.id)} : {})};
   }
   function st(id) {
     if (!state.has(id)) state.set(id, blank(byId.get(id)));
@@ -1793,7 +1911,8 @@ try {
     var x = st(s.id);
     if (x.more) return 'more';
     if (x.issue) return 'issue';
-    if (chosenList(s).length) return 'chosen';
+    if (x.answer || chosenList(s).length) return 'chosen';
+    if (x.priority || x.pins?.length || x.verdict) return 'note';
     if (x.candidateNotes.some(n => n.issue)) return 'issue';
     return x.note.trim() || x.candidateNotes.length ? 'note' : '';
   }
@@ -1801,8 +1920,14 @@ try {
     return {
       id:M.id, round:M.round || 1, overall,
       groupNotes:Array.from(groupNotes, ([group,note]) => ({group,note})).filter(n => n.note.trim()),
-      decisions:slots.filter(statusOf).map(s => {
+      decisions:slots.filter(s => statusOf(s) || baseline.has(s.id)).map(s => {
         var d = {...st(s.id)};
+        if (isReview(s)) {
+          var changed = baseline.get(s.id) !== JSON.stringify(st(s.id));
+          Object.assign(d, {name:s.name,group:s.group,question:s.question ?? null,reviewed:!!statusOf(s),
+            media:s.candidates[0].src, audio:s.audio, stills:reviewFrames(s).map(f => f.src),
+            clipFrames:s.clip, fps:s.clip ? M.fps : undefined, ...(M.initialFeedback ? {changed} : {})});
+        }
         if (!d.issue) delete d.issue;
         if (!d.candidateNotes.length) delete d.candidateNotes;
         return d;
@@ -1848,7 +1973,10 @@ try {
         });
         selected = multi ? [] : null;
       }
-      next.set(d.id, {id:d.id, chosen:selected, more:flag(d.more), issue:flag(d.issue), note:str(d.note), candidateNotes:cn});
+      var row = {id:d.id, chosen:selected, note:str(d.note), more:flag(d.more), issue:flag(d.issue), candidateNotes:cn};
+      if (isReview(s)) Object.assign(row,reviewData(s,d,check,str,flag));
+      else check(d.answer == null && !d.pins?.length && !d.priority && !d.verdict, s.name + ' 需要评测预设');
+      next.set(d.id,row);
     }
     return {next, notes, overall:str(data.overall)};
   }
@@ -1856,6 +1984,15 @@ try {
     state = parsed.next;
     groupNotes = parsed.notes;
     overall = parsed.overall;
+  }
+  if (M.initialFeedback) {
+    try {
+      restore(validate(M.initialFeedback));
+      state.forEach((d,id) => {
+        var s = byId.get(id);
+        if (isReview(s) && statusOf(s)) baseline.set(id,JSON.stringify(d));
+      });
+    } catch (e) { storageWarning = '初始反馈无效 · ' + e.message; }
   }
   try {
     var cached = JSON.parse(localStorage.getItem(KEY));
@@ -1900,6 +2037,7 @@ try {
   }
 
   function resolvePreset(s) {
+    if (isReview(s)) return 'review';
     if (s.preset) return s.preset;
     if (M.preset) return M.preset;
     var cands = s.candidates || [];
@@ -1995,6 +2133,8 @@ try {
     activeMedia.forEach(function (m) { if (m !== except && !m.paused) m.pause(); });
   }
 
+  document.addEventListener('visibilitychange',() => { if (document.hidden) pauseOtherMedia(); });
+
   /* ---------- header & sidebar ---------- */
   var titleText = M.topic || M.id;
   document.title = titleText + ' · pro-pick';
@@ -2043,12 +2183,13 @@ try {
     searchInput.value = ''; query = ''; searchBox.classList.remove('has-val'); updateOverview(); resetScroll(); searchInput.focus();
   };
 
-  var quiz = slots.flatMap((s,i) => focusIds.has(s.id) ? [i] : []);
+  var quiz = hasReviews ? Array.from(focusIds,id => slots.indexOf(byId.get(id))) :
+    slots.flatMap((s,i) => focusIds.has(s.id) ? [i] : []);
   current = quiz.find(i => !statusOf(slots[i])) ?? quiz[0] ?? 0;
   var steps = quiz.map((i,k) => {
     var b = el('button');
     b.type = 'button';
-    b.title = slots[i].name;
+    b.title = locked(slots[i]) ? '含剧透' : slots[i].name;
     b.setAttribute('aria-label','第 ' + (k+1) + ' 题 ' + b.title);
     b.onclick = () => go(i);
     $('steps').appendChild(b);
@@ -2084,7 +2225,7 @@ try {
     var btn = el('button', 'nav-item');
     btn.type = 'button';
     btn.append(el('span','st'),el('span','name',s.name || s.id),el('span','cnt num',String(s.candidates.length)));
-    btn.title = s.name || s.id;
+    btn.querySelector('.name').textContent = btn.title = locked(s) ? '含剧透' : s.name || s.id;
     btn.onclick = function () { directory.close(); go(i); };
     navButtons.push(btn);
     sideNav.appendChild(btn);
@@ -2253,59 +2394,342 @@ try {
   }
 
   /* ---------- slot renderer ---------- */
-  function renderSlot(s, i) {
-    var cands = s.candidates || [];
-    var single = cands.length === 1;
-    var multi = isMulti(s);
-    var preset = resolvePreset(s);
-    var markIssues = (s.action || M.action) === 'flag';
-    var card = el('section', 'slot preset-' + preset + (multi ? ' mode-multi' : ''));
-    card.id = 'slot-' + s.id;
-    card.dataset.i = i;
-    if (s.group) card.dataset.group = s.group;
-
-    var head = el('div', 'slot-head');
-    var top = el('div', 'slot-top');
-    var tw = el('div', 'slot-title-wrap');
-    var tr = el('div', 'slot-title-row');
-    tr.appendChild(el('h2', null, s.question || s.name || s.id));
-    if (s.question && s.question !== s.name) tr.appendChild(el('span','context-name',s.name));
-
-    if (multi && !markIssues) {
-      var hint = '多选';
-      if (s.min && s.max) hint = '选 ' + s.min + '–' + s.max + ' 项';
-      else if (s.max) hint = '最多选 ' + s.max + ' 项';
-      else if (s.min) hint = '至少选 ' + s.min + ' 项';
-      tr.appendChild(el('span', 'mode-chip', hint));
+  /* ---------- clip and keyframe review ---------- */
+  function pinTitle(s,p) {
+    var frame = reviewFrames(s).find(f => f.src === p.src);
+    return (frame?.label || (frame ? '截图' : '录像')) + (p.frame == null ? '' : ' · ' + p.frame + ' 帧');
+  }
+  function reviewButton(text,title,fn,glyph) {
+    var b = el('button','rv-tool');
+    b.type = 'button';
+    if (glyph) b.append(iconEl(glyph));
+    if (text) b.append(text);
+    b.title = title;
+    b.setAttribute('aria-label',title);
+    b.onclick = fn;
+    return b;
+  }
+  function selectAnswer(s,i,answer) {
+    if (!answer) return;
+    remember();
+    var x = st(s.id);
+    x.answer = x.answer === answer ? null : answer;
+    commitSlot(s);
+    if (x.answer && filter === 'sample') navigate(i,1);
+  }
+  function reviewPanel(s,i,card,head,ai) {
+    var panel = el('div','rv-panel'), side = el('div','rv-side');
+    var viewer = reviewViewer(s,card);
+    var choices = el('div','rv-choices');
+    var buttons = (s.options || []).map((answer,j) => {
+      var b = el('button','rv-answer');
+      b.append(el('span','rv-key',String.fromCharCode(65+j)),el('span',null,answer));
+      b.onclick = () => selectAnswer(s,i,answer);
+      choices.append(b);
+      return b;
+    });
+    side.append(head,choices);
+    if (ai) side.append(ai);
+    var past = el('details','rv-past');
+    var actions = el('div','rv-row');
+    var priority = reviewButton('优先','优先处理',() => {
+      remember();
+      st(s.id).priority = !st(s.id).priority;
+      commitSlot(s);
+    },'flag');
+    var verdict = el('select','rv-tool');
+    verdict.setAttribute('aria-label','处理意见');
+    for (var value of ['','保留','微调','重做','再看']) verdict.add(new Option(value || '处理意见',value));
+    verdict.onchange = function () {
+      remember();
+      var x = st(s.id);
+      x.verdict = verdict.value || null;
+      x.chosen = x.verdict === '保留' ? s.candidates[0].id : null;
+      if (x.chosen) saveDetail(s,{...detail(s,x.chosen),issue:false});
+      x.more = ['微调','重做'].includes(x.verdict);
+      x.issue = false;
+      commitSlot(s);
+    };
+    var origin = el('span','rv-origin');
+    actions.append(priority,verdict,origin);
+    side.append(actions,past);
+    if (s.audio) {
+      var audio = el('audio');
+      audio.controls = true;
+      audio.preload = 'none';
+      if (filter !== 'sample') audio.setAttribute('loading','lazy');
+      audio.src = s.audio;
+      audio.setAttribute('aria-label','单独录制的音效');
+      activeMedia.push(audio);
+      audio.onplay = () => pauseOtherMedia(audio);
+      side.append(audio);
     }
-    tw.appendChild(tr);
-    if (markIssues && !s.question) tr.appendChild(el('span','mode-chip','标问题'));
-
-    top.appendChild(tw);
-
-    var pill = el('span', 'status-pill');
-    top.appendChild(pill);
-    head.appendChild(top);
-
-    if (s.scene || s.constraints) {
-      var mr = el('details', 'slot-meta-row');
-      var about = withIcon(el('summary'), 'info');
-      about.title = '背景与限制';
-      about.setAttribute('aria-label', about.title);
-      mr.appendChild(about);
-      if (s.scene) mr.appendChild(el('p','slot-scene',s.scene));
-      if (s.constraints) mr.appendChild(el('p','slot-scene',s.constraints));
-      tw.appendChild(mr);
+    panel.append(viewer,side);
+    panel._paint = function () {
+      var x = st(s.id), before = x.previousFeedback;
+      buttons.forEach((b,j) => {
+        var on = s.options[j] === x.answer;
+        b.setAttribute('aria-pressed',String(on));
+        if (on) b.firstChild.replaceChildren(iconEl('check'));
+        else b.firstChild.textContent = String.fromCharCode(65+j);
+      });
+      origin.textContent = baseline.has(s.id)
+        ? (!statusOf(s) ? '已撤回' : baseline.get(s.id) === JSON.stringify(x) ? '已有反馈' : '已更新')
+        : statusOf(s) ? '已记录' : '';
+      priority.setAttribute('aria-pressed',String(x.priority));
+      verdict.value = x.verdict || '';
+      past.hidden = !before;
+      if (before) {
+        past.replaceChildren(el('summary',null,'上轮反馈'));
+        if (before.answer || before.verdict || before.priority)
+          past.append(el('p',null,[before.answer,before.verdict,before.priority && '优先'].filter(Boolean).join(' · ')));
+        if (before.note) past.append(el('p',null,before.note));
+        if (before.interpretation) past.append(el('p',null,'AI 理解 · ' + before.interpretation));
+        for (var p of before.pins || []) past.append(el('p',null,pinTitle(s,p) + ' ' + (p.note || '')));
+      }
+      viewer._paint();
+    };
+    return panel;
+  }
+  function reviewViewer(s,card) {
+    var frames = reviewFrames(s), c = s.candidates[0], fps = M.fps;
+    var [start,end] = s.clip || [0,0];
+    var root = el('div','rv-view'), stage = el('div','rv-stage'), surface = el('div','rv-surface');
+    var player = el('div','rv-row rv-player'), tools = el('div','rv-row rv-tools');
+    var caption = el('div','rv-mark-list'), pins = el('div','rv-pins');
+    var video = s.clip ? el('video') : null, still = el('img');
+    var layer = el('div','rv-layer'), error = el('div','rv-error','画面无法加载，请检查媒体文件');
+    var mode, marks = false, loop = true, at = start, raf = 0;
+    var blind = s.blind ?? M.blind, tabs = new Map();
+    var canMark = !blind && frames.some(f => f.boxes?.length);
+    var toggle = reviewButton('标注','显示或隐藏画面标注',() => {
+      marks = !marks;
+      if (marks && (mode < 0 || !frames[mode]?.boxes?.length)) show(frames.findIndex(f => f.boxes?.length));
+      else draw();
+    },'scan');
+    toggle.hidden = !canMark;
+    var zoom = reviewButton('','放大画面',async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await root.requestFullscreen();
+      } catch { toast('当前窗口无法全屏'); }
+    },'maximize');
+    zoom.hidden = !document.fullscreenEnabled;
+    var scrub = el('input'), stamp = el('span','rv-time num');
+    var play = reviewButton('','播放',() => video.paused ? run() : video.pause(),'play');
+    var speed = reviewButton('1×','切换倍速',() => {
+      video.playbackRate = video.playbackRate === 1 ? .5 : video.playbackRate === .5 ? .25 : 1;
+      speed.textContent = video.playbackRate + '×';
+    });
+    var repeat = reviewButton('','循环片段',() => {
+      loop = !loop;
+      repeat.setAttribute('aria-pressed',String(loop));
+    },'repeat');
+    repeat.setAttribute('aria-pressed','true');
+    function seek(frame) {
+      at = Math.max(start,Math.min(end-1,frame));
+      if (video.readyState) video.currentTime = (at + .01) / fps;
+      tickLabel();
+      draw();
     }
-    if (s.change) tw.appendChild(el('p','change',s.change));
-    card.appendChild(head);
-    if (s.suggestion) {
-      var ai = el('div', 'slot-ai');
-      ai.appendChild(withIcon(el('span', 'ai-k'), 'sparkles', 'AI 建议'));
-      ai.appendChild(el('div', null, s.suggestion));
-      card.appendChild(ai);
+    function tickLabel() {
+      scrub.value = at;
+      stamp.textContent = ((at-start)/fps).toFixed(1) + ' / ' + ((end-start)/fps).toFixed(1) + 's';
+      stamp.title = at + ' 帧';
+      scrub.setAttribute('aria-valuetext',stamp.title);
     }
+    function run() {
+      if (mode !== -1 || !video) return;
+      if (at >= end-1) seek(start);
+      video.play().catch(e => { if (e.name !== 'AbortError') toast('请点播放，或切换到关键帧'); });
+    }
+    function finishClip() {
+      if (loop && !document.hidden && mode === -1 && !card.classList.contains('hidden')) {
+        seek(start);
+        if (video.paused) run();
+      } else { video.pause(); seek(end-1); }
+    }
+    function tick() {
+      if (video.paused || mode !== -1) return;
+      if (!video.seeking) {
+        if (video.currentTime * fps >= end) finishClip();
+        else {
+          at = Math.max(start,Math.floor(video.currentTime * fps));
+          tickLabel();
+          if (st(s.id).pins.length) draw();
+        }
+      }
+      if (!video.paused) raf = requestAnimationFrame(tick);
+    }
+    function tab(n,label) {
+      var b = reviewButton(label,label,() => show(n,n === -1));
+      tabs.set(n,b);
+      tools.append(b);
+    }
+    function unavailable() { error.hidden = false; }
+    if (video) {
+      video.width = 1280; video.height = 720;
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      if (filter !== 'sample') video.setAttribute('loading','lazy');
+      video.onloadedmetadata = () => seek(at);
+      video.onplay = () => {
+        pauseOtherMedia(video);
+        play.replaceChildren(iconEl('pause'));
+        play.setAttribute('aria-label',play.title = '暂停');
+        cancelAnimationFrame(raf);
+        tick();
+      };
+      video.onpause = () => {
+        cancelAnimationFrame(raf);
+        play.replaceChildren(iconEl('play'));
+        play.setAttribute('aria-label',play.title = '播放');
+      };
+      video.onended = finishClip;
+      video.onerror = () => { if (mode === -1) unavailable(); };
+      activeMedia.push(video);
+      surface.append(video);
+      scrub.type = 'range';
+      scrub.min = start; scrub.max = end-1; scrub.step = 1;
+      scrub.setAttribute('aria-label','录像位置');
+      scrub.oninput = () => { video.pause(); seek(+scrub.value); };
+      var replay = reviewButton('','重播',() => { seek(start); run(); },'undo');
+      var sound = reviewButton('','声音',() => {
+        video.muted = !video.muted;
+        sound.replaceChildren(iconEl(video.muted ? 'mute' : 'sound'));
+      },'mute');
+      player.append(play,replay,scrub,stamp,speed,repeat,sound);
+      tickLabel();
+      if (frames.length) tab(-1,'录像');
+    }
+    error.hidden = true;
+    still.onerror = () => { if (mode >= 0) unavailable(); };
+    still.alt = s.name;
+    still.draggable = false;
+    still.loading = filter === 'sample' ? 'eager' : 'lazy';
+    surface.append(still,layer);
+    surface.title = '点击标记位置';
+    stage.append(surface,error);
+    frames.forEach((f,j) => tab(j,f.label || '画面 ' + (j+1)));
+    if (frames.length > 1) tab(-2,'并排');
+    tools.append(toggle,zoom);
+    root.append(stage,player,tools,caption,pins);
+    var pair = el('div','rv-pair');
+    stage.append(pair);
+    function draw() {
+      if (mode === -2) return;
+      layer.replaceChildren();
+      caption.replaceChildren();
+      toggle.setAttribute('aria-pressed',String(marks && mode >= 0));
+      var f = frames[mode];
+      if (marks && f) (f.boxes || []).forEach(([x,y,w,h,label],j) => {
+        var box = el('div','rv-box');
+        Object.assign(box.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
+        box.append(el('span',null,j+1));
+        var desc = el('span');
+        desc.append(el('b',null,j+1),label);
+        caption.append(desc);
+        layer.append(box);
+      });
+      st(s.id).pins.forEach((p,j) => {
+        if (p.src !== (f || c).src || p.frame !== (f ? f.frame ?? null : at)) return;
+        var dot = reviewButton(j+1+'',p.note || '查看标记',() => pins.children[j].querySelector('input').focus());
+        dot.className = 'rv-dot';
+        Object.assign(dot.style,{left:p.x*100+'%',top:p.y*100+'%'});
+        layer.append(dot);
+      });
+    }
+    function show(n,autoplay) {
+      mode = n;
+      var motion = n === -1;
+      error.hidden = true;
+      surface.hidden = pair.hidden = true;
+      player.hidden = !motion;
+      still.hidden = n < 0;
+      caption.hidden = n < 0;
+      tabs.forEach((b,k) => b.setAttribute('aria-pressed',String(k === n)));
+      if (video) {
+        video.hidden = !motion;
+        if (!motion) video.pause();
+      }
+      if (n === -2) {
+        pair.hidden = false;
+        if (!pair.children.length) frames.forEach((f,k) => {
+          var b = reviewButton(f.label || '画面 '+(k+1),'查看'+(f.label || '画面'),() => show(k));
+          var img = el('img');
+          img.loading = 'lazy'; img.alt = ''; img.src = f.src;
+          b.prepend(img);
+          pair.append(b);
+        });
+        return;
+      }
+      surface.hidden = false;
+      if (motion) {
+        marks = false;
+        if (!video.hasAttribute('src')) video.src = c.src;
+        if (video.error) unavailable();
+        if (autoplay) run();
+      } else still.src = frames[n].src;
+      draw();
+    }
+    function locate(p) {
+      video?.pause();
+      if (video && p.src === c.src) { show(-1); seek(p.frame); }
+      else show(frames.findIndex(f => f.src === p.src));
+      stage.scrollIntoView({block:'nearest'});
+    }
+    var lastPins;
+    root._paint = () => {
+      var items = st(s.id).pins;
+      draw();
+      if (lastPins === items) return;
+      lastPins = items;
+      pins.replaceChildren();
+      items.forEach((p,j) => {
+        var row = el('div','rv-row');
+        var jump = reviewButton((j+1)+' · '+pinTitle(s,p),'定位标记 '+(j+1),() => locate(p));
+        var note = el('input');
+        note.placeholder = '标记意见';
+        note.setAttribute('aria-label','标记 '+(j+1)+' 的意见');
+        bindText(note,() => p.note,v => { p.note = v; card._paint(); });
+        row.append(jump,note,reviewButton('','移除标记 '+(j+1),() => {
+          remember();
+          st(s.id).pins = items.filter(v => v !== p);
+          commitSlot(s);
+        },'x'));
+        pins.append(row);
+      });
+    };
+    surface.onclick = ev => {
+      if (ev.target.closest('button') || !error.hidden || (mode < 0 ? video.readyState < 2 : !still.naturalWidth)) return;
+      var x = st(s.id);
+      if (x.pins.length >= 50) { toast('每题最多标记 50 处'); return; }
+      video?.pause();
+      if (mode === -1) at = Math.max(start,Math.min(end-1,Math.floor(video.currentTime * fps)));
+      var f = frames[mode], r = surface.getBoundingClientRect();
+      var ratio = n => Math.max(0,Math.min(1,+n.toFixed(5)));
+      remember();
+      x.pins = [...x.pins,{src:(f || c).src,frame:f ? f.frame ?? null : at,
+        x:ratio((ev.clientX-r.left)/r.width),y:ratio((ev.clientY-r.top)/r.height),note:''}];
+      commitSlot(s);
+      pins.lastChild.querySelector('input').focus();
+    };
+    card._play = () => { if (mode === -1) play.click(); };
+    var active = false;
+    card._activate = on => {
+      if (active === on) return;
+      active = on;
+      if (!on) video?.pause();
+      else if (mode === -1 && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) run();
+    };
+    show(s.compare && frames.length > 1 ? -2 : video && (!s.startStill || !frames.length) ? -1 : 0);
+    return root;
+  }
 
+  var revealed = false;
+  function locked(s) { return isReview(s) && (s.spoiler ?? M.spoiler) && !revealed; }
+  function renderCandidates(s,card,cands,single,multi,preset,markIssues,paint) {
     var isQuestion = preset === 'editorial' && cands.every(c => c.type === 'text');
     card.classList.toggle('question-card',isQuestion);
     var hasImages = cands.some(function (c) { return c.type === 'image'; });
@@ -2548,10 +2972,92 @@ try {
       grid.appendChild(box);
     });
     card.appendChild(grid);
+    return grid;
+  }
+
+  function renderSlot(s, i) {
+    var cands = s.candidates || [];
+    var single = cands.length === 1;
+    var multi = isMulti(s);
+    var preset = resolvePreset(s);
+    var markIssues = (s.action || M.action) === 'flag';
+    var card = el('section', 'slot preset-' + preset + (multi ? ' mode-multi' : ''));
+    card.id = 'slot-' + s.id;
+    card.dataset.i = i;
+    if (s.group) card.dataset.group = s.group;
+    if (locked(s)) {
+      card.classList.add('rv-locked');
+      var unlock = el('button','btn','查看剧透内容');
+      unlock.onclick = () => {
+        revealed = true;
+        stream.querySelectorAll('.rv-locked').forEach(node => node.remove());
+        navButtons.forEach((b,j) => b.querySelector('.name').textContent = b.title = slots[j].name || slots[j].id);
+        steps.forEach((b,k) => {
+          b.title = slots[quiz[k]].name;
+          b.setAttribute('aria-label','第 '+(k+1)+' 题 '+b.title);
+        });
+        updateOverview();
+      };
+      var skip = el('button','btn ghost','跳过');
+      skip.onclick = () => navigate(i,1);
+      card.append(el('h2',null,'含剧透'),unlock,skip);
+      card._paint = () => {};
+      return card;
+    }
+
+    var head = el('div', 'slot-head');
+    var top = el('div', 'slot-top');
+    var tw = el('div', 'slot-title-wrap');
+    var tr = el('div', 'slot-title-row');
+    tr.appendChild(el('h2', null, s.question || s.name || s.id));
+    if (s.question && s.question !== s.name) tr.appendChild(el('span','context-name',s.name));
+
+    if (multi && !markIssues) {
+      var hint = '多选';
+      if (s.min && s.max) hint = '选 ' + s.min + '–' + s.max + ' 项';
+      else if (s.max) hint = '最多选 ' + s.max + ' 项';
+      else if (s.min) hint = '至少选 ' + s.min + ' 项';
+      tr.appendChild(el('span', 'mode-chip', hint));
+    }
+    tw.appendChild(tr);
+    if (markIssues && !s.question) tr.appendChild(el('span','mode-chip','标问题'));
+
+    top.appendChild(tw);
+
+    var pill = el('span', 'status-pill');
+    top.appendChild(pill);
+    head.appendChild(top);
+
+    if (s.scene || s.constraints) {
+      var mr = el('details', 'slot-meta-row');
+      var about = withIcon(el('summary'), 'info');
+      about.title = '背景与限制';
+      about.setAttribute('aria-label', about.title);
+      mr.appendChild(about);
+      if (s.scene) mr.appendChild(el('p','slot-scene',s.scene));
+      if (s.constraints) mr.appendChild(el('p','slot-scene',s.constraints));
+      if (isReview(s)) mr.appendChild(el('p','slot-scene',cands[0].source + ' · ' +
+        (cands[0].license === 'unknown' ? '许可未知' : cands[0].license)));
+      tw.appendChild(mr);
+    }
+    if (s.change) tw.appendChild(el('p','change',s.change));
+    card.appendChild(head);
+    if (s.suggestion && !(s.blind ?? M.blind)) {
+      var ai = el('div', 'slot-ai');
+      ai.appendChild(withIcon(el('span', 'ai-k'), 'sparkles', 'AI 建议'));
+      ai.appendChild(el('div', null, s.suggestion));
+      card.appendChild(ai);
+    }
+
+    var review = isReview(s), grid;
+    if (review) {
+      var panel = reviewPanel(s,i,card,head,ai);
+      card.append(panel);
+    } else grid = renderCandidates(s,card,cands,single,multi,preset,markIssues,paint);
 
     var acts = el('div', 'slot-acts');
     var rejectBtn = el('button', 'btn reject');
-    rejectBtn.hidden = markIssues;
+    rejectBtn.hidden = markIssues || review;
     rejectBtn.type = 'button';
     rejectBtn.onclick = function () {
       remember();
@@ -2587,6 +3093,12 @@ try {
       pill.textContent = ({chosen:multi ? '已选 ' + picked.length + (picked.length < s.min ? ' · 未满 ' + s.min : ' 项') : '已选',
         issue:'标了问题',more:'再找一轮',note:'已留言'})[status] || '';
       pill.hidden = !status;
+      if (review) {
+        panel._paint();
+        pill.hidden = true;
+        if (ta.value !== x.note) ta.value = x.note;
+        return;
+      }
       Array.from(grid.children).forEach((b,j) => b._paint(picked.includes(cands[j].id)));
       rejectBtn.classList.toggle('on',x.more);
       rejectBtn.setAttribute('aria-pressed',String(x.more));
@@ -2636,17 +3148,17 @@ try {
     save();
     updateOverview();
   }
-  var searchIndex = slots.map(s => [s.name,s.scene,s.constraints,s.question,s.group,s.id,
+  var searchIndex = slots.map(s => [s.name,s.scene,s.constraints,s.question,s.group,s.id,...(s.options || []),...(s.frames || []).flatMap(f => [f.label,...(f.boxes || []).map(b => b[4])]),
     ...s.candidates.flatMap(c => [c.id,c.label,c.content,c.source])].join(' ').toLowerCase());
   function updateOverview() {
     var feedback = buildResult();
-    var count = feedback.decisions.length;
+    var count = feedback.decisions.filter(d => d.reviewed !== false).length;
     var notes = feedback.groupNotes.length + Number(!!overall.trim());
-    $('exportBadge').textContent = count + notes;
+    $('exportBadge').textContent = feedback.decisions.length + notes;
     var doing = filter === 'sample';
     $('cntAll').textContent = slots.length;
     $('cntFeedback').textContent = count + notes;
-    $('exportBadge').hidden = !count && !notes;
+    $('exportBadge').hidden = !feedback.decisions.length && !notes;
     $('shell').classList.toggle('quiz',doing);
     $('progress').hidden = !doing;
     $('listTools').hidden = doing;
@@ -2662,7 +3174,8 @@ try {
     if (doing) {
       var pos = quiz.indexOf(current);
       $('position').textContent = (pos+1) + ' / ' + quiz.length;
-      $('category').textContent = slots[current]?.group || '';
+      var here = slots[current];
+      $('category').textContent = here && isReview(here) && !locked(here) ? (here.short || here.name) : (here?.group || '');
       var start = Math.max(0,Math.min(pos - 3, quiz.length - 7));
       steps.forEach((b,k) => {
         b.hidden = k < start || k >= start + 7;
@@ -2689,6 +3202,7 @@ try {
       }
       if (card) {
         card.classList.toggle('hidden',!show);
+        card._activate?.(show && doing);
         card.classList.toggle('current',i === current);
       }
     });
@@ -2991,6 +3505,7 @@ try {
   /* ---------- export & import ---------- */
   var exportDlg = $('exportDlg');
   $('btnExport').onclick = function () {
+    pauseOtherMedia();
     var data = buildResult();
     var recap = $('recap');
     recap.replaceChildren();
@@ -3006,14 +3521,21 @@ try {
       var label = id => s.candidates.find(c => c.id === id).label || id;
       var picked = chosenList(s);
       var parts = [];
+      if (d.reviewed === false) parts.push('已撤回');
+      else if (d.changed === false) parts.push('已有反馈');
+      if (d.priority) parts.push('优先处理');
+      if (d.answer) parts.push(d.answer);
       if (d.issue) parts.push('有问题');
-      if (d.more) parts.push('打回重做');
-      if (picked.length) {
+      if (d.verdict) parts.push(d.verdict);
+      else if (d.more) parts.push('打回重做');
+      for (var p of d.pins || []) parts.push(pinTitle(s,p) + (p.note ? ' · ' + p.note : ''));
+      if (picked.length && !d.verdict) {
         parts.push((d.issue ? '问题位置 · ' : '选中 · ') + picked.map(label).join('、'));
         if (isMulti(s) && picked.length < s.min) parts.push('还未满 ' + s.min + ' 项，仅作部分反馈');
       }
       if (d.note.trim()) parts.push(d.note);
       for (var n of d.candidateNotes || []) parts.push(label(n.id) + (n.issue ? ' · 有问题' : '') + (n.note ? ' · ' + n.note : ''));
+      if (locked(s)) { line('含剧透','已记录反馈'); return; }
       line(s.name, parts.join('\n'));
     });
     if (!recap.children.length) { toast('先选一个候选，或写一句意见'); return; }
@@ -3080,9 +3602,9 @@ try {
   $('btnReset').onclick = function () {
     askConfirm({
       danger: true,
-      title: '清空本页记录？',
-      text: '将清除保存在当前浏览器里的全部选择与批注，无法撤销。',
-      ok: '清空记录'
+      title: M.initialFeedback ? '恢复初始反馈？' : '清空本页记录？',
+      text: M.initialFeedback ? '会清除在此页所做的改动。' : '将清除保存在当前浏览器里的全部选择与批注，无法撤销。',
+      ok: M.initialFeedback ? '恢复初始反馈' : '清空记录'
     }).then(function (ok) {
       if (!ok) return;
       try { localStorage.removeItem(KEY); } catch (e) {}
@@ -3116,6 +3638,12 @@ try {
     if (ev.repeat && /^[1-9xX]$/.test(ev.key)) return;
     if (ev.key === '/') { ev.preventDefault(); if (filter === 'sample') browse('all'); searchInput.focus(); return; }
     var s = slots[current]; if (!s) return;
+    if (isReview(s) && !['j','J','k','K','ArrowDown','ArrowUp'].includes(ev.key)) {
+      if (locked(s)) return;
+      if (/^[1-9]$/.test(ev.key)) selectAnswer(s,current,s.options?.[+ev.key-1]);
+      if (ev.key === ' ') { ev.preventDefault(); $('slot-' + s.id)._play(); }
+      if (!['n','N'].includes(ev.key)) return;
+    }
     if (ev.key === 'j' || ev.key === 'J' || ev.key === 'ArrowDown') { ev.preventDefault(); navigate(current,1); }
     else if (ev.key === 'k' || ev.key === 'K' || ev.key === 'ArrowUp') { ev.preventDefault(); navigate(current,-1); }
     else if (ev.key >= '1' && ev.key <= '9') { var c = (s.candidates || [])[+ev.key - 1]; if (c) toggleChoose(s, c.id); }

@@ -29,7 +29,7 @@
 | `preset` | 否 | 整页默认场景预设；省略时由页面按各 slot 的候选类型自动推断 |
 | `slots` | 是 | 非空题目数组，按希望阅读的顺序排列 |
 | `review` | 否 | `sample` 默认逐题看代表项，`all` 打开全量列表，切回做题时逐题看全部 |
-| `focus` | 否 | 本轮有代表性的 slot ID 数组。优先于 slot 的 `featured`。都没有时，6 项以内全部展示，较多时自动跨组抽样 |
+| `focus` | 否 | 本轮有代表性的 slot ID 数组。评审页缺省时兼容旧字段 `main`。优先于 slot 的 `featured`。都没有时，6 项以内全部展示，较多时自动跨组抽样 |
 | `understanding` | 否 | 根据上轮反馈归纳的共同点和适用范围，明确标为 AI 的理解 |
 | `action` | 否 | `pick` 默认选喜欢的，`flag` 点中即标问题。slot 可覆盖 |
 
@@ -47,6 +47,7 @@
 | `palette` | 配色方案、品牌色、主题色 | 交互式大色板条（点击色块复制色值）+ 主色/背景对比度实时样本 |
 | `batch` | 多图/多图标/多素材里批量挑选一批 | 高密度方格布局；默认启用多选模式（`mode: "multi"`），支持一键全选/取消 |
 | `approve` | 单候选改完求点头、逐项验收放行 | 全宽大画幅展示，隐藏多余序号，突出「通过 / 打回重做」与批注 |
+| [`review`](#画面评审) | 看录像或截图定位问题 | 按片段回放，关键帧标框，可点画面标位置、回答体验问题、单独留意见 |
 
 ## slot
 
@@ -77,12 +78,37 @@
 | `mode` | 否 | `single`（默认，单选）或 `multi`（多选）；`preset: "batch"` 时默认为 `multi` |
 | `min` / `max` | 否 | 仅 `multi` 模式生效，提示最少/最多可选数量（页面拦截超出 `max` 的选择） |
 | `constraints` | 否 | 硬约束：尺寸、时长、格式等 |
-| `candidates` | 是 | 至少 1 个；单选且只有 1 个时人的操作退化为通过或打回 |
+| `candidates` | 是 | 至少 1 个。普通单选只有 1 个时可通过或打回。`review` 的单个候选用作评审素材 |
 | `suggestion` | 否 | 选择题默认给短建议和依据，按显示顺序引用 A/B/C。盲选时省略 |
 | `question` | 否 | 具体的选择题，标题已经问清时省略 |
 | `change` | 否 | 和上一轮相比改在哪里，便于验证 |
 | `featured` | 否 | 布尔值。未提供 `focus` 时优先展示 |
 | `action` | 否 | 覆盖本轮的 `pick` 或 `flag` |
+
+## 画面评审
+
+`preset: "review"` 指定评审工具。顶层的 `review: "sample"` 或 `"all"` 仍只管展示范围。旧清单中预设为 `media`、`approve` 或未指定，且题目含 `frames`、`clip`、`options` 之一时，也按评审题处理。
+
+```json
+{
+  "id": "sidebar", "topic": "侧栏操作", "round": 1, "preset": "review", "fps": 24,
+  "slots": [{
+    "id": "reopen", "name": "收起侧栏", "scene": "在编辑器中收起左侧工具栏。",
+    "candidates": [{"id":"capture","type":"video","src":"media/editor.mp4","label":"编辑器实录","source":"本轮录屏","license":"project"}],
+    "clip": [48, 144],
+    "frames": [{"src":"media/closed.png","label":"收起后","frame":96,"boxes":[[2,4,5,8,"展开按钮"]]}],
+    "question": "收起侧栏后，还找得到打开它的入口吗？",
+    "options": ["一眼看到", "找了一会", "没找到"],
+    "suggestion": "让展开按钮停在原处，收起后视线不用跟着移动。"
+  }]
+}
+```
+
+- 每题放一个 `video` 或 `image`，使用单选。视频须给出顶层帧率 `fps` 和题内 `clip`。帧号从源录像第 0 帧起算，含起点、不含终点。示例播放第 48 至 143 帧。可用 `audio` 附独立音频相对路径。
+- `frames` 可放多张关键帧或补充截图。每张给出 `src`、`label`，从录像截取时写源帧号 `frame`，单独拍摄时填 `null`。可放片段外的参照图。`boxes` 每个框写成 `[左, 上, 宽, 高, 说明]`，以原图左上角为起点，单位为百分比，整个框须在图内。
+- 题内设 `startStill: true` 可先看首张关键帧，`compare: true` 可并排看两张关键帧。盲评用 `blind: true` 隐藏建议和 AI 框。含剧透的题用 `spoiler: true` 遮住整项，点击后揭示。后两个开关可在顶层设默认值，以题内设置为准。
+- 需要人判断时，用 `question` 配 2–4 个互不重复的 `options` 短句。按看见或听见的差异写选项，改法写进 `suggestion`。仅供查看和标注时省略选项或给空数组。不要替用户回答。
+- 新一轮可用 `previous: {"round":1,"decisions":[{"id":"reopen","note":"入口难找","interpretation":"展开按钮移出了视线"}]}` 附上历史。`note` 保留原话，`interpretation` 单列 AI 理解。历史仅供参考。继续同一轮用 [`--feedback`](./cli.md)。
 
 ## candidate
 
@@ -127,6 +153,22 @@
 - `candidateNotes` 可选。每个候选最多一条，允许仅 `note` 或仅 `issue: true`。同一候选不能既标问题又选用。`action: "flag"` 下直接点击会写入候选问题。
 - `more: true` 表示打回重做，不能同时选用或标整项问题。只写 `note` 也有效。未列出或全空没有表态，不能当成通过、否决或打回。
 - 新一轮在 `pick/<id>/round-N/`。旧轮结果只用作理解依据，不能导入本轮。保留明确决定，在新清单中用 `understanding` 与 `change` 说明推断和变化。只将少数值得确认的项放进 `focus`。
+
+### 评审题反馈
+
+```json
+{
+  "id": "sidebar", "round": 1,
+  "decisions": [{
+    "id": "reopen", "answer": "找了一会", "chosen": null, "priority": true,
+    "pins": [{"src":"media/editor.mp4","frame":96,"x":0.04,"y":0.08,"note":"图标和底色太接近"}]
+  }]
+}
+```
+
+- `answer` 是本题 `options` 的原文或 `null`。回答体验问题和决定如何处理是两件事。`verdict` 可留空，旧版“保留”对应 `chosen` 为素材 ID，“微调”“重做”对应 `more: true`，“再看”单独记录。优先处理用 `priority: true`。
+- `pins` 每题最多保存 50 个画面标记，`src` 必须对应本题素材或关键帧。录像标记的 `frame` 在片段内，截图沿用原图帧号或 `null`。`x`、`y` 是从画面左上角起的宽高比例，范围为 0–1，和标框的百分比单位不同。`note` 可空。
+- `previousFeedback` 记录历史原话和 AI 理解。只含历史或浏览状态的条目不算新表态。续评页的 `changed` 表示本题反馈相对同轮 `initialFeedback` 有无变化。撤回原有反馈时保留一条 `changed: true`、`reviewed: false` 的空记录，按未答统计。
 
 ## 操作与生成
 
