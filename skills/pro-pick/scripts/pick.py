@@ -5,6 +5,8 @@ import hashlib
 import json
 import math
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -439,6 +441,49 @@ def stamp(page):
     return f"\n<!-- pro-pick build {digest} -->\n".encode()
 
 
+def waveform(ffmpeg, path, start, duration):
+    # Keep short tracks aligned to the clip instead of stretching them to fill it.
+    rate = 8000
+    if not 0 < duration <= 1800:
+        return None
+    try:
+        pcm = subprocess.run([
+            ffmpeg, "-nostdin", "-v", "error", "-protocol_whitelist", "file",
+            "-format_whitelist", "mov,matroska,webm,mp3,wav,ogg,flac,aac,avi",
+            "-ss", str(start), "-i", str(path), "-t", str(duration), "-map", "0:a:0",
+            "-ac", "1", "-ar", str(rate), "-f", "u8", "pipe:1",
+        ], check=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=15,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if not pcm:
+        return None
+    samples = max(1, round(duration * rate))
+    count = min(1024, samples)
+    levels = pcm.translate(bytes(abs(n - 128) for n in range(256)))
+    return [max(levels[i*samples//count:(i+1)*samples//count], default=0) for i in range(count)]
+
+
+def review_waves(manifest, directory):
+    waves = {}
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        return waves
+    for slot in manifest["slots"]:
+        if not is_review(slot, manifest) or "clip" not in slot or slot.get("referenceFor"):
+            continue
+        if not (slot.get("tracks") or slot.get("moments")) or slot.get("blind", manifest.get("blind")):
+            continue
+        first, end = slot["clip"]
+        fps = slot.get("fps", manifest.get("fps"))
+        tracks = [slot["candidates"][0], *slot.get("tracks", [])]
+        peaks = [waveform(ffmpeg, directory / unquote(urlsplit(track["src"]).path),
+                          first / fps, (end - first) / fps) for track in tracks]
+        if any(peaks):
+            waves[slot["id"]] = peaks
+    return waves
+
+
 def build(manifest, directory, force):
     target = directory / "index.html"
     require(not target.is_symlink(), "不写入符号链接 index.html")
@@ -455,6 +500,9 @@ def build(manifest, directory, force):
     if "initialFeedback" in manifest:
         initial = json.dumps(manifest["initialFeedback"], sort_keys=True).encode()
         manifest = dict(manifest, feedbackRevision=hashlib.sha256(initial).hexdigest())
+    waves = review_waves(manifest, directory)
+    if waves:
+        manifest = dict(manifest, waveforms=waves)
     payload = json.dumps(manifest, ensure_ascii=False, allow_nan=False).replace("<", r"\u003c")
     body = f"{prefix}{PLACEHOLDER}\n{payload}\n{closing}{suffix}".encode()
     temp = NamedTemporaryFile(dir=directory, delete=False)

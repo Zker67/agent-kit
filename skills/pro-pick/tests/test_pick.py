@@ -311,6 +311,38 @@ class PickTest(unittest.TestCase):
         ref["candidates"][0]["src"] = "./sample.mp4#t=0"
         self.invoke(ok=False)
 
+    def test_waveforms_follow_local_tracks_and_clip_bounds(self):
+        slot = self.review_fixture()
+        slot["tracks"] = [{"label": "对白", "src": "sound.wav"}]
+        # A short track must keep its leading samples at the original times.
+        with patch("shutil.which", return_value="ffmpeg"), patch("subprocess.run") as decode:
+            decode.return_value.stdout = bytes([128, 149, 86] + [128]*10)
+            self.invoke("build")
+            peaks = self.embedded()["waveforms"]["S1"]
+            self.assertEqual(len(peaks), 2)
+            self.assertEqual(peaks[0][:3], [42, 0, 0])
+            self.assertEqual(peaks[1], peaks[0])
+            for call, name in zip(decode.call_args_list, ("sample.mp4", "sound.wav"), strict=True):
+                args = call.args[0]
+                self.assertEqual(Path(args[args.index("-i")+1]), self.root / name)
+                self.assertEqual(float(args[args.index("-ss")+1]), .5)
+                self.assertEqual(float(args[args.index("-t")+1]), 1.5)
+            decode.reset_mock()
+            self.invoke("check")
+            self.assertFalse(decode.called)
+            slot["blind"] = True
+            self.invoke("build")
+            self.assertFalse(decode.called)
+
+    def test_timeline_without_decoder_or_audio_keeps_events(self):
+        slot = self.review_fixture()
+        slot["moments"] = [{"at": 18, "title": "落地"}]
+        for exe in (None, "ffmpeg"):
+            with patch("shutil.which", return_value=exe), patch("subprocess.run", side_effect=OSError):
+                self.invoke("build")
+                self.assertNotIn("waveforms", self.embedded())
+                self.assertEqual(self.embedded()["slots"][0]["moments"], slot["moments"])
+
     def test_timeline_regions_and_audio_only_pins(self):
         slot = self.review_fixture()
         del self.manifest["fps"]

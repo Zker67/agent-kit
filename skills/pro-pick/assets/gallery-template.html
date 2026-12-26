@@ -1535,6 +1535,49 @@ try {
   .rv-player { flex-wrap:nowrap; margin-top:7px; gap:2px; }
   .rv-player .rv-tool { padding-inline:7px; }
   .rv-player input { flex:1; min-width:42px; margin-inline:6px; accent-color:var(--brand); }
+  .rv-timeline { position:relative; flex:1; min-width:48px; margin:0 8px; --played:0%; }
+  .rv-cues { position:relative; height:24px; }
+  .rv-cues:empty { display:none; }
+  .rv-cue {
+    position:absolute; top:0; height:22px; padding:0 5px; display:flex; gap:4px; align-items:center;
+    font-size:12px; line-height:18px; color:var(--ink-2); border-radius:6px; white-space:nowrap;
+  }
+  .rv-cue span { overflow:hidden; text-overflow:ellipsis; }
+  .rv-cue.compact { padding-inline:2px; gap:3px; font-size:11px; }
+  .rv-cue.compact small { font-size:0; width:4px; height:4px; border-radius:50%; background:var(--brand); }
+  .rv-cue small { color:var(--ink-3); font-size:11px; }
+  .rv-cue:is(:hover,:focus-visible,[aria-pressed=true]) { background:var(--brand-soft); color:var(--brand); }
+  .rv-wave { position:relative; height:32px; isolation:isolate; }
+  .rv-wave::before, .rv-wave::after {
+    content:''; position:absolute; inset:0; background:var(--ink-3); opacity:.55;
+    mask:var(--peaks,linear-gradient(#000,#000)) center / 100% var(--wave-height,3px) no-repeat;
+  }
+  .rv-wave::after { background:var(--brand); opacity:1; clip-path:inset(0 calc(100% - var(--played)) 0 0); }
+  .rv-wave i { position:absolute; top:0; height:7px; width:2px; border-radius:2px; background:var(--ink-3); }
+  .rv-wave i.current { background:var(--brand); height:100%; opacity:.8; }
+  .rv-wave b { position:absolute; left:clamp(0px,var(--played),100% - 2px); inset-block:0; width:2px; border-radius:3px; background:var(--brand); z-index:1; }
+  .rv-wave b::before { content:''; position:absolute; top:0; left:-2px; width:6px; height:6px; background:inherit; border-radius:50%; }
+  .rv-wave em { position:absolute; inset-block:0; width:1px; background:var(--ink); pointer-events:none; }
+  .rv-player .rv-wave input { position:absolute; inset:0; z-index:2; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; touch-action:none; }
+  .rv-wave:has(:focus-visible) { outline:1px solid var(--brand); outline-offset:1px; border-radius:5px; }
+  .rv-menu.rv-tip { max-height:min(280px,45dvh); padding:4px; }
+  .rv-tip > * { display:flex; gap:12px; width:100%; text-align:left; align-items:center; padding:6px 9px; border-radius:8px; }
+  .rv-tip strong { font-weight:550; overflow-wrap:anywhere; min-width:0; }
+  .rv-tip small { margin-left:auto; color:var(--ink-3); white-space:nowrap; font-size:12px; }
+  .rv-tip button:is(:hover,:focus-visible), .rv-tip .current { background:var(--brand-soft); }
+  .rv-tip time, .rv-menu [role=option] time { color:var(--brand); font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .rv-menu [role=option] time { margin-right:-6px; }
+  .rv-menu [role=option] time + span { flex:1; }
+  .rv-player:has(.rv-timeline) .rv-time { min-width:78px; text-align:center; }
+  .rv-player:has(.rv-timeline) { container:player / inline-size; }
+  @container player (width < 560px) {
+    .rv-timeline { margin-inline:4px; }
+    .rv-cue { padding-inline:2px; gap:2px; font-size:11px; }
+    .rv-wave { height:25px; }
+  }
+  @container player (width < 470px) {
+    .rv-player:has(.rv-timeline) .rv-time { display:none; }
+  }
   .rv-time, .rv-origin { font-size:12px; color:var(--ink-3); white-space:nowrap; }
   .rv-pins {
     container:pins / inline-size; display:grid; grid-template-columns:fit-content(58%) minmax(0,1fr) 32px;
@@ -1632,7 +1675,7 @@ try {
   .rv-menu .active[aria-selected=true] { background:var(--brand-soft); }
   @media (forced-colors:active) { .rv-menu .active { outline:1px solid Highlight; } }
   @media (prefers-reduced-motion:no-preference) {
-    .rv-menu { animation:menu-in .14s var(--ease); }
+    .rv-menu:not(.rv-tip) { animation:menu-in .14s var(--ease); }
     @keyframes menu-in { from { opacity:0; transform:translateY(var(--offset,4px)); } }
   }
   .two-axes { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
@@ -1741,7 +1784,7 @@ try {
     .quiz .rv-side .next { background:var(--ink); color:var(--bg); padding-inline:18px; }
     .quiz .rv-deck {
       flex:none; max-height:52%; container:deck / inline-size;
-      display:flex; align-items:center; flex-wrap:wrap; column-gap:12px;
+      display:flex; align-items:center; flex-wrap:wrap; column-gap:6px;
     }
     .quiz .rv-deck .rv-player { flex:0 0 100%; }
     .quiz .rv-deck .rv-extras { max-width:100%; }
@@ -1790,7 +1833,7 @@ try {
       }
     }
     @container review (height < 400px) {
-      .quiz .rv-deck { max-height:50%; }
+      .quiz .rv-deck { max-height:54%; }
       .quiz .rv-side .slot-acts { margin-top:3px; gap:4px; }
       .quiz .rv-side .slot-acts .btn { min-height:32px; padding-block:4px; }
       .quiz .rv-side .slot-note { min-height:38px; padding-block:7px; }
@@ -2841,11 +2884,9 @@ try {
     if (p.frame == null) return meta;
     if (!frame) {
       var source = ref ? s.reference : s;
-      var ticks = Math.round(100*(p.frame-source.clip[0])/(source.fps ?? s.fps ?? M.fps));
-      var pad = n => String(n).padStart(2,'0');
-      var clock = pad(Math.floor(ticks/6000))+':'+pad(Math.floor(ticks/100)%60)+'.'+pad(ticks%100);
-      var time = el('time',null,clock);
-      time.dateTime = 'PT'+ticks/100+'S';
+      var rate = source.fps ?? s.fps ?? M.fps;
+      var time = el('time',null,clipTime(p.frame,source.clip[0],rate));
+      time.dateTime = 'PT'+((p.frame-source.clip[0])/rate).toFixed(2)+'S';
       meta.append(time);
     }
     meta.append(el('small',null,'第 '+(p.sourceFrame ?? p.frame)+' 帧'));
@@ -3010,6 +3051,203 @@ try {
     };
     return panel;
   }
+  function clipTime(frame,start,fps) {
+    var ticks = Math.round(100*(frame-start)/fps);
+    var pad = n => String(n).padStart(2,'0');
+    return pad(Math.floor(ticks/6000))+':'+pad(Math.floor(ticks/100)%60)+'.'+pad(ticks%100);
+  }
+
+  // One offline mask per visible track. Only the played fraction changes during playback.
+  function drawPeaks(wave,peaks) {
+    if (!Array.isArray(peaks) || !peaks.length || peaks.length > 1024) {
+      wave.style.removeProperty('--peaks');
+      wave.style.removeProperty('--wave-height');
+      return;
+    }
+    var canvas = el('canvas'), count = Math.max(1,Math.floor(wave.clientWidth/3));
+    canvas.width = count*6;
+    canvas.height = 64;
+    var ctx = canvas.getContext('2d'), high = Math.max(1,...peaks);
+    for (var i = 0; i < count; i++) {
+      var from = Math.floor(i*peaks.length/count), to = Math.ceil((i+1)*peaks.length/count);
+      var amplitude = Math.max(...peaks.slice(from,to))/high;
+      var half = Math.max(2,Math.round(31*Math.sqrt(amplitude)));
+      ctx.fillRect(i*6+1,32-half,4,half*2);
+    }
+    wave.style.setProperty('--peaks','url('+canvas.toDataURL()+')');
+    wave.style.setProperty('--wave-height','100%');
+  }
+
+  function reviewTimeline(s,moments,scrub,select) {
+    var [start,end] = s.clip, fps = s.fps ?? M.fps;
+    var events = moments.slice().sort((a,b) => a.at-b.at);
+    var root = el('div','rv-timeline'), cues = el('div','rv-cues'), wave = el('div','rv-wave');
+    var tip = el('div','rv-menu rv-tip'), guide = el('em');
+    var fraction = frame => (frame-start)/Math.max(1,end-start-1);
+    var frameAt = ratio => start+Math.round(ratio*(end-start-1));
+    var stamp = frame => clipTime(frame,start,fps);
+    var chosen, peaks, groups = [], timer, listeners;
+    var ticks = events.map(m => {
+      var tick = el('i');
+      tick.style.left = 'min('+(100*fraction(m.at))+'%,100% - 2px)';
+      wave.append(tick);
+      return tick;
+    });
+    guide.hidden = true;
+    wave.append(guide,el('b'),scrub);
+    root.append(cues,wave);
+    if (tip.showPopover) tip.setAttribute('popover','manual');
+    function close() {
+      clearTimeout(timer);
+      guide.hidden = true;
+      if (!tip.isConnected) return;
+      listeners.abort();
+      tip.remove();
+    }
+    function later() { clearTimeout(timer); timer = setTimeout(close,150); }
+    function position(x) {
+      clearTimeout(timer);
+      if (!tip.isConnected) {
+        root.append(tip);
+        tip.showPopover?.();
+        listeners = new AbortController();
+        var opts = {capture:true,signal:listeners.signal};
+        document.addEventListener('scroll',ev => { if (ev.target.contains(root)) close(); },opts);
+        document.addEventListener('pointerdown',ev => { if (!root.contains(ev.target)) close(); },opts);
+        window.addEventListener('blur',close,{signal:listeners.signal});
+      }
+      var rect = root.getBoundingClientRect();
+      var left = Math.max(8,Math.min(x-tip.offsetWidth/2,document.documentElement.clientWidth-tip.offsetWidth-8));
+      tip.style.left = left+'px';
+      var above = rect.top-10, below = innerHeight-rect.bottom-10;
+      tip.style.maxHeight = Math.min(280,Math.max(above,below))+'px';
+      tip.style.top = (above >= tip.offsetHeight || above > below ? rect.top-tip.offsetHeight-3 : rect.bottom+3)+'px';
+    }
+    function info(frame,title,action) {
+      var row = el(action ? 'button' : 'div');
+      if (action) { row.type = 'button'; row.onclick = action; }
+      var time = el('time',null,stamp(frame));
+      time.dateTime = 'PT'+((frame-start)/fps).toFixed(2)+'S';
+      row.append(time);
+      if (title) row.append(el('strong',null,title));
+      row.append(el('small',null,'第 '+((s.candidates[0].frames?.[0] ?? start)+frame-start)+' 帧'));
+      return row;
+    }
+    function pick(m) { close(); select(m); }
+    function preview(group) {
+      guide.hidden = true;
+      tip.replaceChildren();
+      for (let m of group.items) {
+        var row = info(m.at,m.title,() => pick(m));
+        row.onpointerenter = () => {
+          guide.hidden = false;
+          guide.style.left = 100*fraction(m.at)+'%';
+        };
+        row.classList.toggle('current',m === chosen);
+        tip.append(row);
+      }
+      var rect = group.button.getBoundingClientRect();
+      position(rect.left+rect.width/2);
+    }
+    function mark(item) {
+      chosen = item;
+      ticks.forEach((tick,i) => tick.classList.toggle('current',events[i] === item));
+      for (var g of groups) {
+        var selected = g.items.includes(item);
+        g.primary = selected ? item : g.preferred;
+        g.button.firstChild.textContent = g.primary.title;
+        var width = g.button.offsetWidth;
+        g.button.style.left = Math.max(g.lo,Math.min(g.hi-width,g.x-width/2))+'px';
+        g.button.setAttribute('aria-pressed',String(selected));
+      }
+    }
+    function render() {
+      close();
+      var width = wave.clientWidth;
+      if (!width) return;
+      drawPeaks(wave,peaks);
+      // Group nearby actions without moving any of the frame ticks below them.
+      groups = [];
+      var gap = width < 320 ? 49 : width < 560 ? 56 : 72;
+      for (var m of events) {
+        var x = width*fraction(m.at), group = groups.at(-1);
+        if (!group || (x-group.start >= gap && x-width*fraction(group.items.at(-1).at) >= 12)) {
+          groups.push({items:[m],start:x,x});
+        } else {
+          group.items.push(m);
+          group.x = (group.start+x)/2;
+        }
+      }
+      cues.replaceChildren();
+      for (let [i,g] of groups.entries()) {
+        g.preferred = g.items.find(m => s.question?.includes(m.title)) ||
+          g.items.find(m => s.suggestion?.includes(m.title)) || g.items[0];
+        var lo = i ? (groups[i-1].x+g.x)/2 : 0;
+        var hi = i+1 < groups.length ? (groups[i+1].x+g.x)/2 : width;
+        var button = g.button = el('button','rv-cue');
+        button.type = 'button';
+        button.append(el('span',null,g.preferred.title));
+        if (g.items.length > 1) button.append(el('small',null,'+'+(g.items.length-1)));
+        button.classList.toggle('compact',hi-lo < 79 && width < 560);
+        button.style.maxWidth = Math.floor(hi-lo)+'px';
+        button.setAttribute('aria-label',g.items.map(m => m.title+' '+stamp(m.at)).join('，'));
+        button.onpointerenter = ev => { if (ev.pointerType !== 'touch') preview(g); };
+        button.onfocus = () => preview(g);
+        button.onclick = ev => {
+          if (g.items.length > 1 && (ev.pointerType === 'touch' || !ev.detail)) {
+            preview(g);
+            tip.firstChild.focus({preventScroll:true});
+          } else pick(g.primary);
+        };
+        cues.append(button);
+        g.lo = lo;
+        g.hi = hi;
+      }
+      mark(chosen);
+    }
+    tip.onpointerenter = () => clearTimeout(timer);
+    tip.onpointerleave = later;
+    root.onpointerleave = later;
+    root.onfocusout = ev => { if (!root.contains(ev.relatedTarget)) later(); };
+    root.onkeydown = ev => { if (ev.key === 'Escape') { close(); ev.preventDefault(); } };
+    function inspect(ratio) {
+      var rect = wave.getBoundingClientRect(), x = ratio*rect.width;
+      var frame = frameAt(ratio);
+      var near, best = 4;
+      for (var m of events) {
+        var distance = Math.abs(fraction(m.at)*rect.width-x);
+        if (distance < best) { best = distance; near = m; }
+      }
+      guide.hidden = false;
+      guide.style.left = x+'px';
+      tip.replaceChildren(info(frame,near?.title));
+      position(rect.left+x);
+    }
+    // Native range thumbs inset the two endpoints. Use one mapping for hover and drag.
+    function point(ev) {
+      var r = wave.getBoundingClientRect();
+      var ratio = Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width));
+      inspect(ratio);
+      if (!scrub.hasPointerCapture(ev.pointerId)) return;
+      scrub.value = frameAt(ratio);
+      scrub.oninput();
+    }
+    scrub.onpointerdown = ev => {
+      if (!ev.isPrimary || ev.button !== 0) return;
+      ev.preventDefault();
+      scrub.focus({preventScroll:true});
+      scrub.setPointerCapture(ev.pointerId);
+      point(ev);
+    };
+    scrub.onpointermove = point;
+    scrub.onpointerleave = close;
+    scrub.onpointercancel = close;
+    scrub.onchange = () => { if (scrub.matches(':focus-visible')) inspect(fraction(+scrub.value)); };
+    new ResizeObserver(render).observe(wave);
+    return {root,mark,close,progress:frame => root.style.setProperty('--played',100*fraction(frame)+'%'),
+      track:index => { peaks = M.waveforms?.[s.id]?.[index]; if (wave.clientWidth) drawPeaks(wave,peaks); }};
+  }
+
   function reviewViewer(s,card) {
     var frames = reviewFrames(s), c = s.candidates[0], fps = s.fps ?? M.fps;
     var [start,end] = s.clip || [0,0];
@@ -3107,6 +3345,7 @@ try {
       if (track !== index) {
         audio?.pause();
         track = index;
+        timeline?.track(index);
         audio = index ? el('audio') : null;
         if (audio) {
           audio.playbackRate = video.playbackRate;
@@ -3133,6 +3372,7 @@ try {
       video.pause();
       crop = detail ? item : null;
       event = detail ? null : item;
+      timeline?.mark(event);
       setSpan(null);
       if (momentPicker && detail) momentPicker.selectedIndex = 0;
       if (cropPicker && !detail) cropPicker.selectedIndex = 0;
@@ -3160,8 +3400,18 @@ try {
       ['side-by-side','split-view','before-view','after-view'].forEach((glyph,i) =>
         viewPicker.children[i].prepend(iconEl(glyph)));
     }
+    function selectMoment(item) {
+      momentPicker.selectedIndex = moments.indexOf(item)+1;
+      cue(item,false);
+      if (item && tracks.length && !annotating) {
+        volume(true);
+        seek(item.at-Math.round(.35*fps));
+        run();
+      }
+    }
     if (moments.length) {
-      var momentPicker = picker('关键事件',['关键事件',...moments.map(m => m.title)],i => cue(moments[i-1],false));
+      var momentPicker = picker('关键事件',['关键事件',...moments.map(m => m.title)],i => selectMoment(moments[i-1]));
+      momentPicker.times = ['',...moments.map(m => clipTime(m.at,start,fps))];
     }
     if (closeups.length) {
       var cropPicker = picker('局部放大',['全画面',...closeups.map(m => m.name)],i => cue(closeups[i-1],true));
@@ -3242,6 +3492,7 @@ try {
     }
     function tickLabel() {
       scrub.value = at;
+      timeline?.progress(at);
       stamp.textContent = ((at-start)/fps).toFixed(1) + ' / ' + ((end-start)/fps).toFixed(1) + 's';
       stamp.title = at + ' 帧';
       scrub.setAttribute('aria-valuetext',stamp.title);
@@ -3314,12 +3565,15 @@ try {
         video.pause();
         if (momentPicker) momentPicker.selectedIndex = 0;
         event = null;
+        timeline?.mark(null);
         setSpan(null);
         seek(+scrub.value);
       };
       var replay = reviewButton('','重播',() => { seek(span?.[0] ?? start); run(); },'undo');
       var sound = reviewButton('','声音',() => volume(!audible),'mute');
-      player.append(play,replay,scrub,stamp,speed,repeat,sound);
+      var timeline = (moments.length || tracks.length) ? reviewTimeline(s,moments,scrub,selectMoment) : null;
+      timeline?.track(0);
+      player.append(play,replay,timeline?.root || scrub,stamp,speed,repeat,sound);
       tickLabel();
       if (frames.length) tab(-1,'录像');
     }
@@ -3391,6 +3645,7 @@ try {
       if (label) label.hidden = !motion;
       layout();
       player.hidden = !motion;
+      if (!motion) timeline?.close();
       still.hidden = n < 0;
       caption.hidden = n < 0;
       tabs.forEach((b,k) => b.setAttribute('aria-pressed',String(k === n)));
@@ -3506,7 +3761,7 @@ try {
     card._activate = on => {
       if (active === on) return;
       active = on;
-      if (!on) { video?.pause(); setAnnotating(false); }
+      if (!on) { timeline?.close(); video?.pause(); setAnnotating(false); }
       else if (mode === -1 && !annotating && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) run();
     };
     show(s.compare && frames.length > 1 ? -2 : video && (!s.startStill || !frames.length) ? -1 : 0);
@@ -4029,6 +4284,7 @@ try {
     menu.setAttribute('aria-label',button.getAttribute('aria-label'));
     var rows = values.map(([,text],i) => {
       var row = el('div',null,text);
+      if (button.times?.[i]) row.replaceChildren(el('time',null,button.times[i]),el('span',null,text));
       row.id = menu.id+'-'+i;
       row.setAttribute('role','option');
       row.setAttribute('aria-selected',String(i === current));
@@ -4082,7 +4338,7 @@ try {
     }
     function choose(i) {
       close();
-      if (button.selectedIndex === i) return;
+      if (button.selectedIndex === i && !button.times) return;
       button.selectedIndex = i;
       button.onchange();
     }
