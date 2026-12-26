@@ -2,7 +2,6 @@
 # 格式：相对路径:行内容（不含行号，避免行号漂移）。
 # 由 bash scripts/verify.sh --update-allowlist 生成；新增条目须逐条人工确认
 # 不含真实凭据、内网地址、本机绝对路径或私有组织标识。
-skills/pro-summary/SKILL.md:3. **信息一致性**：在所有文档中找出对同一实体（如 skill 名称、端口号、命令格式）的全部提及，确认描述完全一致。
 skills/pro-readme/references/commit-message.md:- `table-heavy sections: 4-dimension weights / API / theme tokens / structure`
 skills/pro-readme/references/quality-checklist.md:| Env vars match | 配置 table matches `.env.example` / actual settings — no invented vars |
 skills/pro-readme/assets/readme-template.md:### 端口约定

@@ -178,49 +178,6 @@ try {
     letter-spacing: -0.025em;
     color: var(--ink);
   }
-  .side-progress-card {
-    margin-top: 14px;
-    padding: 12px 13px;
-    border-radius: var(--r-s);
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-  }
-  .sp-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--ink-2);
-  }
-  .sp-row strong {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-  }
-  .pbar {
-    margin-top: 9px;
-    height: 5px;
-    background: var(--surface-3);
-    border-radius: 999px;
-    overflow: hidden;
-    display: flex;
-  }
-  .pbar i { display: block; height: 100%; transition: width .35s var(--ease); }
-  .pbar .c { background: var(--accent); }
-  .pbar .m { background: var(--reject); }
-  .sp-meta {
-    margin-top: 8px;
-    display: flex;
-    gap: 12px;
-    font-size: 11.5px;
-    color: var(--ink-3);
-  }
-  .sp-meta span { display: inline-flex; align-items: center; gap: 5px; }
-  .sp-meta i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
-  .sp-meta .dc { background: var(--accent); }
-  .sp-meta .dm { background: var(--reject); }
-
   .side-nav {
     flex: 1;
     overflow-y: auto;
@@ -325,18 +282,6 @@ try {
     border-bottom-color: var(--border);
   }
   .top-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-  .top-topic {
-    font-size: 14.5px;
-    font-weight: 650;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 220px;
-    display: none;
-  }
-  .shell.collapsed .top-topic { display: block; }
-
   .search-box {
     position: relative;
     flex: 0 1 210px;
@@ -475,10 +420,6 @@ try {
   .btn.ghost:hover { background: var(--surface-2); color: var(--ink); }
   .btn.subtle { background: var(--surface-2); border-color: transparent; color: var(--ink-2); }
   .btn.subtle:hover { background: var(--surface-3); color: var(--ink); }
-  .btn.approve { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn.approve:hover { opacity: 0.92; background: var(--accent); border-color: var(--accent); }
-  .btn.approve.off { background: var(--surface); border-color: var(--border-strong); color: var(--ink); }
-  .btn.approve.off:hover { background: var(--surface-2); }
   .btn.reject { color: var(--ink-2); }
   .btn.reject:hover { color: var(--reject); border-color: var(--reject-border); background: var(--reject-soft); }
   .btn.reject.on { background: var(--reject); border-color: var(--reject); color: #fff; }
@@ -683,7 +624,6 @@ try {
   .slot.preset-batch .cands { grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 14px; }
   .slot.preset-palette .cands { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
   .slot.preset-approve .cands { grid-template-columns: minmax(0, 1fr); }
-  .slot.preset-approve .cand-index { display: none; }
   .slot.preset-approve .media.image { aspect-ratio: 16 / 9; max-height: 520px; }
   .slot.preset-approve .media.html iframe { height: 500px; }
 
@@ -778,17 +718,6 @@ try {
   }
   .fact-chip b { font-weight: 600; color: var(--ink-3); }
 
-  /* Preset subtle badge in slot header */
-  .preset-badge {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--ink-3);
-    background: var(--surface-2);
-    padding: 2px 8px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-
   /* User-selected density override */
   .canvas.cols-2 .slot .cands:not(.n1) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .canvas.cols-3 .slot .cands:not(.n1) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -816,29 +745,6 @@ try {
     box-shadow: 0 0 0 3.5px var(--accent-soft), var(--shadow-sm);
     transform: none;
   }
-
-  .cand-index {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    z-index: 3;
-    min-width: 26px;
-    height: 26px;
-    padding: 0 7px;
-    border-radius: 8px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 650;
-    background: light-dark(rgba(255, 255, 255, 0.88), rgba(20, 20, 23, 0.84));
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: var(--ink);
-    border: 1px solid var(--border);
-    transition: background .16s var(--ease), color .16s var(--ease), border-color .16s var(--ease);
-  }
-  .cand.on .cand-index { background: var(--accent); color: #fff; border-color: var(--accent); }
 
   .cand-fab {
     position: absolute;
@@ -883,7 +789,6 @@ try {
     transition: transform .35s var(--ease);
   }
   .slot.fit-cover .media.image img { object-fit: cover; }
-  .cand:hover .media.image img { transform: scale(1.02); }
   .media.image.bg-check, .lb-canvas.bg-check, .lb-pane-img.bg-check {
     background-color: light-dark(#e9e9ed, #1b1b1f);
     background-image:
@@ -1157,21 +1062,6 @@ try {
     letter-spacing: -0.01em;
     color: var(--ink);
   }
-  .cand-check {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 1.5px solid var(--border-strong);
-    display: grid;
-    place-items: center;
-    flex: none;
-    color: transparent;
-    font-size: 12px;
-    transition: background .16s var(--ease), border-color .16s var(--ease), color .16s var(--ease), transform .16s var(--ease);
-  }
-  .slot.mode-multi .cand-check { border-radius: 7px; }
-  .cand.on .cand-check { background: var(--accent); border-color: var(--accent); color: #fff; transform: scale(1.04); }
-
   .cand-meta {
     display: flex;
     align-items: center;
@@ -1215,39 +1105,6 @@ try {
     gap: 14px;
     align-items: start;
   }
-  .act-btns { display: flex; gap: 8px; align-items: center; }
-  .note-wrap { position: relative; }
-  .note-wrap svg {
-    position: absolute;
-    left: 12px;
-    top: 10px;
-    color: var(--ink-3);
-    font-size: 13.5px;
-    pointer-events: none;
-  }
-  .note-wrap textarea {
-    field-sizing: content;
-    width: 100%;
-    height: auto;
-    min-block-size: 36px;
-    max-block-size: 150px;
-    resize: none;
-    padding: 7px 14px 7px 34px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    font-size: 13.5px;
-    line-height: 1.55;
-    color: var(--ink);
-    transition: border-color .16s var(--ease), box-shadow .16s var(--ease);
-  }
-  .note-wrap textarea:focus {
-    outline: none;
-    border-color: var(--brand);
-    box-shadow: 0 0 0 3px var(--brand-soft);
-  }
-  .note-wrap textarea::placeholder { color: var(--ink-3); }
-
   /* ---------- empty state ---------- */
   .empty-state {
     padding: 80px 24px;
@@ -1339,34 +1196,6 @@ try {
 
   /* Export dialog */
   dialog#exportDlg { width: min(640px, calc(100vw - 32px)); }
-  .export-summary {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  .stat-box {
-    padding: 14px 16px;
-    border-radius: var(--r-s);
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-  }
-  .stat-box .k { font-size: 12px; color: var(--ink-3); font-weight: 500; }
-  .stat-box .v { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; margin-top: 3px; }
-  .stat-box.c .v { color: var(--accent); }
-  .stat-box.m .v { color: var(--reject); }
-  .export-warn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    border-radius: var(--r-s);
-    background: var(--reject-soft);
-    color: var(--reject-ink);
-    font-size: 13px;
-    margin-bottom: 14px;
-  }
-  .export-warn.hidden { display: none; }
   #exportOut {
     width: 100%;
     height: 240px;
@@ -1615,7 +1444,6 @@ try {
     aside.side { display: none; }
     .workspace { height: auto; overflow: visible; }
     header.topbar { position: sticky; top: 0; padding: 0 14px; }
-    .top-topic { display: block; }
     .search-box { display: none; }
     main.canvas { overflow: visible; padding: 14px 14px 56px; }
     .slot-head { padding: 20px 18px 14px; }
@@ -1627,6 +1455,159 @@ try {
     .lb-stage { padding: 10px; }
     .lb-nav { display: none; }
   }
+  /* Review workspace: content first, lightweight feedback beside its subject. */
+  :root { --side-w: 246px; --ink-3: light-dark(#666974, #a5a7b2); }
+  [hidden] { display: none !important; }
+  #closeSide, #overallBtn { display: none; }
+  .collapsed #overallBtn { display: inline-flex; }
+  .brand-row { margin-bottom: 22px; }
+  #sideStatText, #saveHint, summary { font-size: 12px; line-height: 1.6; color: var(--ink-3); }
+  #saveHint { display:block; margin-top: 4px; }
+  #overallPanel summary { font-weight: 550; font-size: 13px; margin: 16px 0 6px; color:var(--ink-2); }
+  .side-head { overflow: auto; max-height: 55dvh; }
+  .side-head textarea, .stream textarea {
+    display: block; width: 100%; min-width: 0; height:auto; min-height: 40px; max-height: 10lh;
+    font:inherit; font-size:14px; line-height:1.55; padding:9px 12px; resize:vertical;
+    border:1px solid var(--border-strong); border-radius:10px; background:var(--surface);
+    color:var(--ink); field-sizing:content; align-self:start;
+  }
+  textarea::placeholder { color:var(--ink-3); }
+  #overall { min-height:76px; background:var(--bg); }
+  summary { cursor:pointer; width:fit-content; }
+  summary:hover { color:var(--brand); }
+  details.cand-meta, details.slot-meta-row { display:block; overflow-wrap:anywhere; }
+  .view-tools > summary { margin:0 24px 12px; }
+  .brief { margin: 0 auto 20px; max-width:1220px; }
+  .brief h1 { margin:0; font-size:clamp(1.4rem,2vw,1.9rem); line-height:1.35; letter-spacing:-.025em; }
+  #understanding:empty { display:none; }
+  #understanding, .change { color:var(--accent-ink); font-size:14px; white-space:pre-line; margin:8px 0 0; }
+  .brief-row { display:flex; gap:8px; align-items:center; justify-content:space-between; margin-top:6px; }
+  #hint { font-size:14px; line-height:1.6; color:var(--ink-2); white-space:pre-wrap; overflow-wrap:anywhere; }
+  .stream { gap:20px; }
+  .group-divider { gap:12px; margin:6px 0 -8px; font-size:15px; color:var(--ink); letter-spacing:0; text-transform:none; }
+  .group-divider::after { display:none; }
+  .group-divider > span { overflow-wrap:anywhere; }
+  .stream .group-note { margin-left:auto; min-height:34px; padding:6px 10px; font-weight:400; background:transparent; }
+  .group-note:focus { background: var(--surface); }
+  section.slot { border-radius:16px; box-shadow:none; content-visibility:auto; contain-intrinsic-block-size:auto 530px; }
+  .slot-head { padding:21px 24px 15px; gap:8px; }
+  .slot-head h2 { font-size:19px; line-height:1.45; letter-spacing:0; }
+  .slot-head, .cand-body { overflow-wrap:anywhere; }
+  .question { font-size:16px; font-weight:600; margin:8px 0 0; }
+  .slot-bar { padding-inline:24px; }
+  .cands { gap:14px; padding:0 24px 18px; }
+  .cand { min-width:0; border-radius:12px; box-shadow:none; }
+  .cand:hover { transform:none; box-shadow:0 0 0 1px var(--border-strong); }
+  .sprite { image-rendering:pixelated; object-fit:contain; width:100%; height:100%; min-width:0; min-height:0; }
+  .zoom-100 .sprite { width:auto; height:auto; }
+  .fit-cover .media.image .sprite { object-fit:cover; }
+  .cand.flagged { border-color:var(--reject); box-shadow:0 0 0 3px var(--reject-soft); }
+  .cand-body { padding:12px 14px 9px; gap:4px; }
+  .cand-label { font-size:15px; }
+  .cand-fab { height:32px; }
+  .choices { display:flex; gap:5px; padding:0 10px 10px; flex-wrap:wrap; }
+  .choices button { padding:7px 9px; min-height:36px; border-radius:8px; font-size:13px; font-weight:550; color:var(--ink-2); }
+  .choices .choice { flex:1; color:var(--ink); background:var(--surface-2); }
+  .choices .issue:hover, .status-pill.issue { color:var(--reject-ink); background:var(--reject-soft); }
+  .choices .choice:hover { color:var(--brand); background:var(--brand-soft); }
+  .choices .choice[aria-pressed=true] { color:white; background:#08744f; }
+  .choices .issue[aria-pressed=true], .lb-btn.marked { color:white; background:#b4362d; }
+  .extras { flex:0 0 auto; align-self:center; }
+  .extras[open] { flex-basis:100%; }
+  .extras summary, .item-extra summary, .group-divider summary { color:var(--ink-2); padding:8px; font-weight:500; }
+  .extras .issue { border:1px solid var(--border); margin:0 0 6px; }
+  .stream .candidate-note { width:100%; font-size:14px; }
+  .extras[open] summary { display:inline-block; margin-right:6px; }
+  .item-extra { flex:1; }
+  .item-extra[open] { flex-basis:100%; }
+  .group-divider details { margin-left:auto; }
+  .group-divider details[open] { flex:1; }
+  .group-divider summary { margin-left:auto; }
+  .brief-row { flex-wrap:wrap; }
+  #advanceLabel { display:inline-flex; align-items:center; gap:6px; font-size:13px; cursor:pointer; color:var(--ink-2); }
+  #advance { accent-color:var(--brand); width:16px; height:16px; }
+  .cand-head { justify-content:flex-start; align-items:baseline; }
+  .letter { flex:none; color:var(--ink-3); font-size:14px; font-weight:650; }
+  .cand.on .letter { color:var(--accent-ink); }
+  .question-card .cand-body { padding:17px 17px 6px; gap:10px; }
+  .question-card .cand-label { font-size:16px; line-height:1.5; }
+  .answer { color:var(--ink-2); font-size:14px; line-height:1.7; white-space:pre-line; margin:0 0 6px; }
+  .slot-ai { font-size:14px; border:0; border-left:3px solid var(--ai-ink); background:var(--ai-c1); line-height:1.65; }
+  .slot-ai .ai-k { white-space:nowrap; }
+  .cand-meta summary { font-size:11px; }
+  .cand.flagged .choice[aria-pressed=true] { background:#b4362d; }
+  .cand.flagged .extras summary { color:var(--reject-ink); }
+  .slot.preset-batch .cands { grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr)); }
+  @media (min-width:901px) and (max-width:1199px) { #btnHelp,.top-sep { display:none; } }
+  @media (max-width:1140px) and (min-width:901px) { .shell:not(.collapsed) .search-box { display:none; } }
+  @media (max-width:560px) {
+    .topbar .search-box { order:4; flex-basis:100%; }
+    .topbar #quickCopy { padding-inline:9px; }
+    .slot { scroll-margin-top:158px; }
+    #btnExport { font-size:12px; padding:6px; }
+  }
+  .slot-acts { display:flex; gap:8px; padding:12px 24px; align-items:center; flex-wrap:wrap; }
+  .slot-note { flex:1 1 235px; }
+  .slot-acts .btn { flex-shrink:0; }
+  #showAll { margin:24px auto 0; display:flex; }
+  #recap { max-height:48dvh; overflow:auto; }
+  #recap p { display:grid; gap:6px; font-size:14px; margin:0; padding:12px 0; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }
+  #recap span { color:var(--ink-2); white-space:pre-line; line-height:1.6; }
+  #payload { margin-top:12px; }
+  #undo:disabled { opacity:.45; cursor:default; }
+  .lb-bar { max-height:32dvh; overflow:auto; flex-wrap:wrap; }
+  #exportDlg .dlg-body { overflow:auto; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset:2px; }
+  @media (max-width: 1350px) { #densitySeg {display:none;} }
+  @media (min-width:901px) and (max-width:1110px) {
+    .search-box { flex: 1 1 100px; min-width:60px; }
+    header.topbar { padding-inline:10px; }
+    .top-left, .top-right, .seg { gap:3px; }
+    .seg button { padding-inline:6px; }
+    #btnHelp, .top-sep { display:none; }
+  }
+  @media (max-width:900px) {
+    .shell, .shell.collapsed { grid-template-columns:minmax(0, 1fr); }
+    .shell.drawer aside.side { display:flex; position:fixed; inset:0 auto 0 0; width:min(325px,94vw); opacity:1; pointer-events:auto; z-index:60; box-shadow:0 0 0 100vw #0005; }
+    #overallBtn { display:inline-flex; }
+    #closeSide { display:flex; margin:0 0 12px auto; }
+    main.canvas { padding-top:20px; }
+    header.topbar { height:auto; min-height:55px; padding:8px 12px; flex-wrap:wrap; gap:8px; background:var(--bg); }
+    .top-left { display:contents; }
+    .top-right { margin-left:auto; }
+    .search-box { display:flex; flex:1; max-width:none; min-width:80px; }
+    #filterSeg { order:3; flex:1 0 100%; }
+    #filterSeg button { flex:1; justify-content:center; padding-inline:4px; }
+    #btnHelp, .top-sep { display:none; }
+    .slot-head { padding:16px 14px 12px; }
+    .slot-bar, .cands, .slot-acts { padding-inline:14px; }
+    .slot { scroll-margin-top:118px; }
+    .stream .slot-note { flex-basis:100%; }
+    .slot.preset-editorial .cands, .slot.preset-palette .cands { grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); }
+    .lb-actions { gap:4px; }
+    .view-tools > summary { margin-inline:14px; }
+  }
+  @media (max-width:620px) {
+    .slot .cands:not(.n1), .slot.preset-batch .cands:not(.n1) { grid-template-columns: minmax(0,1fr) !important; }
+    #btnTheme { display:none; }
+    .top-right { gap:2px; }
+    #btnExport { padding-inline:9px; }
+    #undo { padding-inline:4px; }
+    .topbar .search-box { flex-basis:0; min-width:60px; }
+    .seg button { gap:3px; font-size:12px; }
+    .slot-top { gap:5px; }
+    .slot-head h2 { font-size:17px; }
+    .dlg-foot { flex-wrap:wrap; }
+    .stream textarea, .side-head textarea { font-size:16px; }
+  }
+  @media (pointer:coarse) {
+    .choices button, .btn, .icon-btn, .lb-btn, .seg button, .cand-fab, .nav-item { min-height:48px; }
+    .icon-btn { min-width:48px; }
+    .slot { scroll-margin-top:132px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
+  }
 </style>
 </head>
 <body>
@@ -1635,24 +1616,18 @@ try {
 </script>
 
 <div class="shell" id="shell">
-  <aside class="side" aria-label="接入点目录">
+  <aside class="side" id="directory" aria-label="项目目录">
     <div class="side-head">
+      <button type="button" class="btn sm" id="closeSide">收起目录</button>
       <div class="brand-row">
         <span class="brand-mark"><span class="logo-dot"><i data-i="layers"></i></span>pro-pick</span>
         <span class="round-pill num" id="sideRound">第 1 轮</span>
       </div>
       <h1 class="side-title" id="sideTopic"></h1>
-      <div class="side-progress-card">
-        <div class="sp-row">
-          <span id="sideStatText">0 项</span>
-          <strong class="num" id="sidePct">0 / 0</strong>
-        </div>
-        <div class="pbar"><i class="c" id="barC" style="width:0"></i><i class="m" id="barM" style="width:0"></i></div>
-        <div class="sp-meta num">
-          <span><i class="dc"></i>已选 <b id="spC">0</b></span>
-          <span><i class="dm"></i>打回 <b id="spM">0</b></span>
-        </div>
-      </div>
+      <div id="sideStatText"></div>
+      <details id="overallPanel"><summary>补充整体意见</summary>
+      <textarea id="overall" rows="2" aria-label="整体意见" placeholder="比如：其他的也按这个方向改"></textarea></details>
+      <small id="saveHint" role="status">反馈保存在此浏览器</small>
     </div>
     <nav class="side-nav" id="sideNav"></nav>
     <div class="side-foot">
@@ -1665,21 +1640,19 @@ try {
     <header class="topbar" id="topbar">
       <div class="top-left">
         <button class="icon-btn" id="btnToggleSide" type="button" title="折叠 / 展开侧栏" aria-label="折叠侧栏"><i data-i="sidebar"></i></button>
-        <span class="top-topic" id="topTopic"></span>
-        <div class="seg" id="filterSeg" role="tablist" aria-label="按状态筛选">
-          <button type="button" class="on" data-f="all"><span>全部</span><span class="n num" id="cntAll">0</span></button>
-          <button type="button" data-f="pending"><span>待处理</span><span class="n num" id="cntPending">0</span></button>
-          <button type="button" data-f="chosen"><span>已选</span><span class="n num" id="cntChosen">0</span></button>
-          <button type="button" data-f="more"><span>已打回</span><span class="n num" id="cntMore">0</span></button>
+        <div class="seg" id="filterSeg" role="group" aria-label="浏览范围">
+          <button type="button" data-f="sample">先看这几项 <span class="n num" id="cntFocus"></span></button>
+          <button type="button" data-f="all">全部 <span class="n num" id="cntAll"></span></button>
+          <button type="button" data-f="feedback">我的反馈 <span class="n num" id="cntFeedback"></span></button>
         </div>
         <div class="search-box" id="searchBox">
           <i data-i="search"></i>
-          <input type="search" id="searchInput" placeholder="搜索接入点或候选…" aria-label="搜索">
+          <input type="search" id="searchInput" placeholder="搜索全部内容" aria-label="搜索">
           <button class="search-clear" id="searchClear" type="button" aria-label="清除搜索"><i data-i="x"></i></button>
         </div>
       </div>
       <div class="top-right">
-        <button class="btn subtle sm hide-md" id="btnNextPending" type="button" title="跳转到下一个待处理项"><i data-i="arrow-down"></i><span>下一项待选</span></button>
+        <button type="button" id="undo" class="btn ghost sm" disabled title="撤销上一步 (Ctrl / ⌘ Z)"><i data-i="undo"></i>撤销</button>
         <div class="seg hide-md" id="densitySeg" aria-label="网格列数">
           <button type="button" class="on" data-d="auto" title="按预设自适应列数">自动</button>
           <button type="button" data-d="2" title="2 列大图">2 列</button>
@@ -1691,12 +1664,21 @@ try {
           <span class="ico-light"><i data-i="sun"></i></span>
         </button>
         <button class="icon-btn" id="btnHelp" type="button" title="快捷键" aria-label="快捷键"><i data-i="keyboard"></i></button>
-        <button class="btn primary" id="btnExport" type="button"><i data-i="download"></i><span>导出结果</span><span class="badge-cnt num" id="exportBadge">0/0</span></button>
+        <button class="btn sm" id="btnExport" type="button" title="查看反馈或下载 JSON">预览与下载</button>
+        <button class="btn primary" id="quickCopy" type="button"><i data-i="copy"></i><span>复制反馈</span><span class="badge-cnt num" id="exportBadge">0</span></button>
       </div>
     </header>
 
     <main class="canvas" id="canvas">
+      <div class="brief">
+        <h1 id="topTopic"></h1>
+        <p id="understanding"></p>
+        <div class="brief-row"><span id="hint"></span>
+          <label id="advanceLabel"><input type="checkbox" id="advance">选后自动下一题</label><button type="button" class="btn sm" id="overallBtn">整体意见</button></div>
+      </div>
       <div class="stream" id="stream"></div>
+      <div id="empty" class="empty-state" hidden></div>
+      <button type="button" id="showAll" class="btn" hidden></button>
     </main>
   </div>
 </div>
@@ -1707,23 +1689,20 @@ try {
 <!-- Export Dialog -->
 <dialog id="exportDlg" closedby="any" aria-labelledby="exportDlgTitle">
   <div class="dlg-head">
-    <h1 id="exportDlgTitle">导出 result.json</h1>
+    <h1 id="exportDlgTitle">交回反馈</h1>
     <button class="icon-btn" type="button" data-close aria-label="关闭"><i data-i="x"></i></button>
   </div>
   <div class="dlg-body">
-    <div class="export-summary">
-      <div class="stat-box c"><div class="k">已选定</div><div class="v num" id="exC">0</div></div>
-      <div class="stat-box m"><div class="k">已打回</div><div class="v num" id="exM">0</div></div>
-      <div class="stat-box"><div class="k">待处理</div><div class="v num" id="exP">0</div></div>
-    </div>
-    <div class="export-warn hidden" id="exportWarn"><i data-i="alert"></i><span id="exportWarnText"></span></div>
-    <textarea id="exportOut" readonly spellcheck="false" aria-label="result.json 内容"></textarea>
-    <p class="export-tip">将 result.json 放回当前陈列目录，或直接点击「复制 JSON」粘贴回对话。</p>
+    <div id="recap"></div>
+    <p class="export-tip">复制后粘贴到对话，或直接把下载的文件发给 AI。未表态的项目不会记作你的选择。</p>
+    <details id="payload"><summary>查看 JSON</summary>
+      <textarea id="exportOut" readonly spellcheck="false" aria-label="result.json 内容"></textarea>
+    </details>
   </div>
   <div class="dlg-foot">
     <button class="btn ghost" type="button" data-close>取消</button>
     <button class="btn" id="btnDoDownload" type="button"><i data-i="download"></i>下载文件</button>
-    <button class="btn primary" id="btnDoCopy" type="button" autofocus><i data-i="copy"></i>复制 JSON</button>
+    <button class="btn primary" id="btnDoCopy" type="button" autofocus><i data-i="copy"></i>复制反馈</button>
   </div>
 </dialog>
 
@@ -1750,9 +1729,10 @@ try {
   </div>
   <div class="dlg-body">
     <div class="kbd-list">
-      <div class="kbd-row"><span>上 / 下一个接入点</span><span class="keys"><kbd>J</kbd><kbd>K</kbd></span></div>
+      <div class="kbd-row"><span>下 / 上一项</span><span class="keys"><kbd>J</kbd><kbd>K</kbd></span></div>
       <div class="kbd-row"><span>选中第 1–9 个候选</span><span class="keys"><kbd>1</kbd>–<kbd>9</kbd></span></div>
-      <div class="kbd-row"><span>打回当前接入点</span><span class="keys"><kbd>X</kbd></span></div>
+      <div class="kbd-row"><span>打回当前项</span><span class="keys"><kbd>X</kbd></span></div>
+      <div class="kbd-row"><span>撤销上一步</span><span class="keys"><kbd>Ctrl / ⌘ Z</kbd></span></div>
       <div class="kbd-row"><span>聚焦批注输入框</span><span class="keys"><kbd>N</kbd></span></div>
       <div class="kbd-row"><span>放大查看当前图片</span><span class="keys"><kbd>Enter</kbd></span></div>
       <div class="kbd-row"><span>聚焦搜索框</span><span class="keys"><kbd>/</kbd></span></div>
@@ -1880,36 +1860,163 @@ try {
   var M = JSON.parse($('manifest').textContent);
   var slots = M.slots || [];
   var KEY = 'pro-pick:' + M.id + ':r' + (M.round || 1);
-  var state = load();
-  var current = 0;
-  var filter = 'all';
-  var query = '';
-  var activeMedia = [];
+  var byId = new Map(slots.map(s => [s.id, s]));
+  var groups = new Set(slots.map(s => s.group).filter(Boolean));
+  var state = new Map(), groupNotes = new Map(), overall = '';
+  var historyStack = [], editing = null;
+  var focusIds = sampleIds();
+  var current = 0, filter = focusIds.size < slots.length ? 'sample' : 'all';
+  var query = '', activeMedia = [], visible = [];
+  var storageWarning = '';
 
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-  function st(id) { return state[id] || (state[id] = {}); }
+  function sampleIds() {
+    if (M.review === 'all') return new Set(byId.keys());
+    var ids = new Set((M.focus || []).filter(id => byId.has(id)));
+    if (!ids.size) slots.filter(s => s.featured).forEach(s => ids.add(s.id));
+    if (ids.size) return ids;
+    if (slots.length <= 6) return new Set(byId.keys());
+    // Older manifests have no editorial selection. Spread the sample across groups.
+    var first = new Map();
+    slots.forEach(s => { if (!first.has(s.group)) first.set(s.group, s.id); });
+    var pool = Array.from(first.values());
+    function spread(arr, count) {
+      for (var i = 0; i < count; i++) ids.add(arr[Math.round(i * (arr.length - 1) / (count - 1))]);
+    }
+    if (pool.length >= 5) spread(pool, 5);
+    else {
+      spread(Array.from(byId.keys()), 5);
+      for (var id of pool) if (ids.size < 6) ids.add(id);
+    }
+    return ids;
+  }
+
   function isMulti(s) { return s.mode === 'multi' || (!s.mode && resolvePreset(s) === 'batch'); }
+  function blank(s) {
+    return {id:s.id, chosen:isMulti(s) ? [] : null, note:'', more:false, issue:false, candidateNotes:[]};
+  }
+  function st(id) {
+    if (!state.has(id)) state.set(id, blank(byId.get(id)));
+    return state.get(id);
+  }
   function chosenList(s) {
-    var x = state[s.id] || {};
-    if (isMulti(s)) return Array.isArray(x.chosen) ? x.chosen : (x.chosen ? [x.chosen] : []);
-    return x.chosen ? [x.chosen] : [];
+    var v = st(s.id).chosen;
+    return Array.isArray(v) ? v : v == null ? [] : [v];
+  }
+  function detail(s, id) {
+    return st(s.id).candidateNotes.find(n => n.id === id) || {id, issue:false, note:''};
+  }
+  function saveDetail(s, item) {
+    var x = st(s.id);
+    x.candidateNotes = x.candidateNotes.filter(n => n.id !== item.id);
+    if (item.issue || item.note.trim()) x.candidateNotes.push(item);
   }
   function statusOf(s) {
-    var x = state[s.id] || {};
+    var x = st(s.id);
     if (x.more) return 'more';
-    return chosenList(s).length ? 'chosen' : '';
+    if (x.issue) return 'issue';
+    if (chosenList(s).length) return 'chosen';
+    if (x.candidateNotes.some(n => n.issue)) return 'issue';
+    return x.note.trim() || x.candidateNotes.length ? 'note' : '';
   }
-  var PRESET_LABEL = {
-    gallery: '视觉画廊',
-    screen: '界面评审',
-    compare: '前后对比',
-    editorial: '文案与方案',
-    media: '影音试听',
-    palette: '配色方案',
-    batch: '批量筛选',
-    approve: '逐项验收'
-  };
+  function buildResult() {
+    return {
+      id:M.id, round:M.round || 1, overall,
+      groupNotes:Array.from(groupNotes, ([group,note]) => ({group,note})).filter(n => n.note.trim()),
+      decisions:slots.filter(statusOf).map(s => {
+        var d = {...st(s.id)};
+        if (!d.issue) delete d.issue;
+        if (!d.candidateNotes.length) delete d.candidateNotes;
+        return d;
+      })
+    };
+  }
+  function validate(data) {
+    function check(ok, message) { if (!ok) throw new Error(message); }
+    function str(v) { check(v == null || typeof v === 'string', '批注需要是文字'); return v || ''; }
+    function flag(v) { check(v === undefined || typeof v === 'boolean', '标记格式错误'); return !!v; }
+    check(data && data.id === M.id, '这份反馈来自其他项目');
+    check(data.round === (M.round || 1), '轮次不符，请导入第 ' + (M.round || 1) + ' 轮反馈');
+    check(Array.isArray(data.decisions) && Array.isArray(data.groupNotes ?? []), '反馈列表格式错误');
+    var next = new Map(), notes = new Map();
+    for (var g of data.groupNotes || []) {
+      check(groups.has(g.group) && !notes.has(g.group), '组名不存在或重复');
+      check(str(g.note).trim(), '整组意见不能为空');
+      notes.set(g.group, g.note);
+    }
+    for (var d of data.decisions) {
+      var s = byId.get(d.id);
+      check(s && !next.has(d.id), '项目不存在或重复：' + d.id);
+      var ids = new Set(s.candidates.map(c => c.id));
+      var multi = isMulti(s), selected = d.chosen ?? (multi ? [] : null);
+      check(multi ? Array.isArray(selected) : !Array.isArray(selected), s.name + ' 的单选或多选格式不符');
+      var list = multi ? selected : selected == null ? [] : [selected];
+      check(new Set(list).size === list.length && list.every(id => ids.has(id)), s.name + ' 的候选不存在或重复');
+      check(!multi || s.max == null || list.length <= s.max, s.name + ' 超出可选数量');
+      check(!(d.more && (list.length || d.issue)), s.name + ' 同时选择和打回');
+      var seen = new Set();
+      check(Array.isArray(d.candidateNotes ?? []), '候选批注格式错误');
+      var cn = (d.candidateNotes || []).map(n => {
+        check(ids.has(n.id) && !seen.has(n.id) && !(n.issue && list.includes(n.id)), s.name + ' 的候选批注有冲突');
+        check(n.issue || str(n.note).trim(), s.name + ' 的候选批注为空');
+        seen.add(n.id);
+        return {id:n.id, note:str(n.note), issue:flag(n.issue)};
+      }).filter(n => n.issue || n.note.trim());
+      if ((s.action || M.action) === 'flag' && list.length) {
+        list.forEach(id => {
+          var existing = cn.find(n => n.id === id);
+          if (existing) existing.issue = true;
+          else cn.push({id,issue:true,note:''});
+        });
+        selected = multi ? [] : null;
+      }
+      next.set(d.id, {id:d.id, chosen:selected, more:flag(d.more), issue:flag(d.issue), note:str(d.note), candidateNotes:cn});
+    }
+    return {next, notes, overall:str(data.overall)};
+  }
+  function restore(parsed) {
+    state = parsed.next;
+    groupNotes = parsed.notes;
+    overall = parsed.overall;
+  }
+  try {
+    var cached = JSON.parse(localStorage.getItem(KEY));
+    if (cached) {
+      // Previous versions stored one object keyed by slot id.
+      if (!Array.isArray(cached.decisions)) cached = {id:M.id,round:M.round || 1,
+        decisions:Object.entries(cached).map(([id,x]) => ({...x,id}))};
+      restore(validate(cached));
+    }
+  } catch (e) { storageWarning = '未恢复本地记录，请检查导入文件。'; }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(buildResult())); }
+    catch (e) { $('saveHint').textContent = '本地保存不可用，请导出备份'; }
+  }
+  function remember(field) {
+    if (!field || editing !== field) {
+      historyStack.push(JSON.stringify(buildResult()));
+      if (historyStack.length > 40) historyStack.shift();
+    }
+    editing = field || null;
+    $('undo').disabled = false;
+  }
+  function undo() {
+    if (!historyStack.length) return;
+    restore(validate(JSON.parse(historyStack.pop())));
+    editing = null;
+    $('undo').disabled = !historyStack.length;
+    refreshAll();
+    toast('已撤销');
+  }
+  function bindText(field, read, write) {
+    field.value = read();
+    field.oninput = function () {
+      remember(field);
+      write(field.value);
+      save();
+      updateOverview();
+    };
+    field.onblur = function () { editing = null; };
+  }
 
   function resolvePreset(s) {
     if (s.preset) return s.preset;
@@ -1961,10 +2068,10 @@ try {
     if (ta === 'image' && tb === 'image') {
       var wrap = el('div', 'inline-compare');
       var head = el('div', 'ic-head');
-      head.innerHTML = '<span class="ic-side"><i class="ic-dot a"></i>' + (a.label || a.id) + '</span><span>左右拖动中线对比</span><span class="ic-side"><i class="ic-dot b"></i>' + (b.label || b.id) + '</span>';
+      head.append(el('span','ic-side',a.label || a.id), el('span',null,'左右拖动中线对比'), el('span','ic-side',b.label || b.id));
       var box = el('div', 'ic-curtain');
-      var layerR = el('div', 'curtain-layer'); var imR = el('img'); imR.src = b.src; imR.alt = b.label || ''; layerR.appendChild(imR);
-      var layerL = el('div', 'curtain-layer curtain-top'); var imL = el('img'); imL.src = a.src; imL.alt = a.label || ''; layerL.appendChild(imL);
+      var layerR = el('div', 'curtain-layer'); layerR.appendChild(previewImage(b));
+      var layerL = el('div', 'curtain-layer curtain-top'); layerL.appendChild(previewImage(a));
       var line = el('div', 'curtain-line');
       var knob = el('div', 'curtain-knob'); knob.innerHTML = icon('sliders');
       box.appendChild(layerR); box.appendChild(layerL); box.appendChild(line); box.appendChild(knob);
@@ -1989,7 +2096,7 @@ try {
     if ((ta === 'text' || ta === 'code') && (tb === 'text' || tb === 'code')) {
       var wrap2 = el('div', 'inline-compare');
       var head2 = el('div', 'ic-head');
-      head2.innerHTML = '<span class="ic-side"><i class="ic-dot a"></i>对比基准：' + (a.label || a.id) + '</span><span class="ic-side"><i class="ic-dot b"></i>目标版本：' + (b.label || b.id) + '</span>';
+      head2.append(el('span','ic-side','对比基准：' + (a.label || a.id)), el('span','ic-side','目标版本：' + (b.label || b.id)));
       var diffBox = el('div', 'ic-diff');
       var lines = lineDiff(a.content != null ? a.content : '', b.content != null ? b.content : '');
       lines.forEach(function (ln) {
@@ -2016,7 +2123,24 @@ try {
   var totalCands = slots.reduce(function (n, s) { return n + (s.candidates || []).length; }, 0);
   $('sideStatText').textContent = slots.length + ' 项 · ' + totalCands + ' 个候选';
 
-  $('btnToggleSide').onclick = function () { $('shell').classList.toggle('collapsed'); };
+  var compact = window.matchMedia('(max-width: 900px)');
+  function showSide() {
+    if (compact.matches) $('shell').classList.toggle('drawer');
+    else $('shell').classList.toggle('collapsed');
+  }
+  $('btnToggleSide').onclick = showSide;
+  $('closeSide').onclick = showSide;
+  $('overallBtn').onclick = function () {
+    $('shell').classList.remove('collapsed');
+    if (compact.matches) $('shell').classList.add('drawer');
+    $('overallPanel').open = true;
+    $('overall').focus();
+  };
+  $('sideTopic').textContent = '浏览目录';
+  $('understanding').textContent = M.understanding ? 'AI 的理解 · ' + M.understanding : '';
+  $('undo').onclick = undo;
+  if (storageWarning) $('saveHint').textContent = storageWarning;
+  bindText($('overall'), () => overall, v => { overall = v; });
   $('btnHelp').onclick = function () { $('helpDlg').showModal(); };
 
   var canvas = $('canvas');
@@ -2041,73 +2165,81 @@ try {
   searchInput.oninput = function () {
     query = searchInput.value.trim().toLowerCase();
     searchBox.classList.toggle('has-val', !!query);
+    if (query && filter !== 'all') filter = 'all';
     updateOverview();
   };
   $('searchClear').onclick = function () {
     searchInput.value = ''; query = ''; searchBox.classList.remove('has-val'); updateOverview(); searchInput.focus();
   };
 
-  $('btnNextPending').onclick = function () {
-    for (var step = 1; step <= slots.length; step++) {
-      var idx = (current + step) % slots.length;
-      if (!statusOf(slots[idx])) {
-        if (filter !== 'all' && filter !== 'pending') {
-          filter = 'all';
-          $('filterSeg').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.f === 'all'); });
-          updateOverview();
-        }
-        go(idx);
-        return;
-      }
-    }
-    toast('所有接入点都已处理');
-  };
-
-  /* ---------- build nav & slots ---------- */
-  var sideNav = $('sideNav');
-  var stream = $('stream');
-  var lastNavGroup = null, lastStreamGroup = null;
-
-  if (!slots.length) {
-    var em = el('div', 'empty-state');
-    em.appendChild(iconEl('inbox'));
-    em.appendChild(el('p', null, '当前 manifest 中没有接入点。'));
-    stream.appendChild(em);
-  }
-
+  $('advanceLabel').hidden = slots.every(s => isMulti(s) || (s.action || M.action) === 'flag');
+  $('overallPanel').open = !!overall;
+  var sideNav = $('sideNav'), stream = $('stream');
+  var navButtons = [], mounts = [], headings = [], groupFields = new Map();
+  var lastGroup = null;
   slots.forEach(function (s, i) {
     var g = s.group || null;
-    if (g && g !== lastNavGroup) {
-      sideNav.appendChild(el('div', 'nav-group', g));
-      lastNavGroup = g;
-    }
-    var navBtn = el('button', 'nav-item');
-    navBtn.type = 'button';
-    navBtn.dataset.i = i;
-    navBtn.appendChild(el('span', 'st'));
-    navBtn.appendChild(el('span', 'name', s.name || s.id));
-    navBtn.appendChild(el('span', 'cnt num', String((s.candidates || []).length)));
-    navBtn.onclick = function () { go(i); };
-    sideNav.appendChild(navBtn);
-
-    if (g && g !== lastStreamGroup) {
-      var gd = el('div', 'group-divider', g);
-      gd.dataset.group = g;
+    if (g && g !== lastGroup) {
+      var label = el('div', 'nav-group', g);
+      sideNav.appendChild(label);
+      var gd = el('div', 'group-divider');
+      var note = el('textarea', 'group-note');
+      note.rows = 1;
+      note.placeholder = '给这一组留言';
+      note.setAttribute('aria-label', g + '整组意见');
+      bindText(note, () => groupNotes.get(g) || '', v => {
+        groupNotes.set(g, v);
+        groupFields.get(g).forEach(f => { if (f !== note) f.value = v; });
+      });
+      if (!groupFields.has(g)) groupFields.set(g, []);
+      groupFields.get(g).push(note);
+      var groupPanel = el('details');
+      groupPanel.open = !!note.value;
+      groupPanel.append(el('summary',null,'补充整组意见'),note);
+      gd.append(el('span', null, g), groupPanel);
       stream.appendChild(gd);
-      lastStreamGroup = g;
-    }
-    stream.appendChild(renderSlot(s, i));
+      headings.push({label, gd, start:i});
+    } else if (!g && lastGroup) headings.push({start:i});
+    lastGroup = g;
+    var btn = el('button', 'nav-item');
+    btn.type = 'button';
+    btn.append(el('span','st'),el('span','name',s.name || s.id),el('span','cnt num',String(s.candidates.length)));
+    btn.title = s.name || s.id;
+    btn.onclick = function () { $('shell').classList.remove('drawer'); go(i); };
+    navButtons.push(btn);
+    sideNav.appendChild(btn);
+    var anchor = document.createComment('slot ' + i);
+    mounts.push(anchor);
+    stream.appendChild(anchor);
   });
 
   /* ---------- media renderers ---------- */
+  function previewImage(c) {
+    var part = /#xywh=(\d+),(\d+),(\d+),(\d+)$/.exec(c.src);
+    var image = new Image();
+    image.alt = c.label || '';
+    if (!part) { image.loading = 'lazy'; image.src = c.src; return image; }
+    // Sprite sheets are displayed locally; no pixel data is read back or exported.
+    var frame = el('canvas','sprite');
+    frame.setAttribute('role','img');
+    frame.setAttribute('aria-label',image.alt);
+    var [x,y,w,h] = part.slice(1).map(Number);
+    image.onerror = () => frame.replaceWith(el('span','image-error','无法显示该帧'));
+    image.onload = function () {
+      if (!w || !h || x+w > image.naturalWidth || y+h > image.naturalHeight) return image.onerror();
+      frame.width = w; frame.height = h;
+      frame.getContext('2d').drawImage(image,x,y,w,h,0,0,w,h);
+    };
+    image.src = c.src.slice(0,part.index);
+    return frame;
+  }
+
   function renderMedia(c, slot, idx) {
     var t = c.type || 'text';
     var box = el('div', 'media ' + t);
 
     if (t === 'image') {
-      var img = el('img');
-      img.src = c.src; img.alt = c.label || ''; img.loading = 'lazy';
-      box.appendChild(img);
+      box.appendChild(previewImage(c));
       var zoomBtn = withIcon(el('button', 'cand-fab'), 'maximize', '放大');
       zoomBtn.type = 'button';
       zoomBtn.onclick = function (ev) { ev.stopPropagation(); openImageLb(slot, idx, 'single'); };
@@ -2244,8 +2376,7 @@ try {
     var single = cands.length === 1;
     var multi = isMulti(s);
     var preset = resolvePreset(s);
-    var x = st(s.id);
-
+    var markIssues = (s.action || M.action) === 'flag';
     var card = el('section', 'slot preset-' + preset + (multi ? ' mode-multi' : ''));
     card.id = 'slot-' + s.id;
     card.dataset.i = i;
@@ -2256,8 +2387,8 @@ try {
     var tw = el('div', 'slot-title-wrap');
     var tr = el('div', 'slot-title-row');
     tr.appendChild(el('h2', null, s.name || s.id));
-    if (PRESET_LABEL[preset]) tr.appendChild(el('span', 'preset-badge', PRESET_LABEL[preset]));
-    if (multi) {
+
+    if (multi && !markIssues) {
       var hint = '多选';
       if (s.min && s.max) hint = '选 ' + s.min + '–' + s.max + ' 项';
       else if (s.max) hint = '最多选 ' + s.max + ' 项';
@@ -2266,6 +2397,8 @@ try {
     }
     tw.appendChild(tr);
     if (s.scene) tw.appendChild(el('p', 'slot-scene', s.scene));
+    if (s.change) tw.appendChild(el('p', 'change', '这轮改了 · ' + s.change));
+    if (s.question && s.question !== s.name) tw.appendChild(el('p', 'question', s.question));
     top.appendChild(tw);
 
     var pill = el('span', 'status-pill');
@@ -2273,7 +2406,8 @@ try {
     head.appendChild(top);
 
     if (s.constraints) {
-      var mr = el('div', 'slot-meta-row');
+      var mr = el('details', 'slot-meta-row');
+      mr.appendChild(el('summary', null, '查看限制'));
       mr.appendChild(withIcon(el('span', 'constraint-tag'), 'ruler', s.constraints));
       head.appendChild(mr);
     }
@@ -2285,6 +2419,8 @@ try {
     }
     card.appendChild(head);
 
+    var isQuestion = preset === 'editorial' && cands.every(c => c.type === 'text');
+    card.classList.toggle('question-card',isQuestion);
     var hasImages = cands.some(function (c) { return c.type === 'image'; });
     var imageCount = cands.filter(function (c) { return c.type === 'image'; }).length;
     var hasHtml = cands.some(function (c) { return c.type === 'html'; });
@@ -2363,24 +2499,30 @@ try {
         leftG.appendChild(loopAllBtn);
       }
 
-      if (multi) {
+      if (multi && !markIssues) {
         var selAll = el('button', 'btn sm', s.max ? ('选前 ' + s.max + ' 项') : '全选');
         selAll.type = 'button';
         selAll.onclick = function () {
           var limit = s.max ? Math.min(s.max, cands.length) : cands.length;
-          x.chosen = cands.slice(0, limit).map(function (cc) { return cc.id; });
-          x.more = false; save(); paint();
+          remember();
+          var x = st(s.id);
+          x.chosen = cands.filter(c => !detail(s,c.id).issue).slice(0, limit).map(c => c.id);
+          x.more = x.issue = false; commitSlot(s);
         };
         var clrAll = el('button', 'btn sm ghost', '取消已选');
         clrAll.type = 'button';
-        clrAll.onclick = function () { x.chosen = []; save(); paint(); };
+        clrAll.onclick = function () { remember(); st(s.id).chosen = []; commitSlot(s); };
         rightG.appendChild(selAll);
         rightG.appendChild(clrAll);
       }
 
       bar.appendChild(leftG);
       if (rightG.children.length) bar.appendChild(rightG);
-      card.appendChild(bar);
+      if (hasImages && (!multi || markIssues) && !hasHtml && !hasVideo) {
+        var tools = el('details', 'view-tools');
+        tools.append(el('summary', null, '图片显示与对比'), bar);
+        card.appendChild(tools);
+      } else card.appendChild(bar);
     }
 
     if (preset === 'compare') {
@@ -2393,18 +2535,19 @@ try {
       var t = c.type || 'text';
       var box = el('div', 'cand');
       box.dataset.id = c.id;
-      box.tabIndex = 0;
-      box.setAttribute('role', multi ? 'checkbox' : 'radio');
 
-      box.appendChild(el('span', 'cand-index num', String(idx + 1)));
-      box.appendChild(renderMedia(c, s, idx));
+
+
+      if (!isQuestion) box.appendChild(renderMedia(c, s, idx));
 
       var body = el('div', 'cand-body');
       var ch = el('div', 'cand-head');
+      if (cands.length > 1 && preset !== 'batch') {
+        ch.appendChild(el('span','letter', idx < 26 ? String.fromCharCode(65 + idx) : String(idx + 1)));
+      }
       ch.appendChild(el('div', 'cand-label', c.label || c.id));
-      var chk = el('span', 'cand-check'); chk.appendChild(iconEl('check'));
-      ch.appendChild(chk);
       body.appendChild(ch);
+      if (isQuestion && c.content && c.content !== c.label) body.appendChild(el('p','answer',c.content));
 
       if (c.facts && typeof c.facts === 'object') {
         var fWrap = el('div', 'cand-facts');
@@ -2418,16 +2561,24 @@ try {
       }
 
       if (c.source || c.license) {
-        var meta = el('div', 'cand-meta');
+        var meta = el('details', 'cand-meta');
+        meta.appendChild(el('summary', null, c.license === 'unknown' ? '来源 · 许可未知' : '来源与许可'));
         if (c.source) meta.appendChild(el('span', null, c.source));
         if (c.source && c.license) meta.appendChild(el('span', 'sep', '·'));
         if (c.license) {
           meta.appendChild(el('span', c.license === 'unknown' ? 'lic-warn' : '', c.license === 'unknown' ? '许可未知' : c.license));
         }
+        if (c.src) meta.appendChild(el('br'));
         body.appendChild(meta);
       }
 
       var links = el('div', 'cand-links');
+      if (isQuestion) {
+        var copyAnswer = el('button','link-chip','复制文案');
+        copyAnswer.type = 'button';
+        copyAnswer.onclick = () => copyText(c.content,'已复制文案');
+        links.append(copyAnswer);
+      }
       if (t === 'html') {
         var tallBtn = withIcon(el('button', 'link-chip'), 'expand', '展开高度');
         tallBtn.type = 'button';
@@ -2446,160 +2597,208 @@ try {
         ext.onclick = function (ev) { ev.stopPropagation(); };
         links.appendChild(ext);
       }
-      if (links.children.length) body.appendChild(links);
+      if (links.children.length) {
+        if (c.source || c.license) meta.appendChild(links);
+        else body.appendChild(links);
+      }
 
-      box.appendChild(body);
-      box.onclick = function (ev) {
-        if (ev.target.closest('audio,video,iframe,a,button,.audio-track,.pal-swatch')) return;
-        toggleChoose(s, c.id);
+      var controls = el('div','choices');
+      var choose = el('button','choice');
+      var issue = el('button','issue');
+      var input = el('textarea','candidate-note');
+      input.rows = 1; input.placeholder = '说说这个候选哪里好，哪里要改';
+      input.setAttribute('aria-label', (c.label || c.id) + ' 的批注');
+      [choose,issue].forEach(b => { b.type = 'button'; });
+      choose.setAttribute('aria-label', (markIssues ? '标问题 ' : '选择 ') + c.label);
+      issue.hidden = markIssues;
+      issue.setAttribute('aria-label', c.label + ' 有问题');
+      controls.appendChild(choose);
+      var extras = el('details','extras');
+      extras.append(el('summary',null,'补充意见'),issue,input);
+      controls.appendChild(extras);
+      choose.onclick = () => toggleChoose(s,c.id);
+      issue.onclick = () => flagCandidate(s,c.id);
+      bindText(input, () => detail(s,c.id).note, v => {
+        saveDetail(s,{...detail(s,c.id),note:v});
+        paint();
+      });
+      extras.open = !!input.value || (!markIssues && !!detail(s,c.id).issue);
+      box._paint = function (on) {
+        var item = detail(s,c.id);
+        box.classList.toggle('on',on);
+        box.classList.toggle('flagged',item.issue);
+        choose.textContent = markIssues ? (item.issue ? '✓ 已标问题' : '标问题') : on ? (single ? '✓ 已通过' : '✓ 已选') : (single ? '通过' : '选这个');
+        issue.textContent = item.issue ? '已标问题' : '有问题';
+        choose.setAttribute('aria-pressed',String(markIssues ? item.issue : on));
+        issue.setAttribute('aria-pressed',String(item.issue));
+        if ((item.issue && !markIssues) || item.note) extras.open = true;
+        if (document.activeElement !== input && input.value !== item.note) {
+          input.value = item.note;
+          extras.open = !!item.note || item.issue;
+        }
       };
-      box.onkeydown = function (ev) {
-        if (ev.key === ' ' || (ev.key === 'Enter' && t !== 'image')) { ev.preventDefault(); toggleChoose(s, c.id); }
-        if (ev.key === 'Enter' && t === 'image') { ev.preventDefault(); openImageLb(s, idx, 'single'); }
+      box.append(body,controls);
+      box.onclick = function (ev) {
+        if (ev.target.closest('audio,video,iframe,a,button,textarea,summary,details,select,input,.audio-track,.pal-swatch')) return;
+        if (!window.getSelection().isCollapsed && box.contains(window.getSelection().anchorNode)) return;
+        toggleChoose(s,c.id);
       };
       grid.appendChild(box);
     });
     card.appendChild(grid);
 
     var acts = el('div', 'slot-acts');
-    var btns = el('div', 'act-btns');
-    var okBtn = null;
-    if (single) {
-      okBtn = withIcon(el('button', 'btn approve'), 'check', '通过');
-      okBtn.type = 'button';
-      okBtn.onclick = function () { toggleChoose(s, cands[0].id); };
-      btns.appendChild(okBtn);
-    }
-    var rejectBtn = withIcon(el('button', 'btn reject'), 'undo', single ? '打回重做' : '都不要，再找');
+    var rejectBtn = el('button', 'btn reject');
+    rejectBtn.hidden = markIssues;
     rejectBtn.type = 'button';
     rejectBtn.onclick = function () {
+      remember();
+      var x = st(s.id);
       x.more = !x.more;
-      if (x.more) x.chosen = multi ? [] : null;
-      save(); paint();
+      if (x.more) { x.chosen = multi ? [] : null; x.issue = false; }
+      commitSlot(s);
     };
-    btns.appendChild(rejectBtn);
-    acts.appendChild(btns);
-
-    var noteWrap = el('div', 'note-wrap');
-    noteWrap.appendChild(iconEl('pen'));
-    var ta = el('textarea');
+    var ta = el('textarea','slot-note');
     ta.rows = 1;
-    ta.placeholder = single ? '批注（可选）：哪里需要调整、改成什么样' : '批注（可选）：想要什么风格、选定项的微调意见';
-    ta.value = x.note || '';
-    ta.oninput = function () { x.note = ta.value; save(); };
-    ta.onfocus = function () { setCurrent(i, false); };
-    noteWrap.appendChild(ta);
-    acts.appendChild(noteWrap);
+    ta.placeholder = '给这一项留言，也可以只写意见';
+    ta.setAttribute('aria-label', s.name + ' 的整体意见');
+    bindText(ta, () => st(s.id).note, v => { st(s.id).note = v; paint(); });
+    var next = withIcon(el('button','btn ghost'),'arrow-down','下一项');
+    next.type = 'button';
+    next.onclick = () => navigate(i,1);
+    var extraNote = el('details','item-extra');
+    extraNote.append(el('summary',null,'补充其他想法'),ta);
+    extraNote.open = !!ta.value;
+    acts.append(extraNote,rejectBtn,next);
     card.appendChild(acts);
-
     function paint() {
-      var status = statusOf(s);
-      var picked = chosenList(s);
-      card.classList.toggle('current', i === current);
-      card.classList.toggle('chosen', status === 'chosen');
-      card.classList.toggle('more', status === 'more');
-
+      var x = st(s.id), status = statusOf(s), picked = chosenList(s);
+      card.classList.toggle('current',i === current);
+      card.classList.toggle('chosen',status === 'chosen');
+      card.classList.toggle('more',status === 'more');
       pill.className = 'status-pill ' + status;
-      pill.innerHTML = '';
-      var pillText = status === 'more' ? '已打回'
-        : status === 'chosen' ? (single ? '已通过' : (multi ? '已选 ' + picked.length + ' 项' : '已选'))
-        : '待处理';
-      withIcon(pill, status === 'chosen' ? 'check-circle' : status === 'more' ? 'undo' : 'circle-dashed', pillText);
-
-      grid.querySelectorAll('.cand').forEach(function (b) {
-        var on = picked.indexOf(b.dataset.id) >= 0;
-        b.classList.toggle('on', on);
-        b.setAttribute('aria-checked', String(on));
-      });
-      rejectBtn.classList.toggle('on', !!x.more);
-      if (okBtn) okBtn.classList.toggle('off', picked.indexOf(cands[0].id) < 0);
-      updateOverview();
+      pill.textContent = ({chosen:multi ? '已选 ' + picked.length + (picked.length < s.min ? ' · 未满 ' + s.min : ' 项') : '已选',
+        issue:'标了问题',more:'再找一轮',note:'已留言'})[status] || '';
+      pill.hidden = !status;
+      Array.from(grid.children).forEach((b,j) => b._paint(picked.includes(cands[j].id)));
+      rejectBtn.classList.toggle('on',x.more);
+      rejectBtn.setAttribute('aria-pressed',String(x.more));
+      rejectBtn.textContent = x.more ? '取消打回' : single ? '打回重做' : '都不要，再找';
+      if (ta.value !== x.note) { ta.value = x.note; extraNote.open = !!x.note; }
     }
-
     card._paint = paint;
     paint();
     return card;
   }
 
-  function toggleChoose(s, id) {
-    var x = st(s.id);
-    if (isMulti(s)) {
-      var list = Array.isArray(x.chosen) ? x.chosen.slice() : [];
-      var idx = list.indexOf(id);
-      if (idx >= 0) list.splice(idx, 1);
-      else {
-        if (s.max && list.length >= s.max) { toast('最多只能选 ' + s.max + ' 项'); return; }
-        list.push(id);
-      }
-      x.chosen = list;
-    } else {
-      x.chosen = (x.chosen === id && (s.candidates || []).length > 1) ? null : id;
-    }
-    x.more = false;
+  function commitSlot(s) {
     save();
-    $('slot-' + s.id)._paint();
+    var card = $('slot-' + s.id);
+    if (card) card._paint();
+    updateOverview();
+  }
+  function flagCandidate(s,id) {
+    remember();
+    var x = st(s.id), n = detail(s,id);
+    if (chosenList(s).includes(id)) x.chosen = isMulti(s) ? x.chosen.filter(v => v !== id) : null;
+    saveDetail(s,{...n,issue:!n.issue});
+    commitSlot(s);
+  }
+  function toggleChoose(s,id) {
+    if ((s.action || M.action) === 'flag') return flagCandidate(s,id);
+    var x = st(s.id), list = chosenList(s), on = list.includes(id);
+    var advance = $('advance').checked && !isMulti(s) && !list.length && !x.more &&
+      !statusOf(s) && !lbDlg.open && filter !== 'feedback';
+    if (isMulti(s) && !on && list.length >= s.max) { toast('最多选 ' + s.max + ' 项'); return; }
+    remember();
+    x.chosen = isMulti(s) ? (on ? list.filter(v => v !== id) : [...list,id]) : (on ? null : id);
+    x.more = x.issue = false;
+    saveDetail(s,{...detail(s,id),issue:false});
+    commitSlot(s);
+    if (advance) {
+      var from = slots.indexOf(s);
+      var next = visible.find(i => i > from && !statusOf(slots[i]));
+      if (next !== undefined) go(next);
+    }
   }
 
-  /* ---------- progress & filtering ---------- */
-  function matchQuery(s) {
-    if (!query) return true;
-    var hay = [s.name, s.scene, s.constraints, s.group, s.id].concat((s.candidates || []).map(function (c) { return (c.label || '') + ' ' + (c.source || ''); })).join(' ').toLowerCase();
-    return hay.indexOf(query) >= 0;
+  /* ---------- browse samples, search all, revisit feedback ---------- */
+  function refreshAll() {
+    $('overall').value = overall;
+    $('overallPanel').open = !!overall;
+    groupFields.forEach((fields,g) => fields.forEach(f => { f.value = groupNotes.get(g) || ''; f.parentNode.open = !!f.value; }));
+    slots.forEach(s => $('slot-' + s.id)?._paint());
+    save();
+    updateOverview();
   }
-
+  var searchIndex = slots.map(s => [s.name,s.scene,s.constraints,s.question,s.group,s.id,
+    ...s.candidates.flatMap(c => [c.id,c.label,c.content,c.source])].join(' ').toLowerCase());
   function updateOverview() {
-    var c = 0, m = 0;
-    slots.forEach(function (s) {
-      var stt = statusOf(s);
-      if (stt === 'chosen') c++;
-      else if (stt === 'more') m++;
-    });
-    var done = c + m, n = slots.length || 1, pending = slots.length - done;
-    $('sidePct').textContent = done + ' / ' + slots.length;
-    $('spC').textContent = c;
-    $('spM').textContent = m;
-    $('barC').style.width = (c / n * 100) + '%';
-    $('barM').style.width = (m / n * 100) + '%';
-    $('exportBadge').textContent = done + '/' + slots.length;
+    var feedback = buildResult();
+    var count = feedback.decisions.length;
+    var notes = feedback.groupNotes.length + Number(!!overall.trim());
+    $('exportBadge').textContent = count + notes;
+    $('cntFocus').textContent = focusIds.size;
     $('cntAll').textContent = slots.length;
-    $('cntPending').textContent = pending;
-    $('cntChosen').textContent = c;
-    $('cntMore').textContent = m;
-
-    var navBtns = sideNav.querySelectorAll('.nav-item');
-    navBtns.forEach(function (btn, i) {
-      var s = slots[i];
+    $('cntFeedback').textContent = count + notes;
+    $('cntFocus').parentNode.hidden = focusIds.size === slots.length;
+    $('overallBtn').textContent = overall.trim() ? '已写整体意见' : '整体意见';
+    $('filterSeg').querySelectorAll('button').forEach(b => {
+      b.classList.toggle('on', b.dataset.f === filter);
+      b.setAttribute('aria-pressed',String(b.dataset.f === filter));
+    });
+    visible = [];
+    slots.forEach(function (s,i) {
       var status = statusOf(s);
-      btn.classList.toggle('chosen', status === 'chosen');
-      btn.classList.toggle('more', status === 'more');
-      btn.classList.toggle('active', i === current);
-      btn.querySelector('.st').innerHTML = icon(status === 'chosen' ? 'check-circle' : status === 'more' ? 'undo' : 'circle-dashed');
-      var show = matchFilter(status) && matchQuery(s);
-      btn.classList.toggle('hidden', !show);
-      var card = $('slot-' + s.id);
-      if (card) card.classList.toggle('hidden', !show);
+      var show = (filter === 'all' || (filter === 'sample' ? focusIds.has(s.id) : !!status)) &&
+        (!query || searchIndex[i].includes(query));
+      var btn = navButtons[i], card = $('slot-' + s.id);
+      if (status !== btn.dataset.status) {
+        btn.dataset.status = status;
+        btn.classList.toggle('chosen',status === 'chosen');
+        btn.classList.toggle('more',status === 'more' || status === 'issue');
+        btn.firstChild.innerHTML = icon(({chosen:'check-circle',more:'undo',issue:'alert',note:'pen'})[status] || 'circle-dashed');
+      }
+      btn.classList.toggle('hidden',!show);
+      if (show) {
+        visible.push(i);
+        if (!card) { card = renderSlot(s,i); mounts[i].after(card); }
+      } else if (card && !card.classList.contains('hidden')) {
+        card.querySelectorAll('audio,video').forEach(m => m.pause());
+      }
+      if (card) card.classList.toggle('hidden',!show);
     });
-
-    stream.querySelectorAll('.group-divider').forEach(function (gd) {
-      var g = gd.dataset.group;
-      var anyVis = Array.prototype.some.call(stream.querySelectorAll('section.slot:not(.hidden)'), function (el2) { return el2.dataset.group === g; });
-      gd.style.display = anyVis ? '' : 'none';
+    headings.forEach(function (h,k) {
+      if (!h.gd) return;
+      var end = headings[k+1]?.start ?? slots.length;
+      var visibleGroup = visible.some(i => i >= h.start && i < end);
+      h.label.hidden = !visibleGroup;
+      h.gd.hidden = !visibleGroup && !(filter === 'feedback' && groupNotes.get(slots[h.start].group)?.trim());
     });
+    if (!visible.includes(current)) current = visible[0] ?? -1;
+    navButtons.forEach((btn,i) => btn.classList.toggle('active',i === current));
+    $('empty').hidden = !!visible.length || (filter === 'feedback' && !!notes);
+    $('empty').textContent = query ? '没有匹配的内容' : '还没有反馈。选一个候选，或写一句意见。';
+    $('showAll').hidden = filter === 'all' && !query;
+    $('showAll').textContent = '查看全部 ' + slots.length + ' 项';
+    $('hint').textContent = filter === 'feedback' && overall.trim() ? '整体意见 · ' + overall :
+      M.action === 'flag' ? '点一下标出问题，再点取消。只需指出几处，我会检查同类项。' : '挑几项就可以交回，其余由 AI 参考你的选择补全。';
   }
-
-  function matchFilter(status) {
-    if (filter === 'all') return true;
-    if (filter === 'pending') return !status;
-    return status === filter;
+  function browse(value) {
+    filter = value;
+    searchInput.value = query = '';
+    searchBox.classList.remove('has-val');
+    updateOverview();
+    canvas.scrollTop = 0;
+    if (compact.matches) window.scrollTo(0,0);
   }
-
-  $('filterSeg').querySelectorAll('button').forEach(function (b) {
-    b.onclick = function () {
-      filter = b.dataset.f;
-      $('filterSeg').querySelectorAll('button').forEach(function (x2) { x2.classList.toggle('on', x2 === b); });
-      updateOverview();
-    };
-  });
+  $('showAll').onclick = () => browse('all');
+  $('filterSeg').querySelectorAll('button').forEach(b => { b.onclick = () => browse(b.dataset.f); });
+  function navigate(i,dir) {
+    var at = visible.indexOf(i) + dir;
+    if (at >= 0 && at < visible.length) go(visible[at]);
+    else if (dir > 0) toast('已到最后一项，随时可以交回反馈');
+  }
 
   /* ---------- current slot tracking ---------- */
   var scrollLock = 0, trackRaf = 0;
@@ -2609,7 +2808,8 @@ try {
     if (prev !== i && slots[prev]) $('slot-' + slots[prev].id).classList.remove('current');
     var target = $('slot-' + slots[i].id);
     if (target) target.classList.add('current');
-    updateOverview();
+    if (navButtons[prev]) navButtons[prev].classList.remove('active');
+    navButtons[i].classList.add('active');
     if (scroll !== false && target && !target.classList.contains('hidden')) {
       scrollLock++;
       var release = function () { scrollLock = Math.max(0, scrollLock - 1); trackCurrent(); };
@@ -2618,12 +2818,15 @@ try {
     }
   }
   function go(i) { setCurrent(i, true); }
+  window.addEventListener('scroll', () => {
+    if (compact.matches && !trackRaf) trackRaf = requestAnimationFrame(() => { trackRaf = 0; trackCurrent(); });
+  },{passive:true});
 
   function trackCurrent() {
     if (scrollLock || !slots.length) return;
     var cRect = canvas.getBoundingClientRect();
-    var line = cRect.top + 32, pick = -1, inside = -1;
-    for (var k = 0; k < slots.length; k++) {
+    var line = (compact.matches ? topbar.getBoundingClientRect().bottom : cRect.top) + 32, pick = -1, inside = -1;
+    for (var k of visible) {
       var card = $('slot-' + slots[k].id);
       if (!card || card.classList.contains('hidden')) continue;
       var r = card.getBoundingClientRect();
@@ -2686,7 +2889,18 @@ try {
       var pk = withIcon(el('button', 'lb-btn' + (on ? ' pick-on' : '')), 'check', on ? '已选' : '选这个');
       pk.type = 'button';
       pk.onclick = function () { toggleChoose(lbSlot, c.id); renderImageLb(); };
-      acts.appendChild(pk);
+      var issue = detail(lbSlot,c.id).issue;
+      var mark = el('button','lb-btn' + (issue ? ' marked' : ''),issue ? '已标问题' : '有问题');
+      mark.type = 'button';
+      mark.onclick = function () { flagCandidate(lbSlot,c.id); renderImageLb(); };
+      var memo = el('button','lb-btn','写批注');
+      memo.type = 'button';
+      memo.onclick = function () {
+        var input = $('slot-' + lbSlot.id).querySelectorAll('.candidate-note')[lbImgs[lbIdx]];
+        lbDlg.close(); input.parentNode.open = true; input.focus();
+      };
+      if ((lbSlot.action || M.action) !== 'flag') acts.append(pk);
+      acts.append(mark,memo);
     }
     var cl = withIcon(el('button', 'lb-btn'), 'x', '关闭');
     cl.type = 'button';
@@ -2699,6 +2913,7 @@ try {
     if (lbMode === 'side') {
       strip.style.display = 'none';
       var wrap = el('div', 'lb-compare');
+      var paneUpdates = [];
       var leftI = lbIdx, rightI = (lbIdx + 1) % lbImgs.length;
       [leftI, rightI].forEach(function (initK) {
         var curK = initK;
@@ -2712,18 +2927,18 @@ try {
         });
         var pickB = el('button', 'lb-btn'); pickB.type = 'button';
         var imgWrap = el('div', 'lb-pane-img ' + lbBg);
-        var im = el('img');
-        imgWrap.appendChild(im);
 
         function syncPane() {
           var cc = lbSlot.candidates[lbImgs[curK]];
-          im.src = cc.src; im.alt = cc.label || '';
-          var isOn = chosenList(lbSlot).indexOf(cc.id) >= 0;
+          imgWrap.replaceChildren(previewImage(cc));
+          var marking = (lbSlot.action || M.action) === 'flag';
+          var isOn = marking ? detail(lbSlot,cc.id).issue : chosenList(lbSlot).includes(cc.id);
           pickB.className = 'lb-btn' + (isOn ? ' pick-on' : '');
-          pickB.innerHTML = ''; withIcon(pickB, 'check', isOn ? '已选' : '选这个');
+          pickB.innerHTML = ''; withIcon(pickB, 'check', marking ? (isOn ? '已标问题' : '标问题') : (isOn ? '已选' : '选这个'));
         }
         sel.onchange = function () { curK = +sel.value; syncPane(); };
-        pickB.onclick = function () { toggleChoose(lbSlot, lbSlot.candidates[lbImgs[curK]].id); syncPane(); };
+        paneUpdates.push(syncPane);
+        pickB.onclick = function () { toggleChoose(lbSlot, lbSlot.candidates[lbImgs[curK]].id); paneUpdates.forEach(fn => fn()); };
         syncPane();
         ph.appendChild(sel); ph.appendChild(pickB);
         pane.appendChild(ph); pane.appendChild(imgWrap);
@@ -2746,15 +2961,15 @@ try {
         return s2;
       }
       var cBox = el('div', 'curtain-box ' + lbBg);
-      var layerR = el('div', 'curtain-layer'); var imgR = el('img'); layerR.appendChild(imgR);
-      var layerL = el('div', 'curtain-layer curtain-top'); var imgL = el('img'); layerL.appendChild(imgL);
+      var layerR = el('div', 'curtain-layer');
+      var layerL = el('div', 'curtain-layer curtain-top');
       var line = el('div', 'curtain-line');
       var knob = el('div', 'curtain-knob'); knob.innerHTML = icon('sliders');
       cBox.appendChild(layerR); cBox.appendChild(layerL); cBox.appendChild(line); cBox.appendChild(knob);
 
       function syncCurtainImgs() {
-        imgL.src = lbSlot.candidates[lbImgs[kL]].src;
-        imgR.src = lbSlot.candidates[lbImgs[kR]].src;
+        layerL.replaceChildren(previewImage(lbSlot.candidates[lbImgs[kL]]));
+        layerR.replaceChildren(previewImage(lbSlot.candidates[lbImgs[kR]]));
       }
       function setPos(pct) {
         var p = Math.max(2, Math.min(98, pct));
@@ -2785,15 +3000,13 @@ try {
       var next = el('button', 'lb-nav next'); next.type = 'button'; next.innerHTML = icon('chevron-right'); next.disabled = lbIdx === lbImgs.length - 1;
       next.onclick = function () { if (lbIdx < lbImgs.length - 1) { lbIdx++; renderImageLb(); } };
       var cv = el('div', 'lb-canvas ' + lbBg + (lbZoom ? ' zoom-100' : ''));
-      var im2 = el('img'); im2.src = c.src; im2.alt = c.label || '';
-      cv.appendChild(im2);
+      cv.appendChild(previewImage(c));
       stage.appendChild(prev); stage.appendChild(cv); stage.appendChild(next);
 
       strip.style.display = lbImgs.length > 1 ? '' : 'none';
       lbImgs.forEach(function (ci, k) {
         var b = el('button', k === lbIdx ? 'on' : ''); b.type = 'button';
-        var im3 = el('img'); im3.src = lbSlot.candidates[ci].src; im3.alt = '';
-        b.appendChild(im3);
+        b.appendChild(previewImage(lbSlot.candidates[ci]));
         b.onclick = function () { lbIdx = k; renderImageLb(); };
         strip.appendChild(b);
       });
@@ -2836,68 +3049,89 @@ try {
   }
 
   /* ---------- export & import ---------- */
-  function buildResult() {
-    return {
-      id: M.id,
-      round: M.round || 1,
-      decisions: slots.map(function (s) {
-        var x = state[s.id] || {};
-        var chosenVal = isMulti(s) ? (Array.isArray(x.chosen) ? x.chosen : []) : (x.chosen || null);
-        return { id: s.id, chosen: chosenVal, more: !!x.more, note: x.note || '' };
-      })
-    };
-  }
-
   var exportDlg = $('exportDlg');
   $('btnExport').onclick = function () {
-    var c = 0, m = 0;
-    slots.forEach(function (s) { var stt = statusOf(s); if (stt === 'chosen') c++; else if (stt === 'more') m++; });
-    var p = slots.length - c - m;
-    $('exC').textContent = c; $('exM').textContent = m; $('exP').textContent = p;
-    var warn = $('exportWarn');
-    if (p > 0) {
-      warn.classList.remove('hidden');
-      $('exportWarnText').textContent = '还有 ' + p + ' 个接入点未处理，导出后 AI 不会接入也不会为它们补候选。';
-    } else warn.classList.add('hidden');
-    $('exportOut').value = JSON.stringify(buildResult(), null, 2);
+    var data = buildResult();
+    var recap = $('recap');
+    recap.replaceChildren();
+    function line(title, msg) {
+      var p = el('p');
+      p.append(el('strong',null,title),el('span',null,msg));
+      recap.appendChild(p);
+    }
+    if (data.overall.trim()) line('整体意见',data.overall);
+    data.groupNotes.forEach(n => line(n.group,n.note));
+    data.decisions.forEach(d => {
+      var s = byId.get(d.id);
+      var label = id => s.candidates.find(c => c.id === id).label || id;
+      var picked = chosenList(s);
+      var parts = [];
+      if (d.issue) parts.push('有问题');
+      if (d.more) parts.push('打回重做');
+      if (picked.length) {
+        parts.push((d.issue ? '问题位置 · ' : '选中 · ') + picked.map(label).join('、'));
+        if (isMulti(s) && picked.length < s.min) parts.push('还未满 ' + s.min + ' 项，仅作部分反馈');
+      }
+      if (d.note.trim()) parts.push(d.note);
+      for (var n of d.candidateNotes || []) parts.push(label(n.id) + (n.issue ? ' · 有问题' : '') + (n.note ? ' · ' + n.note : ''));
+      line(s.name, parts.join('\n'));
+    });
+    if (!recap.children.length) { toast('先选一个候选，或写一句意见'); return; }
+    $('exportOut').value = JSON.stringify(data, null, 2);
+    $('payload').open = false;
     exportDlg.showModal();
   };
-
-  $('btnDoCopy').onclick = function () {
-    copyText($('exportOut').value, '已复制 result.json');
-    exportDlg.close();
+  $('quickCopy').onclick = async function () {
+    var data = buildResult();
+    if (!data.decisions.length && !data.overall.trim() && !data.groupNotes.length) {
+      toast('先选一个候选，或写一句意见'); return;
+    }
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(data));
+      toast('已复制，粘贴到对话即可');
+    } catch (e) { $('btnExport').click(); }
+  };
+  $('btnDoCopy').onclick = async function () {
+    try {
+      await navigator.clipboard.writeText($('exportOut').value);
+      exportDlg.close();
+      toast('已复制，粘贴到对话即可');
+    } catch (e) {
+      $('payload').open = true;
+      $('exportOut').select();
+      if (document.execCommand('copy')) { exportDlg.close(); toast('已复制反馈'); }
+      else $('payload').querySelector('summary').textContent = '请手动复制下方选中的 JSON';
+    }
   };
   $('btnDoDownload').onclick = function () {
     var blob = new Blob([$('exportOut').value], { type: 'application/json' });
     var a = el('a'); a.href = URL.createObjectURL(blob); a.download = 'result.json';
     document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast('已下载 result.json');
     exportDlg.close();
   };
 
   $('btnImport').onclick = function () { $('importFile').click(); };
-  $('importFile').onchange = function (ev) {
+  $('importFile').onchange = async function (ev) {
     var file = ev.target.files && ev.target.files[0];
     if (!file) return;
+    var existing = buildResult();
+    if ((existing.decisions.length || existing.groupNotes.length || existing.overall.trim()) &&
+        !await askConfirm({title:'恢复这份反馈？',text:'会替换当前页面上的反馈。恢复后可以撤销。',ok:'恢复'})) {
+      $('importFile').value = ''; return;
+    }
     var reader = new FileReader();
+    reader.onerror = function () { toast('读取失败，请重新选择文件'); $('importFile').value = ''; };
     reader.onload = function () {
       try {
         var data = JSON.parse(String(reader.result || '{}'));
-        if (!Array.isArray(data.decisions)) throw new Error('invalid');
-        data.decisions.forEach(function (d) {
-          state[d.id] = { chosen: d.chosen, more: !!d.more, note: d.note || '' };
-        });
-        save();
-        slots.forEach(function (s) {
-          var card = $('slot-' + s.id);
-          if (card) {
-            var ta = card.querySelector('textarea');
-            if (ta) ta.value = (state[s.id] && state[s.id].note) || '';
-            card._paint();
-          }
-        });
-        toast('已恢复选择进度');
-      } catch (e) { toast('无法解析该 JSON 文件'); }
+        var replacement = validate(data);
+        remember();
+        restore(replacement);
+        refreshAll();
+        toast('已恢复反馈，可撤销');
+      } catch (e) { toast(e instanceof SyntaxError ? '无法解析该 JSON 文件' : e.message); }
       $('importFile').value = '';
     };
     reader.readAsText(file);
@@ -2918,6 +3152,18 @@ try {
 
   /* ---------- keyboard shortcuts ---------- */
   document.addEventListener('keydown', function (ev) {
+    if (ev.isComposing || ev.defaultPrevented) return;
+    if (ev.target.closest('input,textarea,select,[contenteditable]')) {
+      if (ev.key === 'Escape') ev.target.blur();
+      return;
+    }
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z' && !ev.shiftKey) {
+      if (!document.querySelector('dialog[open]') || (lbDlg.open && lbSlot)) {
+        ev.preventDefault(); undo(); if (lbDlg.open) renderImageLb();
+      }
+      return;
+    }
+    if (ev.target.closest('button,a,summary') && ['Enter',' '].includes(ev.key)) return;
     if (lbDlg.open && lbSlot && lbMode === 'single') {
       if (ev.key === 'ArrowLeft' && lbIdx > 0) { ev.preventDefault(); lbIdx--; renderImageLb(); }
       else if (ev.key === 'ArrowRight' && lbIdx < lbImgs.length - 1) { ev.preventDefault(); lbIdx++; renderImageLb(); }
@@ -2925,16 +3171,17 @@ try {
       return;
     }
     if (document.querySelector('dialog[open]')) return;
-    var tag = (ev.target.tagName || '').toLowerCase();
-    if (tag === 'textarea' || tag === 'input') { if (ev.key === 'Escape') ev.target.blur(); return; }
+
+
     if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
-    if (ev.key === '/') { ev.preventDefault(); searchInput.focus(); return; }
+    if (ev.key === 'Escape') $('shell').classList.remove('drawer');
+    if (ev.key === '/') { ev.preventDefault(); if (!searchInput.offsetWidth) $('shell').classList.add('collapsed'); searchInput.focus(); return; }
     var s = slots[current]; if (!s) return;
-    if (ev.key === 'j' || ev.key === 'J' || ev.key === 'ArrowDown') { ev.preventDefault(); go(current + 1); }
-    else if (ev.key === 'k' || ev.key === 'K' || ev.key === 'ArrowUp') { ev.preventDefault(); go(current - 1); }
+    if (ev.key === 'j' || ev.key === 'J' || ev.key === 'ArrowDown') { ev.preventDefault(); navigate(current,1); }
+    else if (ev.key === 'k' || ev.key === 'K' || ev.key === 'ArrowUp') { ev.preventDefault(); navigate(current,-1); }
     else if (ev.key >= '1' && ev.key <= '9') { var c = (s.candidates || [])[+ev.key - 1]; if (c) toggleChoose(s, c.id); }
     else if (ev.key === 'x' || ev.key === 'X') { var rb = $('slot-' + s.id).querySelector('.btn.reject'); if (rb) rb.click(); }
-    else if (ev.key === 'n' || ev.key === 'N') { ev.preventDefault(); var ta = $('slot-' + s.id).querySelector('textarea'); if (ta) ta.focus(); }
+    else if (ev.key === 'n' || ev.key === 'N') { ev.preventDefault(); var ta = $('slot-' + s.id).querySelector('.slot-note'); if (ta) { ta.parentNode.open = true; ta.focus(); } }
     else if (ev.key === 'Enter') {
       var imgs = imageIdx(s); if (!imgs.length) return;
       var picked = chosenList(s);

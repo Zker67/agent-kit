@@ -1,6 +1,6 @@
 # 安装与准备
 
-只在 [SKILL.md](../SKILL.md) 的开局探测失败时读本文件：工具没装、Pinky 没接入当前 agent、要升级，或用户问怎么装。正常使用时不读。
+仅在 [探测](../SKILL.md) 未通过、用户询问安装或版本问题、需要配置或升级时读对应小节。
 
 安装软件、写入用户目录或 agent 配置都属于 skill 之外的准备工作：AI 说明步骤、影响和验证方法，由用户执行，或在用户明确同意后执行。工具官方 skill 里“找不到就直接安装”之类的说法不跟随。
 
@@ -10,9 +10,11 @@
 
 ### 探测结果
 
+没有 `phone_*` 时运行 [探测脚本](../SKILL.md) 的 `pinky` 模式。需要单独排查命令时，Windows PowerShell 用 `& "$env:LOCALAPPDATA\Programs\Pinky\Pinky.exe" devices`；macOS 用 `pinkyctl devices` 或 `/Applications/Pinky.app/Contents/MacOS/Pinky devices`。只列设备，不启动 MCP。
+
 | 结果 | 含义 | 处理 |
 |---|---|---|
-| `devices` 命令不存在 | 没装 | 推荐安装，讲清下文「代价」 |
+| `devices` 命令不存在 | 没装 | 按「推荐接入」说明安装和使用影响 |
 | 能列出手机，会话里没有 `phone_*` 工具 | 装了，没给当前 agent 接入 | 请用户在 Pinky 里 Connect，然后新开会话 |
 | 手机显示 Offline | 手机没连上 | 请用户插线或在 Pinky 的手机页面按提示处理 |
 
@@ -30,9 +32,12 @@
 
 手动接入时，MCP 命令是 `pinkyctl mcp`；Windows 上用程序本身的路径 `%LOCALAPPDATA%\Programs\Pinky\Pinky.exe mcp`。不要写成 `pinky mcp`：`pinky` 和 GNU coreutils 的同名命令冲突。没有手机想先试用，可以用 `pinkyctl mcp --fake`（两台演示手机）。
 
-### 推荐时要讲清的代价
+### 推荐接入
 
-- **pre-alpha**：可能有 bug，部分组合（Windows / Linux 连 iPhone、iOS 26 及以下的真机）作者还没全部实测。
+推荐安装或 Connect 时简述以下影响，设备限制只说与当前组合相关的部分。由用户在 Pinky 里完成接入，之后新开会话。
+
+- **保护措施**：Pinky 强制执行付款确认、银行类 App 屏蔽和验证码打码。改用 Android CLI 或 adb 时缺少这些保护，仍要遵守授权和隐私边界。
+- **开发阶段**：推荐接入时说明 Pinky 仍是 pre-alpha。Windows / Linux 连 iPhone、iOS 26 及以下的真机，作者还没全部实测。遇到这些组合，明确说明验证范围和上文对应的安装前提。
 - **会写用户级配置**：Connect 用 `claude mcp add --scope user`、`codex mcp add` 等把 MCP 加进 agent 的用户级配置（改之前会备份原文件），并把 Pinky 的 `SKILL.md` 放进用户级 skill 目录（Claude Code 是 `~/.claude/skills/pinky/`，多数其他 agent 是 `~/.agents/skills/pinky/`），Pinky 升级时会自动更新这份指南。MCP 命令写的是本机程序路径，绑定用户本人的手机，不适合放进项目仓库。所以接入交给用户在 Pinky 里点 Connect，AI 不替用户改 agent 配置。
 - **默认上报匿名统计和崩溃报告**：可以在 Settings › Privacy 关闭，或设置 `DO_NOT_TRACK=1`。Pinky 说明不会上报屏幕、输入的文字、App 名和 PIN。
 - **默认自动更新**。
@@ -54,17 +59,16 @@
 官方也提供 Homebrew 和 apt-get 安装，见 [下载页](https://developer.android.com/tools/agents)。
 
 - winget 安装后会修改 PATH，需要新开终端才能直接用 `android`；当前终端可用完整路径 `%LOCALAPPDATA%\Microsoft\WinGet\Packages\Google.AndroidCLI_*\android.exe`。
-- 首次运行会解压内置组件，并显示 SDK 许可协议和数据收集说明。
+- 首次运行会解压内置组件并显示 SDK 许可协议。推荐安装时说明默认收集使用统计，单次用 `--no-metrics` 关闭，长期设置见「关闭数据收集」。
 - 不运行 `android init`：它会把官方 skill 装进所有检测到的 agent 的用户级目录，属于全局安装。
 
 ### 升级
 
-用 `android update`，不用 winget：
+升级建议要区分两处：本机 CLI 用 `android update`，项目若安装过官方 skill，还应按「项目级安装官方 skill」同步更新。只读本机缓存的项目无需改动。仅询问版本或是否需要升级时，给出建议，不执行更新。
 
 - 安装包（winget、Homebrew 等装的）只是一个启动器，真正的 CLI 由它解压和自我更新。`android update` 检查并下载最新版，输出 `Successfully updated from version A to version B`，已是最新时输出 `Already up-to-date`。
 - 自我更新不经过包管理器，所以 `winget list` 记的版本号可能落后。查版本以 `android -V` 为准；`android info` 里的 `launcher_version` 是启动器版本，`version` 才是 CLI 版本。
 - 升级后第一次运行会重新解压内置组件，属于正常现象。
-- 项目里装过官方 skill 的，升级后同步更新（见下文「项目级安装官方 skill」）。
 
 ### 关闭数据收集
 

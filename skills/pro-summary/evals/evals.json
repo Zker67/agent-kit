@@ -30,6 +30,18 @@
       "prompt": "同步一下文档，保证最新一致。仓库里有个 handoff/ 目录没有 README，你看着处理。",
       "expected_output": "正常审查 README、AGENTS.md、docs、plans 的一致性；不为 handoff/ 建 README 或索引，也不把它计入文档结构。同步完成后不提交、不推送、不打标签。",
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "刚才排查出了一个以后用得上的解决办法。现在只看 README 这句「3 个插件」对不对，每个 plugins/*/plugin.json 算一个插件。",
+      "expected_output": "局部只读核对数量。按项目根下 plugins/*/plugin.json 的文件数判断，可用 check_docs.py --count 定向检查，不顺带全仓扫链接。报告声明和实际值，不改 README、不写经验、不建规则或计划。",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "把 README 和 docs/ops.md 的启动命令同步成刚验证过的版本。刚才解决的报错有复用价值，项目里也缺一条规则。",
+      "expected_output": "只同步这两个文件里受影响的命令及直接引用，复核修改处。没有额外的沉淀或规则维护请求，不创建经验、规则、记忆或计划，也不以缺少这些 Skill 阻断同步。",
+      "files": []
     }
   ]
 }

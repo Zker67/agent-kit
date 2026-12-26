@@ -213,17 +213,17 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 | `pro-explain` | 基于源码证据，按调用链、数据流或错误链面向初学者做只读解释。 |
 | `pro-handoff` | 在项目根 `handoff/` 留下按角色分阶段的一次性交接件，让零上下文的下一个角色只看文件接着干。 |
 | `pro-idea` | 基于项目现状给出可分阶段落地的改进建议；先读候选清单和已放弃的想法，不重复提，用户选中的记进 `docs/backlog.md`，明确否决的记进已放弃清单。 |
-| [`pro-mobile`](./skills/pro-mobile/README.md) | agent 需要操作手机、模拟器或移动 App 时触发，按用途、手机平台和电脑系统选路：日常帮用户用手机（安卓或苹果）和开发调试 iOS 用 Pinky（唯一挂 MCP 的路线，确认与屏蔽由 Pinky 强制执行），开发调试 Android 用官方 Android CLI（本机安装，按 pro-mobile 的常用做法操作，官方 `android-cli` skill 按需查本机缓存的某一节），`adb` / `xcrun simctl` 兜底；没说安卓还是苹果时先问，动手前一步探测并报出路线和设备；USB 与无线调试的连接方法按需读取。 |
+| [`pro-mobile`](./skills/pro-mobile/README.md) | agent 需要操作手机、模拟器或移动 App 时触发，按用途、手机平台和电脑系统选路：日常帮用户用手机（安卓或苹果）和开发调试 iOS 用 Pinky（唯一挂 MCP 的路线，确认与屏蔽由 Pinky 强制执行），开发调试 Android 用官方 Android CLI（本机安装，按 pro-mobile 的常用做法操作，官方 `android-cli` skill 按需查本机缓存的某一节），`adb` / `xcrun simctl` 兜底；没说安卓还是苹果时先问，用平台脚本探测并报出路线和设备，仅查文档、本机构建和 Compose 预览无需在线设备；USB 与无线调试的连接方法按需读取。 |
 | `pro-newproj` | 新建项目或为刚创建的仓库补齐完整文档骨架。 |
 | `pro-notify` | 用户主动启用的飞书 / Lark、钉钉、企业微信群机器人纯文本通知，飞书 / Lark 应用机器人往指定群发纯文本，以及 ntfy（官方或自建）Markdown 强提醒；CLI / Python 复用本机凭据，支持默认渠道、多渠道、事件去重和限流。 |
-| `pro-pick` | 为需要人拍板的接入点（图、音、视频、布局、文案）陈列候选到离线交互 HTML，人勾选后返回 JSON 再接入。 |
+| `pro-pick` | 生成[离线选择页](./skills/pro-pick/SKILL.md)，先看代表项和 AI 建议，可只选几题或标问题。AI 根据反馈补全同类项，按授权继续做样板或接入。 |
 | `pro-plans` | 在项目根 `plans/` 下创建、拆分和维护计划文档。 |
-| `pro-readme` | 生成或重写面向人类读者的 README。 |
+| `pro-readme` | 局部修改 README 时保留现有风格，整篇生成或重写时按需读取家族模板。 |
 | `pro-research` | 外部调研与学习借鉴（开源仓库、官方文档、规范、社区经验与案例）；先查已有调研，再将对比或提炼结论、参考点与排除原因沉淀到 `references/`，以后接着用。 |
 | `pro-rule` | 将稳定偏好整理为 `.agents/rules/`。 |
 | [`pro-stack`](./skills/pro-stack/README.md) | 为桌面软件、移动应用、网站/Web 应用及其配套后端提供技术选型建议。 |
 | `pro-struct` | 目录结构整理、组件化和复用性治理。 |
-| `pro-summary` | README、面向 AI 的 AGENTS.md、docs 与 plans 的一致性审查。 |
+| `pro-summary` | 按范围核对 README、AGENTS.md、docs 与 plans，提供[链接与计数检查脚本](./skills/pro-summary/references/checks.md)。只要求审查时不改文件。 |
 
 ---
 
@@ -247,10 +247,12 @@ bash scripts/verify.sh
 
 覆盖敏感扫描、skill 与 environment 数量对账、README Skill 清单对账、Markdown 相对链接、`SKILL.md` frontmatter、`evals.json` 结构、`git diff --check`，以及三个设备类 skill（`pro-browser`、`pro-computer`、`pro-mobile`）共同边界句的一致性。敏感扫描的预期噪声登记在 `scripts/verify-allowlist.txt`，文案变动后用 `bash scripts/verify.sh --update-allowlist` 重新生成并人工复核。
 
-`pro-notify` 的离线脚本测试（不使用真实凭据或发送消息）也在 CI 中运行：
+通知、选择页生成与文档检查的离线测试也在 CI 中运行，不使用真实凭据或发送消息。
 
 ```bash
 python -B -m unittest discover -s skills/pro-notify/tests -v
+python -B -m unittest discover -s skills/pro-pick/tests -v
+python -B -m unittest discover -s skills/pro-summary/tests -v
 ```
 
 ---

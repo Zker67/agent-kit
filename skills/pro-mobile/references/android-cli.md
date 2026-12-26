@@ -1,6 +1,6 @@
 # Android CLI 用法
 
-开发调试 Android App 的首选路线。[SKILL.md](../SKILL.md) 的探测全部通过后读本文件；任何一项没通过，先按 [安装与准备](./install.md) 处理。
+开发调试 Android App 的首选路线。按 [SKILL.md](../SKILL.md) 选择探测范围。仅查文档、构建或预览用 `android-local`；后续需要装包或操作界面时再探测设备。若提示 `metrics=use-flag`，下文命令改为 `android --no-metrics <子命令>`。
 
 Android CLI（`android` 命令，[官方文档](https://developer.android.com/tools/agents/android-cli)）是 Google 面向 agent 提供的 Android 开发命令行工具。日常操作按本文件的做法来，点击和输入以本文件为准（官方 skill 只教 `adb shell input` 加坐标）；官方 `android-cli` skill 只在第 2 节列出的情况下按节查阅。基于 Windows 上的 1.1.17123800 核实（2026-12），`layout`、`screen capture` 在真机上实测过，其余命令核实了参数。
 
@@ -37,14 +37,14 @@ Android CLI（`android` 命令，[官方文档](https://developer.android.com/to
 | 查包体大小、权限、R8 优化 | `android analyze <apk\|aab\|aar> --analysis=basic,permissions,optimization`（可加 `--format=json`） |
 | 联动已打开的 Android Studio（查符号、依赖版本等） | `android studio check` 确认实例后，按需用 `analyze-file`、`find-declaration`、`find-usages`、`version-lookup` |
 
-官方 `android-cli` skill 在本机缓存 `~/.android/cli/skills/devtools/android-cli/SKILL.md`（Windows 为 `%USERPROFILE%\.android\cli\skills\devtools\android-cli\SKILL.md`），共 700 多行，其中 400 多行是 `android help` 的完整输出。只在下表的情况下读对应的一节：先 `grep -n '^#' <路径>` 拿到各节标题的行号，再只读那一段。
+官方 `android-cli` skill 在本机缓存 `~/.android/cli/skills/devtools/android-cli/SKILL.md`。按下表只读需要的一节。查标题行号时，Windows PowerShell 用 `Select-String -LiteralPath "$HOME/.android/cli/skills/devtools/android-cli/SKILL.md" -Pattern '^#'`，macOS 用 `grep -n '^#' ~/.android/cli/skills/devtools/android-cli/SKILL.md`。
 
 | 需要 | 读哪一节 |
 |---|---|
 | 看懂 `layout` 返回的字段（`off-screen`、`hidden`、`disabled` 等） | `### UI Dump` |
 | 用标注截图定位元素的细节 | `#### Annotated Screenshot` |
 | 跑 Journeys（用自然语言写成的用户流程测试） | `## Running journey tests` 到 `## Doc searching` 之前 |
-| 某个命令的参数 | 不读那 400 多行，直接 `android <command> -h` |
+| 某个命令的参数 | 直接 `android <command> -h` |
 | 点击、输入、安装 | 不读，以本文件为准 |
 
 官方还有一批按主题划分的 skill，存放在 `~/.android/cli/skills/` 下各自的分类子目录中（如 `profilers/android-profiler/`、`performance/anr-audit-and-fix/`、`build-system/agp/agp-9-upgrade/`、`jetpack-compose/adaptive/`）。任务正好对口时，用 `android skills find <关键词>` 查找，再到对应子目录按节读需要的部分。缓存文件不存在时按 [安装与准备](./install.md) 的「官方 skill 缓存」处理。

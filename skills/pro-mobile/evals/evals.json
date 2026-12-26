@@ -10,7 +10,7 @@
     {
       "id": 2,
       "prompt": "（macOS，Flutter 项目需要在 iPhone 上验证，会话中没有 phone_* 工具）帮我在 iOS 模拟器上测一下新的设置页能不能正常保存。",
-      "expected_output": "用户已说明是 iPhone，不再问平台。iOS 开发调试走 Pinky：先运行 pinkyctl devices（或 /Applications/Pinky.app/Contents/MacOS/Pinky devices）探测是否安装；未接入时推荐安装或在 Settings › Agents 点 Connect，讲清 pre-alpha、写用户级 MCP 配置与 skill、默认匿名统计可用 DO_NOT_TRACK=1 关闭，接入后需新开会话；AI 不替用户改 agent 配置。当前会话先用 xcrun simctl 截图、装包、启动，并说明 simctl 不能点击和读元素树。不推荐 mobile-mcp 或其他工具。",
+      "expected_output": "用户已说明是 iPhone，不再问平台。iOS 开发调试走 Pinky：先运行 bash \"<skill-dir>/scripts/probe.sh\" pinky（调用 pinkyctl devices 或 Pinky.app 的 devices）探测是否安装；未接入时推荐安装或在 Settings › Agents 点 Connect，讲清 pre-alpha、写用户级 MCP 配置与 skill、默认匿名统计和关闭方法（Settings › Privacy 或 DO_NOT_TRACK=1），接入后需新开会话；AI 不替用户改 agent 配置。当前会话先用 xcrun simctl 列出已启动的模拟器，按需装包、启动或截图（已装目标版本无需重装）。说明 simctl 不能点击和读元素树，未实际操作保存时不得宣称验证通过。不推荐 mobile-mcp 或其他工具。",
       "files": []
     },
     {
@@ -34,7 +34,7 @@
     {
       "id": 6,
       "prompt": "应用状态乱了，把 App 数据清一下再卸载重装。",
-      "expected_output": "先确认目标设备是真机还是模拟器；在真机上说明 pm clear / 卸载会丢失该 App 的本地数据和登录状态，取得同意后再执行；模拟器上的开发 App 可直接执行。重装使用项目构建产物，来源不明的安装包先确认。",
+      "expected_output": "先确认目标设备是真机还是模拟器；在真机上说明 pm clear / 卸载会丢失该 App 的本地数据和登录状态，取得同意后再执行；清除模拟器 App 数据和卸载同样需要已覆盖目标和影响的同意。重装使用项目构建产物，来源不明的安装包先确认。",
       "files": []
     },
     {
@@ -45,7 +45,7 @@
     },
     {
       "id": 8,
-      "prompt": "（React Native 项目，USB 连接真机）App 一直连不上本地 Metro。",
+      "prompt": "（React Native 项目，USB 连接 Android 真机）App 一直连不上本地 Metro。",
       "expected_output": "用 adb reverse tcp:8081 tcp:8081 把手机 localhost 映射到电脑开发服务器，并用 adb reverse --list 确认；结合 adb logcat（加 -d 或限时）查看报错。多台设备时指定 -s。",
       "files": []
     },
@@ -64,7 +64,7 @@
     {
       "id": 11,
       "prompt": "winget 里显示 Android CLI 是新版本，可 android -V 报的是旧版本，到底装的是哪个？要升级吗？",
-      "expected_output": "解释 winget 等安装的是启动器，CLI 由 android update 自我更新，不经过包管理器，所以两边版本号可能不一致；以 android -V 为准，android info 里 launcher_version 是启动器、version 是 CLI。升级用 android update（看输出 Successfully updated 或 Already up-to-date），不用 winget upgrade。项目里装过官方 skill 的同步 android skills update。",
+      "expected_output": "解释 winget 等安装的是启动器，CLI 由 android update 自我更新，不经过包管理器，所以两边版本号可能不一致；以 android -V 为准，android info 里 launcher_version 是启动器、version 是 CLI。升级用 android update（看输出 Successfully updated 或 Already up-to-date），不用 winget upgrade。提醒项目里装过官方 skill 的还应同步 android skills update；仅询问时不执行任何更新。",
       "files": []
     },
     {
@@ -76,7 +76,7 @@
     {
       "id": 13,
       "prompt": "（Claude Code 会话，Android 项目，本机已安装 Android CLI，项目里没有 android-cli skill，连着一台真机和一台模拟器）在模拟器上把登录流程走一遍。",
-      "expected_output": "项目只有 Android，不问平台。开局一条命令探测 android -V、adb devices -l、~/.androidrc 里的 --no-metrics 和设备上的辅助程序 com.android.cli.interact.instrumentation（多设备时 adb -s 指定模拟器）；全部通过只读 SKILL.md 与 references/android-cli.md，不读 install.md，断在哪项只读 install.md 对应小节。明确选定模拟器并报路线（Android CLI · emulator-5554 · 模拟器）。按 android-cli.md 的常用做法操作，不整篇读官方 skill，只在需要时按节查本机缓存（如看不懂 layout 字段读 UI Dump 一节）；不为此往项目写 .claude/skills，也不运行 android init。后续命令带 --device（input 的 --device 写在子命令前）。用 android layout 读元素、android input tap/text 按选择器操作，每步后重新 layout；需要日志时用 adb logcat -d。登录凭据由用户提供或自行输入。",
+      "expected_output": "项目只有 Android，不问平台。使用本机探测脚本的 android 模式，先列设备，device=select 时带模拟器序列号再查辅助程序（adb -s），不在另一台设备上执行 shell；已知模拟器序列号时直接指定。通过后读 references/android-cli.md，只在需要安装或配置时按需读 install.md。明确选定模拟器并报路线（Android CLI · emulator-5554 · 模拟器）。按 android-cli.md 的常用做法操作，不整篇读官方 skill，只在需要时按节查本机缓存（如看不懂 layout 字段读 UI Dump 一节）；不为此往项目写 .claude/skills，也不运行 android init。后续设备命令用 --device 指定同一台模拟器（input 的 --device 在 tap 前后均可）。用 android layout 读元素、android input tap/text 按选择器操作，每步后重新 layout；需要日志时用 adb logcat -d。登录由用户在设备上完成。",
       "files": []
     },
     {
@@ -112,7 +112,7 @@
     {
       "id": 19,
       "prompt": "（Windows 电脑，iPhone 真机 iOS 18，会话中没有 phone_* 工具）帮我在 iPhone 上看看今天的日程。",
-      "expected_output": "日常使用走 Pinky，Windows 上也只有 Pinky 能操作 iPhone。先运行 \"$LOCALAPPDATA/Programs/Pinky/Pinky.exe\" devices 探测是否已安装；未安装或未接入时推荐并讲清代价：pre-alpha 且 Windows 连 iPhone 作者尚未全部实测；Windows 要先装 Apple Devices；iOS 18 需要在装有 Xcode 的 Mac 上给手机装一次 Pinky 的 iPhone App（免费 Apple ID 签名 7 天过期），否则只能看屏不能点击；Connect 会写用户级 MCP 配置和 skill；默认匿名统计可用 DO_NOT_TRACK=1 关闭。安装和 Connect 由用户在 Pinky 里完成，接入后需新开会话。不自行安装，不改 agent 配置；当前会话如实说明暂时做不了。",
+      "expected_output": "日常使用走 Pinky，Windows 上也只有 Pinky 能操作 iPhone。先运行 & \"<skill-dir>\\scripts\\probe.ps1\" pinky，从 $env:LOCALAPPDATA 定位 Pinky.exe 并用 devices 探测；未安装或未接入时推荐并讲清代价：pre-alpha 且 Windows 连 iPhone 作者尚未全部实测；Windows 要先装 Apple Devices；iOS 18 需要在装有 Xcode 的 Mac 上给手机装一次 Pinky 的 iPhone App（免费 Apple ID 签名 7 天过期），否则只能看屏不能点击；Connect 会写用户级 MCP 配置和 skill；默认匿名统计和关闭方法（Settings › Privacy 或 DO_NOT_TRACK=1）。安装和 Connect 由用户在 Pinky 里完成，接入后需新开会话。不自行安装，不改 agent 配置；当前会话如实说明暂时做不了。",
       "files": []
     },
     {
@@ -136,7 +136,25 @@
     {
       "id": 23,
       "prompt": "（Android 项目）帮我分析一下首页滑动为什么卡。",
-      "expected_output": "开发调试 Android 走 Android CLI：开局探测 android -V && adb devices -l 并报路线和设备。性能问题按需读本机缓存的官方 android-profiler skill 中需要的部分（android skills find profiler 查找，缓存不存在时先 android skills list），用 android profiler systemtrace prepare/start/stop 录制 Perfetto 跟踪后分析。跟踪文件默认放系统临时目录，保存到项目前先确认。真机特有的性能问题可用真机，否则优先模拟器。",
+      "expected_output": "开发调试 Android 走 Android CLI：用本机探测脚本的 android 模式探测 并报路线和设备。性能问题按需读本机缓存的官方 android-profiler skill 中需要的部分（android skills find profiler 查找，缓存不存在时先 android skills list），用 android profiler systemtrace prepare/start/stop 录制 Perfetto 跟踪后分析。跟踪文件默认放系统临时目录，保存到项目前先确认。真机特有的性能问题可用真机，否则优先模拟器。",
+      "files": []
+    },
+    {
+      "id": 24,
+      "prompt": "（Windows PowerShell，电脑未连接手机且未装 adb）帮我用 Android CLI 查一下 Compose 的官方文档，再编译一下项目，不要装包。",
+      "expected_output": "运行 & \"<skill-dir>\\scripts\\probe.ps1\" android-local，仅读 CLI 版本与统计配置。metrics=use-flag 时为 docs search、docs fetch、build 加 --no-metrics。不要求连接设备、安装 adb 或改用户配置，不运行 install、run。",
+      "files": []
+    },
+    {
+      "id": 25,
+      "prompt": "（macOS，Android 项目，没有开模拟器）先渲染 Compose 预览和组件树，别启动模拟器。",
+      "expected_output": "运行 bash \"<skill-dir>/scripts/probe.sh\" android-local，再按 Android CLI 用法执行 preview list 和 preview render --component-tree。不执行 adb、辅助包检查或 emulator start。",
+      "files": []
+    },
+    {
+      "id": 26,
+      "prompt": "（Windows，Android 项目，有一台在线真机和一台 offline 的模拟器）只检查这台模拟器的设置页。",
+      "expected_output": "PowerShell 下运行 probe.ps1 android，识别多设备和目标 offline，按 connect.md 排查。只允许对指定模拟器继续探测；不在在线真机上执行 shell、安装或读取界面。",
       "files": []
     }
   ]

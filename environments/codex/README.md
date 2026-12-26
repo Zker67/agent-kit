@@ -65,7 +65,7 @@ Codex 专用 skill 配置参考见 [`skills/README.md`](./skills/README.md)；�
 - 文档检索使用 Context7。
 - 语义代码搜索使用 `mcp__fast_context__fast_context_search`。
 - 联网检索优先使用当前会话的原生工具，按需用 [Smart Search](https://github.com/konbakuyomu/smartsearch) 补充或兜底。
-- 本地网页验证使用 Codex 内置 Browser；依赖用户已有 Chrome 登录态时使用 Chrome 扩展连接的浏览器。
+- 本地网页验证与登录后查看按 [pro-browser](../../skills/pro-browser/SKILL.md) 选路，默认用 Ego。用户明确指定时才用 Codex 内置 Browser 或通过 Chrome 扩展连接的浏览器。
 - 独立 TOML 定义的 subagent 角色。
 
 公开配置不包含 server URL、token、个人 provider 或本机路径。把这些内容留在自己的 `config.toml`、环境变量或密钥管理方案中。

@@ -12,7 +12,7 @@ The examples in this file use a fictional **acme-suite** family for illustration
 
 **Use whatever text-to-image tool you have access to** — Midjourney, DALL·E 3, Stable Diffusion / SDXL / FLUX, ComfyUI workflows, Leonardo, Ideogram, or a local CLI wrapper. The prompt template below is generic enough that all major models render it acceptably.
 
-The CLI snippet under "Example invocation" is just one way to do it — **the command is illustrative, not prescribed**. Substitute your tool's invocation freely; what matters is the prompt body and the output specs (1536×1024, webp, ~1.5–2 MB).
+The CLI snippet under "Example invocation" is just one way to do it — **the command is illustrative, not prescribed**. Substitute your tool's invocation freely; what matters is the prompt body and the output specs (1536×1024, WebP, aim for under 500 KiB).
 
 ### Example invocation (substitute your tool)
 
@@ -30,7 +30,7 @@ Notes:
 
 - **Always create `assets/` first** — most CLI tools won't create the parent dir.
 - **`1536×1024` is the standard hero size** (3:2 aspect). Don't use 1024×1024 or 1792×1024.
-- **`webp` format with ~80% quality** keeps the file at ~1.5–2 MB, fast to clone and renders well on GitHub. If your tool only outputs PNG / JPG, convert via `cwebp -q 80` or any image converter.
+- **WebP**. Start near 80% quality and check readability and file size against the [quality checklist](../references/quality-checklist.md). If your tool only outputs PNG / JPG, convert via `cwebp -q 80` or any image converter.
 - **Verify the output before using it** — open the file and confirm no text artifacts, correct aspect, correct palette.
 - If your tool fails or is unavailable, **skip the hero** and tell the user. Don't substitute a different aesthetic just to fill the slot.
 

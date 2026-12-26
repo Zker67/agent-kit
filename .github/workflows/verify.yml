@@ -17,3 +17,7 @@ jobs:
         run: bash scripts/verify.sh
       - name: Test pro-notify without network
         run: python3 -B -m unittest discover -s skills/pro-notify/tests -v
+      - name: Test offline gallery and document checks
+        run: |
+          python3 -B -m unittest discover -s skills/pro-pick/tests -v
+          python3 -B -m unittest discover -s skills/pro-summary/tests -v

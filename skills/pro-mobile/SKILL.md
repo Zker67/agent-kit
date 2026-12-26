@@ -1,6 +1,6 @@
 ---
 name: pro-mobile
-description: 📱 手机使用。agent 需要操作手机、模拟器或移动 App 时触发（无论用户是否提到手机）：运行调试 App、点击输入、截图、读界面、看日志崩溃、替用户在真机上查信息或发消息等。按用途与平台选路（日常用手机和 iOS 用 Pinky，Android 开发用 Android CLI，adb / simctl 兜底）并守住安全边界。仅做网页响应式预览时不触发。
+description: 📱 操作手机、模拟器或调试移动 App，含 Android CLI 构建、Compose 预览和文档查询。日常代办和 iOS 开发用 Pinky，Android 开发用 Android CLI。仅检查网页窄屏布局时不触发。
 ---
 
 # Pro Mobile
@@ -23,22 +23,23 @@ description: 📱 手机使用。agent 需要操作手机、模拟器或移动 A
 
 1. **定用途**：在用户自己的手机上替用户做事（看消息、查订单、发消息、下单）是日常使用；运行、测试、排查正在开发的 App 是开发调试。
 2. **定平台**：用户说了就照办；项目只有一个平台（只有 `AndroidManifest.xml` / `build.gradle` 是安卓，只有 `*.xcodeproj` / `*.xcworkspace` 是苹果）就按项目定。其余情况（只说了“手机”、Flutter / React Native 等跨平台项目、日常使用没提机型）先问一句“安卓还是苹果”，不猜。
-3. **探测一步**，同时确认工具可用和设备在线：
+3. **按任务探测**。脚本位于本 skill 的安装目录，Windows PowerShell 用 [`& "<skill-dir>\scripts\probe.ps1" android`](./scripts/probe.ps1)，macOS 用 [`bash "<skill-dir>/scripts/probe.sh" android`](./scripts/probe.sh)。按下表替换最后的参数。
 
-   | 路线 | 探测 | 通过后读 | 失败时读 |
-   |---|---|---|---|
-   | Pinky | 会话里有 `phone_*` 工具即通过；没有时运行 `devices` 命令看是否装了、手机是否在线：Windows `"$LOCALAPPDATA/Programs/Pinky/Pinky.exe" devices`，macOS `pinkyctl devices` 或 `/Applications/Pinky.app/Contents/MacOS/Pinky devices`（不要用 `pinky`，会撞上 coreutils 的同名命令） | [Pinky 用法](./references/pinky.md) | [安装与准备](./references/install.md) 的 Pinky 一节 |
-   | Android CLI | 一条命令查四项：`android -V && adb devices -l && grep -x -- --no-metrics ~/.androidrc && adb shell pm path com.android.cli.interact.instrumentation`（多台设备时 `adb -s <序列号> shell ...`） | [Android CLI 用法](./references/android-cli.md) | 按断在哪一项读 [安装与准备](./references/install.md) 的对应小节：`android` 不存在 →「安装」；`.androidrc` 没有 `--no-metrics` →「关闭数据收集」；最后一步没有输出（设备上没有辅助程序）→「第一次在设备上使用」；最后一步报 `no devices` 或 `unauthorized` 是设备没连好，读 [连接设备](./references/connect.md) |
-   | adb / simctl | `adb devices -l`；iOS 模拟器 `xcrun simctl list devices booted` | [命令路线](./references/adb.md) | [安装与准备](./references/install.md) 的「其他前置工具」 |
+   | 场景 | 探测 | 通过后读 |
+   |---|---|---|
+   | Pinky | 会话已有 `phone_*` 时直接用它列设备。没有时用 `pinky` 查安装与设备，列出手机不代表 MCP 已接入 | [Pinky 用法](./references/pinky.md) |
+   | Android 只查文档、构建、预览 Compose、分析项目或管理模拟器 | `android-local` 只查 CLI 和统计配置，不要求 adb 或在线设备 | [Android CLI 用法](./references/android-cli.md) |
+   | Android CLI 操作设备 | `android` 另查 `adb devices -l` 和辅助程序。多台时按任务选定后用 `android "<序列号>"`，不默认选第一台 | [Android CLI 用法](./references/android-cli.md) |
+   | adb / simctl | 直接用 `adb devices -l` 或 `xcrun simctl list devices booted` | [命令路线](./references/adb.md) |
 
-   探测全部通过就只读用法文件，不读安装文档；安装文档里的事处理完一次，下次探测就会通过。工具在、设备不在（列表为空、`unauthorized`、`offline`、无线调试掉线）时读 [连接设备](./references/connect.md)。
-4. **开局报路线**：动手前先用一行告诉用户选了什么，例如“路线：Android CLI · 一加 13（723c470e）· 真机”或“路线：Pinky · iPhone 15 · 真机 · 只读”。
-5. 按所选路线的用法文件操作。
+4. **开局报路线**。动手前一行说明路线、目标和权限，例如“Android CLI · emulator-5554 · 模拟器”“Pinky · 真机 · 只读”或“Android CLI · 仅本机构建”。
 
-### 探测失败时
+### 按需处理探测结果、安装和升级
 
-- **Pinky 没装或没接入当前 agent**：按安装文档推荐接入并讲清代价，接入后要新开会话。当前任务先降级：安卓走 Android CLI（没有就 adb）并照常遵守「边界」；苹果在 macOS 上只能用 `xcrun simctl` 操作模拟器（截图、装包、打开链接，不能点击），在 Windows 上做不了，如实告诉用户。
-- **本机没有 `android`**：按安装文档建议安装，由用户执行或在用户同意后执行。安装完成前当前任务先走 adb。
+- `device=select` 时按下方「设备」选定目标。没有设备或目标不可用（含 `unauthorized`、`offline`）读 [连接设备](./references/connect.md)。`failed` 表示命令失败，核对该步报错，不能当作未安装。
+- `metrics=use-flag` 或 CLI 提示配置解析失败时，后续命令带 `--no-metrics`。仅在要长期配置或 `helper=missing` 且要读界面时，按 [安装与准备](./references/install.md) 的「关闭数据收集」或「第一次在设备上使用」处理。探测本身不安装辅助程序。
+- **Pinky 没装或没接入当前 agent**：按 [接入说明](./references/install.md#推荐接入) 讲清 pre-alpha 阶段、保护措施、当前平台限制、配置变动和关闭统计的方法。当前任务先降级：安卓走 Android CLI（没有就 adb）并照常遵守「边界」；苹果在 macOS 上只能用 `xcrun simctl` 操作模拟器（截图、装包、打开链接，不能点击），在 Windows 上做不了，如实告诉用户。
+- **Android 工具缺失或版本问题**：推荐 [安装](./references/install.md#安装) 时说明默认统计和关闭方法；讨论 [升级](./references/install.md#升级) 时区分本机 CLI 和项目内已安装的官方 skill，并说明如何从回执区分已更新与已是最新版。没有 `android` 时，设备任务可先走 adb，本机构建或文档查询可用项目现有构建命令或官方文档。不自行安装或升级。
 - **用户不想安装**，或只需一两条命令：走 [命令路线](./references/adb.md)。
 
 ### 路线之间的分工

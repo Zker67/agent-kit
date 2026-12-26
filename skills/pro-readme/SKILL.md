@@ -1,132 +1,21 @@
 ---
 name: pro-readme
-description: 📚 README 生成 / README 重写 / 美化 README / 标准 README / README 配 hero 图 / 统一仓库 README 家族风。用于为 GitHub 仓库生成或重写面向人类读者的 README，可采用 zker67 polished family style（大白话、表格化、可选 hero 图、仓库文件链接、AGENTS.md 交接与可选提交信息草案）；不处理 Git 发布动作。
+description: 📚 撰写、重写、美化或局部修改面向使用者的 GitHub README，支持统一仓库家族风格、封面和提交信息草稿。跨文档一致性核对交给 pro-summary。
 ---
 
 # Pro README
 
-Generate or rewrite a GitHub repo README for human readers. The default built-in style is the zker67 polished family style: centered title block, dense tables, plain-spoken copy, links to every in-repo file the README mentions, an optional hero image, and a clear handoff link to the AI-facing `AGENTS.md`.
+先确定用户希望读者看到什么。沿用明确指定的语言、格式和范围。仅询问写法时在对话中回答。只核对计数、路径或多份文档是否一致时，按 `pro-summary` 继续。
 
-The pattern is illustrated throughout with a fictional **acme-suite** example family (repos like `acme-30001-bundle`, `acme-30003-radar`, `acme-30005-canvas`, etc.) — the family is made-up for documentation purposes, but the skill itself is project-agnostic and works for any repo collection that wants a coherent README family.
+## 按任务取用
 
-The goal is **uniform visual identity across a repo collection**: a reader landing on any repo in the family immediately recognizes the layout, scans the value-prop in 5 seconds, and finds 启动 / API / 配置 in the same place every time.
+- **局部修改**。只改某节、补一句安装说明、替换图片或修正文案时，读有关段落、项目规则和对应实现，保留现有风格、顺序及无关内容。仅同步受影响的导航、示例和链接，验证改动处。无需套整套模板或补徽章。
+- **完整生成**。新写、整体重写、美化或统一家族风格时，默认按[家族风格](./references/family-style.md)和[完整模板](./assets/readme-template.md)组织；结合[徽章规范](./references/badge-conventions.md)，交付前逐项对照[质量清单](./references/quality-checklist.md)。用户已指定其他结构时遵循指定结构，只应用相关的检查。
+- **仅起草提交信息**。用户要求时按[提交信息格式](./references/commit-message.md)起草，不改 README。提交、推送、发布或创建 PR 需另有授权。
 
-The pattern is opinionated. Don't dilute it with generic "good README practices" — the whole point is that **all repos in the family look the same on first scroll**.
+## 事实与配图
 
-Not for checking consistency between documents (counts, links, stale paths): that is `pro-summary`. Hand such a request over to it instead of rewriting the README.
-
----
-
-## What this skill produces
-
-For each target repo, produce these artifacts:
-
-1. **`README.md`** — rewritten in the 11-section skeleton (see `assets/readme-template.md`).
-2. **Optional hero image** — only when the user wants one. Prefer a real screenshot of the product the user provides (`assets/hero.webp` or `.png`); generate a metaphor image with `assets/hero-prompt.md` only when the user explicitly asks for a generated cover. With no image, drop the image block and keep the one-line intro.
-3. **Optional commit message draft** — following the format in `references/commit-message.md` when the user asks for a commit message. Do not execute Git actions from this skill.
-
----
-
-## Workflow
-
-### Step 1 — Read the source of truth
-
-Before writing anything:
-
-- Read the **existing README** to extract preserved truths (ports, API endpoints, env vars, business model, architecture).
-- Read **AGENTS.md / AGENT.md / CLAUDE.md** if present — they often contain UX rules and constraints the README must respect (e.g., light-mode discipline, source-of-truth split for docs). Prefer `AGENTS.md` as the default AI-facing handoff document when both `AGENTS.md` and `AGENT.md` are possible.
-- Note **协同关系** — which sibling repos this one talks to (read the existing 协同关系 sections of related repos if you're unsure).
-
-Find the repo's **owner and URL** with `git remote get-url origin`. With no remote, write `<owner>` as a visible placeholder in clone URLs and sibling links and ask the user for it in your reply — never guess an account name. Until the user supplies it, the checklist item for copy-paste-safe commands stays ✗; say so rather than hiding the placeholder.
-
-Do **not** invent ports, endpoints, or features. The README is a polish layer over verified facts.
-
-### Step 2 — Decide on the hero image (optional)
-
-When the user has not asked for an image and the repo has no UI, skip the image without asking and say so in your reply. Otherwise ask before producing any image. In order of preference:
-
-1. **Real screenshot** of the running product, supplied by the user. It shows readers what they will actually get. Repos without a UI (libraries, CLIs, skills, docs) usually need no image.
-2. **Generated cover**, only when the user explicitly asks for one: use any text-to-image tool with `assets/hero-prompt.md`. Each project gets its own central metaphor; the shared palette stays constant across the family. Output to `<repo>/assets/hero.webp`, create `assets/` first, and check the result for text artifacts.
-3. **No image** — remove the image block from the template; the one-line intro stays.
-
-Never put tool working files (image project configs, run folders) inside the target repo.
-
-### Step 3 — Write the README
-
-Use the full skeleton in **`assets/readme-template.md`** as the structural source of truth. Fill in real content, but keep the structure rigid.
-
-The 11 sections, in order. All are required with two exceptions: #2 is omitted when the repo has no AI-collab doc (Hard rule 11), and the hero inside #3 is optional (Step 2) — the intro itself stays.
-
-| # | Section | Purpose |
-|---|---|---|
-| 1 | **Centered title block** | `<div align="center">` with `# Title`, **bold slogan**, tagline of code-spans, 6 badges, anchor nav |
-| 2 | **AGENTS.md hint** | One-line blockquote pointing AI readers to AGENTS.md / AGENT.md / CLAUDE.md; omit if none exists |
-| 3 | **One-line intro (+ optional hero)** | A plain one- or two-sentence blockquote: what used to be a hassle, what this repo does about it. Optional 80%-width image above it |
-| 4 | **核心能力** | Table mapping each capability to its concrete implementation, each linked to the file or doc that implements it |
-| 5 | **启动** | Port table + 本地运行 + Docker + 健康检查（按需）. Repos that are not services (library, CLI, skill, docs) replace the port table with install / update / local-maintenance steps |
-| 6 | **使用流程 / API** | Either a numbered usage flow OR an API endpoint table — whichever the repo's surface justifies |
-| 7 | **配置** | Env var / settings table |
-| 8 | **开发栈** | Tech-layer table |
-| 9 | **目录结构** | A `text` codeblock tree highlighting only files that matter |
-| 10 | **协同关系** | Table linking sibling repos with one-line relationship description |
-| 11 | **License** | One-line link to LICENSE file |
-
-**Optional** sections (insert between 6 and 10 when relevant): `双主题 / 亮色纪律`, `数据模型`, `飞书集成`, `已知风险`, `文档导航`, `调试速查`. Don't add them just to fill space — only when the repo genuinely needs them.
-
-### Step 4 — Verify before finishing
-
-Run the full **`references/quality-checklist.md`** against the rendered README. It is the release gate: link/anchor integrity, plain-language copy, in-repo files linked, real image file when there is one, copy-paste-safe commands, honest distribution posture, accessible alt text, emoji discipline, and the 3-second/scan/family reader tests. Treat any `✗` as a blocker — surface it to the user rather than shipping a silently-broken README.
-
-### Step 5 — Optional commit message draft
-
-If the user asks for a commit message, draft one using `references/commit-message.md`. Do not stage files, commit, push, create releases, or create PRs from this skill.
-
-When the user explicitly requests Git actions, follow the host/project Git rules outside this README-generation workflow.
-
----
-
-## Hard rules
-
-These are the rules that distinguish "family style" from "generic good README". Don't break them.
-
-1. **Centered title block is non-negotiable.** Every README in the family starts with `<div align="center">` wrapping the title, slogan, tagline, badges, and anchor nav. Stop the div before the AGENTS.md hint blockquote.
-
-2. **Exactly 6 badges, flat-square style.** See `references/badge-conventions.md` for the slot semantics. Don't use 4, don't use 8 — six is the recognition signal.
-
-3. **Tagline uses code-spans with `·` separators.** Like `` `输 AppID` · `自动加载` · `实时续载` · `导出 CSV` `` — 4 short hooks, each in backticks, joined by middle dots, written in everyday words. This is the second-line micro-pitch, not a sentence. The short trailing clause after a single `—` shown in the template is optional.
-
-4. **Hero image is optional; when present it is 80% width and centered.** Not 60%, not 100%. Ask before adding one, prefer a real screenshot, and generate a cover only on request (see Step 2).
-
-5. **Section content goes in tables.** When a section maps "name → description" or "endpoint → meaning" or "var → default → purpose", use a markdown table. Bullet lists are reserved for genuinely unordered prose.
-
-6. **Tables use `|---|---|` separators** (no alignment colons unless you specifically want alignment). Two-column tables are the default; three-column when there's a default-value middle slot.
-
-7. **Code blocks specify language.** `bash` / `powershell` / `text` / `env` / `ts` / `mermaid` — never bare ` ``` `. `text` is for ASCII directory trees and labeled boxes.
-
-8. **协同关系 is always present, and only lists real ties.** List the sibling repos this one actually relates to (shared stack, shared data source, upstream/downstream, theme protocol) — usually 2–4. If the repo has no siblings, keep the section header with a one-line "standalone" note. Never fabricate ties to fill the table.
-
-9. **Bilingual hygiene.** Section headings are Chinese, but `License` stays English. Tech terms (`SSE`, `webhook`, `BBCode`, `IndexedDB`) stay English. Don't translate proper nouns (`Steam` 不译 `蒸汽`).
-
-10. **Emoji discipline.** No emoji in section headings (`## 启动`, not `## 🚀 启动`). In body text and table cells, use only **functional** marks — `✓` `✗` `✅` `⚠` for status/comparison. Banish **decorative** emoji (`✨` `🚀` `🔥` `💯`); they read as marketing and lower credibility. The only exception: domain-functional icons (`🕹️ 工作台`, `📊 运行记录`) the source project *already* uses as UI labels — mirror those, don't invent new ones.
-
-11. **AGENTS.md hint placement.** The line `> AI 接手前先读 [AGENTS.md](./AGENTS.md)。本 README 是用户视角速览；XXX 真相全在 AGENTS.md。` goes immediately after the centered div closes, before the first `---`. If the repo has no AGENTS.md, point to whatever AI-collab doc exists (AGENT.md / CLAUDE.md / docs/architecture/source-of-truth.md). If nothing exists, omit this line — don't fabricate.
-
-12. **Distribution posture must match reality.** Before writing 启动/安装 commands, determine how the project is actually consumed: a **published package** gets `npm i <pkg>` / `pip install <pkg>` / `cargo add <crate>`; a **source-first repo** gets `git clone` + local build/run. Never write `npm install <name>` for something that was never published to a registry — it's the most common README lie. When unsure, prefer the clone-and-run form.
-
-13. **Accessibility.** Every image needs **descriptive `alt` text** that conveys the image's content/value, not just the repo name (`alt="radar dish radiating ripples to orbiting feed orbs"`, not `alt="20003-news"`). Link text must be **meaningful** — `[配置](#配置)`, never "click here" or a bare URL. Heading hierarchy must not skip levels (`#` → `##` → `###`). For theme-sensitive heroes, you may ship light + dark variants via the `<picture>` + `prefers-color-scheme` pattern (see `assets/readme-template.md`); a single dark hero is acceptable since dark images read fine on GitHub's light background.
-
-14. **Plain language.** Write the slogan, intro and table cells the way a teammate would say them out loud: short sentences, the point first, everyday words. Don't use slogan formulas (`把『…』这件事——…——做到…`), `不是…而是…` contrasts, `≠`, chains of em dashes, English kickers, or marketing words (`赋能`, `一站式`, `全方位`, `极致`). Before finishing, search the README for `而是`, `≠` and `——`; rewrite any hit. Section headings may also use plain words (`冲突时听谁的`) as long as the required sections stay in order.
-
-15. **Link what you mention.** Every in-repo file, folder, doc or rule the README names gets a relative link (`[配置说明](docs/config.md)`, `[check_index.py](scripts/check_index.py)`). In 核心能力, link each capability to the file or doc that implements it; deep-link to a heading with `#anchor` when it helps. Links inside code blocks and the directory tree are not needed. Every link and anchor must resolve.
-
----
-
-## Quick reference
-
-| What you need | Where to look |
-|---|---|
-| Full README skeleton with placeholders, end-to-end structural example | `assets/readme-template.md` |
-| Hero image prompt template + tool-agnostic invocation | `assets/hero-prompt.md` |
-| 6-badge matrix slot semantics + color codes | `references/badge-conventions.md` |
-| Optional commit message draft format + body bullet conventions | `references/commit-message.md` |
-| Pre-publish release gate (link/anchor/posture/a11y checks) | `references/quality-checklist.md` |
+- 读取已有 README 和适用的项目约束。根据实际文件、配置、脚本与既有文档核对功能、安装方式和关联项目。源码仓库写克隆后本地运行，仅已发布的包才写对应安装命令。用简明短句，命名的仓库文件和目录带相对链接。
+- 需要仓库地址时检查 `git remote get-url origin`，剔除凭据后使用。没有可靠来源时在需要的位置显式保留 `<owner>` 并询问所属账号，说明相应命令暂不可直接使用。
+- 只有要求配图时才添加或替换图片。优先使用用户提供的真实产品截图，用户明确要求生成封面时才读[封面提示模板](./assets/hero-prompt.md)。如让你判断是否配图，无界面的项目可省略并说明理由，有界面但缺图时先询问截图或生成意愿，继续完成其余内容。保留未要求变更的现有图片。
+- 交付时说明改动和验证范围，标明未通过或无法核实的项目。

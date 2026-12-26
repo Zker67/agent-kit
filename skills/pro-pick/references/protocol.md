@@ -1,6 +1,6 @@
 # pro-pick 协议
 
-一对文件：`manifest.json` 由 AI 写，`result.json` 由人给。`index.html` 由 `gallery-template.html` 生成，把 `manifest.json` 原样嵌进 `<script id="manifest" type="application/json">` 中。
+一对文件：`manifest.json` 由 AI 写，`result.json` 由人给。`index.html` 由 `gallery-template.html` 生成，把 `manifest.json` 安全嵌进 `<script id="manifest" type="application/json">` 中。
 
 ## manifest.json
 
@@ -9,8 +9,15 @@
   "id": "2026-01-01-short-topic",
   "topic": "一句话说明这次陈列的是什么",
   "round": 1,
-  "preset": "gallery",
-  "slots": []
+  "review": "sample",
+  "slots": [{
+    "id": "cover", "name": "封面用哪版？", "scene": "首页首屏", "preset": "editorial",
+    "suggestion": "选 A。标题短，在手机上也能排成一行。",
+    "candidates": [
+      {"id":"short","type":"text","label":"山海之间","content":"山海之间","source":"本轮草案","license":"project"},
+      {"id":"long","type":"text","label":"从山脚出发，一直走到海边","content":"从山脚出发，一直走到海边","source":"本轮草案","license":"project"}
+    ]
+  }]
 }
 ```
 
@@ -20,7 +27,11 @@
 | `topic` | 是 | 页面标题 |
 | `round` | 是 | 轮次，从 1 开始；`round-N/` 目录内的 manifest 写 N |
 | `preset` | 否 | 整页默认场景预设；省略时由页面按各 slot 的候选类型自动推断 |
-| `slots` | 是 | 接入点数组 |
+| `slots` | 是 | 非空题目数组，按希望阅读的顺序排列 |
+| `review` | 否 | `sample` 默认先看代表项，`all` 直接展示全部 |
+| `focus` | 否 | 本轮有代表性的 slot ID 数组。优先于 slot 的 `featured`。都没有时，6 项以内全部展示，较多时自动跨组抽样 |
+| `understanding` | 否 | 根据上轮反馈归纳的共同点和适用范围，明确标为 AI 的理解 |
+| `action` | 否 | `pick` 默认选喜欢的，`flag` 点中即标问题。slot 可覆盖 |
 
 ## 场景预设（`preset`）
 
@@ -67,7 +78,11 @@
 | `min` / `max` | 否 | 仅 `multi` 模式生效，提示最少/最多可选数量（页面拦截超出 `max` 的选择） |
 | `constraints` | 否 | 硬约束：尺寸、时长、格式等 |
 | `candidates` | 是 | 至少 1 个；单选且只有 1 个时人的操作退化为通过或打回 |
-| `suggestion` | 否 | AI 建议，页面上单独标为“AI 建议”；事实字段里不放评判 |
+| `suggestion` | 否 | 选择题默认给短建议和依据，按显示顺序引用 A/B/C。盲选时省略 |
+| `question` | 否 | 具体的选择题，标题已经问清时省略 |
+| `change` | 否 | 和上一轮相比改在哪里，便于验证 |
+| `featured` | 否 | 布尔值。未提供 `focus` 时优先展示 |
+| `action` | 否 | 覆盖本轮的 `pick` 或 `flag` |
 
 ## candidate
 
@@ -85,39 +100,36 @@
 | `source` | 是 | 来源：项目资产路径、生成工具、素材库名、当前实现截图 |
 | `license` | 是 | 许可；不确定写 `unknown` |
 
-候选不排序、不标推荐。
+按来源或中性顺序展示。建议单列，不在选项标签里暗示优劣。图集中单帧可用 `media/sheet.png#xywh=0,64,64,64`，依次为横坐标、纵坐标、宽、高，均为原始像素。普通图直接填图片路径。
 
 ## result.json
 
-由页面导出，人也可以手写，亦可在页面侧栏导入恢复进度：
+只交回有反馈的内容，兼容旧版带全部空项的文件。下面展示多题结果结构，实际 ID 必须来自对应轮次。
 
 ```json
 {
-  "id": "2026-01-01-short-topic",
-  "round": 1,
+  "id": "example-review",
+  "round": 2,
+  "overall": "其他界面也保留简短提示。",
+  "groupNotes": [{"group":"提示","note":"只在第一次出现时解释"}],
   "decisions": [
-    { "id": "S01", "chosen": "S01-a", "more": false, "note": "" },
-    { "id": "S02", "chosen": ["S02-a", "S02-c"], "more": false, "note": "这两张放进轮播" },
-    { "id": "S03", "chosen": null, "more": true, "note": "都太亮，要暗一点的" },
-    { "id": "S04", "chosen": null, "more": false, "note": "" }
+    {"id":"title","chosen":"short","more":false,"note":""},
+    {"id":"voice","chosen":["a","b"],"more":false,"note":"用第一个的语速"},
+    {"id":"faces","chosen":[],"more":false,"note":"","candidateNotes":[{"id":"left","issue":true,"note":"眼睛太靠右"}]},
+    {"id":"layout","chosen":null,"more":false,"note":"先解释已有的隐藏按钮能做什么"},
+    {"id":"logo","chosen":null,"more":true,"note":"换一个方向"}
   ]
 }
 ```
 
-| 字段 | 取值 |
-|---|---|
-| `chosen` | 单选模式为候选 `id` 或 `null`；多选模式为候选 `id` 数组（空数组 `[]` 表示未选） |
-| `more` | `true` 表示都不要、再找（单候选时即“打回”） |
-| `note` | 人的批注，AI 下一轮据此补充候选或调整接入 |
+- 顶层 `id` 和 `round` 必须与本轮相同。`decisions` 是数组，可为空。`overall` 和 `groupNotes` 可省略。恢复时先校验全部内容，再整体替换，误导入可撤销。
+- `chosen` 单选为 ID 或 `null`，多选为 ID 数组。不得超出 `max`，低于 `min` 保留作部分反馈。`issue: true` 表示整项问题，若带 `chosen` 只用来定位问题。
+- `candidateNotes` 可选。每个候选最多一条，允许仅 `note` 或仅 `issue: true`。同一候选不能既标问题又选用。`action: "flag"` 下直接点击会写入候选问题。
+- `more: true` 表示打回重做，不能同时选用或标整项问题。只写 `note` 也有效。未列出或全空没有表态，不能当成通过、否决或打回。
+- 新一轮在 `pick/<id>/round-N/`。旧轮结果只用作理解依据，不能导入本轮。保留明确决定，在新清单中用 `understanding` 与 `change` 说明推断和变化。只将少数值得确认的项放进 `focus`。
 
-`chosen` 为空（`null` 或 `[]`）且 `more` 为 `false` 表示人未处理，AI 不接入也不补候选，下一轮继续陈列。
+## 操作与生成
 
-## 轮次
+默认点选保留当前位置。勾选“选后自动下一题”时，首次单选跳到当前列表下一道未答题。多选、改选、打标、写意见、看大图与复核反馈时不跳。数字键选择，J/K 切换，N 补充意见。复制反馈可直接粘贴回对话，预览与下载提供明细和文件。
 
-- 第 1 轮在 `pick/<id>/`，之后每轮新建 `pick/<id>/round-N/`，结构相同。
-- 下一轮的 manifest 只包含上一轮 `more` 或未处理的 slot，`id` 沿用，候选重新取材。
-- 一轮 `result.json` 中没有 `more` 且没有未处理即结束。
-
-## 生成 index.html
-
-把 `gallery-template.html` 复制为 `index.html`，将其中 `<script id="manifest" type="application/json">` 标签的内容替换为 `manifest.json` 全文。若 manifest 中出现 `</script>` 字面文本，替换为 `<\/script>`。不引入外部脚本或样式，保证 `file://` 直接打开可用。
+优先走[生成脚本](./cli.md)。手工生成时复制 `assets/gallery-template.html`，只替换 `<script id="manifest" type="application/json">` 中的内容。将 JSON 序列化结果每个 `<` 转为字面量 `\u003c`，避免内嵌内容提前闭合脚本。相对路径媒体连同页面一起保留，支持离线双击打开。

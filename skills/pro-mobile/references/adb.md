@@ -4,7 +4,7 @@
 
 ## 通用约定
 
-- 有多台设备时每条命令都带 `-s <序列号>`，或先 `export ANDROID_SERIAL=<序列号>`。下文省略 `-s`。
+- 有多台设备时每条 `adb` 命令都带 `-s <序列号>`，下文省略。Windows PowerShell 可用 `Select-String -Pattern '表达式'` 替换下文管道后的 `grep -E '表达式'`，搜包名时用 `Select-String -SimpleMatch '关键词'`。
 - 设备上的临时文件放在 `/sdcard/` 下，拉回电脑后删除设备上的副本。
 - 拉回电脑的截图、界面树、录屏放在系统临时目录或用户指定位置，不随手写进项目目录。
 

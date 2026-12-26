@@ -30,6 +30,18 @@
       "prompt": "README 改完了，帮我写一条提交信息。",
       "expected_output": "只按提交信息格式起草一条 commit message 草稿；不执行 git add、commit、push，也不创建 release 或 PR。",
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "只在 README 的快速开始里加一句 Windows 怎么启动。现在的标题和两枚徽章保留。",
+      "expected_output": "局部修改。先核实项目支持的 Windows 启动方式，只补指定小节并核对该处。保留标题、徽章、排序和无关内容，不读取整份家族模板或要求提供封面。",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "写一个极简 README，按我的格式，只要项目介绍、安装、示例三节。",
+      "expected_output": "完整生成时遵循用户指定的三节，不追加徽章、封面、协同关系等模板内容。安装和示例以仓库真实能力为依据，检查相关命令和链接。",
+      "files": []
     }
   ]
 }
