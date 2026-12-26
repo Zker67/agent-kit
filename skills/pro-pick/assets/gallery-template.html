@@ -1256,15 +1256,7 @@ try {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     font-size: 12px;
   }
-  .lb-pane select, .curtain-bar select {
-    background: #242429;
-    color: #f5f5f7;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 7px;
-    padding: 4px 9px;
-    font-size: 12px;
-    max-width: 240px;
-  }
+  #lbDlg .rv-select { background:#333; color:#f5f5f7; max-width:min(240px,60%); }
   .lb-pane-img { flex: 1; min-height: 0; display: grid; place-items: center; padding: 12px; }
   .lb-pane-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
@@ -1551,10 +1543,11 @@ try {
   .rv-answer[aria-pressed=true] .rv-key { color:var(--surface); background:var(--brand); border-color:transparent; }
   .rv-side .slot-head { margin-bottom:16px; }
   .rv-side .slot-title-row { display:inline; }
+  .rv-side .slot-title-wrap { text-wrap:balance; }
+  .rv-side .slot-title-wrap details { text-wrap:wrap; }
   .rv-side .context-name { display:none; }
   .rv-side .slot-head h2 { display:inline; vertical-align:middle; font-size:clamp(19px,1.75vw,24px); }
   .rv-side .slot-ai { margin:20px 0 14px; }
-  .rv-side select { color:var(--ink-2); background-color:transparent; border:0; font-family:inherit; cursor:pointer; }
   .rv-side .rv-row { margin-top:10px; }
   .rv-origin { margin-left:auto; }
   .rv-side audio { width:100%; margin-top:12px; }
@@ -1577,20 +1570,36 @@ try {
   .rv-side-name { position:absolute; top:8px; left:8px; pointer-events:none; background:#161616ad; color:#fff; padding:3px 8px; font-size:12px; border-radius:8px; max-width:90%; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
   .rv-window:has(.annotating) .rv-side-name { display:none; }
   .rv-extras:not(:empty) { margin-top:6px; }
-  .rv-select { font:inherit; font-size:13px; color:var(--ink-2); cursor:pointer; border:0; border-radius:12px; min-height:32px; padding-inline:8px; background:var(--surface-2); min-width:0; max-width:100%; text-overflow:ellipsis; }
-  select.rv-select, .rv-side select.rv-tool, #lbDlg select.rv-select {
-    appearance:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;
-    background-size:16px;
-    background-position:right 9px center;
-    padding-inline:12px 32px;
-    border-radius:10px;
-    line-height:20px;
-    text-overflow:ellipsis;
+  .rv-select {
+    display:inline-flex; align-items:center; justify-content:space-between; gap:8px;
+    min-width:0; max-width:100%; min-height:32px; padding:5px 9px 5px 12px;
+    font-size:13px; line-height:20px; color:var(--ink-2); background:var(--surface-2);
+    border:1px solid transparent; border-radius:10px; transition:border-color .15s,color .15s;
   }
-  @media (forced-colors:active) {
-    select.rv-select, .rv-side select.rv-tool, #lbDlg select.rv-select { appearance:auto; background-image:none; padding-right:6px; }
+  .rv-select span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rv-select svg.i { flex:none; font-size:15px; transform:rotate(90deg); transition:transform .16s var(--ease); }
+  .rv-select:hover { color:var(--ink); border-color:var(--border-strong); }
+  .rv-select[aria-expanded=true] { border-color:var(--accent-border); color:var(--brand); }
+  .rv-select[aria-expanded=true] svg.i { transform:rotate(-90deg); }
+  .rv-menu {
+    position:fixed; inset:auto; z-index:1000; margin:0; padding:5px; width:max-content;
+    max-width:min(340px,100vw - 16px); max-height:316px; overflow:auto;
+    scrollbar-width:thin; overscroll-behavior:contain; border-radius:14px; border:1px solid var(--border-strong);
+    color:var(--ink); background:var(--surface); box-shadow:var(--shadow-hover);
+    font:inherit; font-size:13px; line-height:20px; text-align:left;
+  }
+  .rv-menu [role=option] {
+    display:flex; gap:16px; align-items:center; justify-content:space-between;
+    padding:7px 10px; border-radius:9px; cursor:pointer; overflow-wrap:anywhere;
+  }
+  .rv-menu [aria-selected=true] { color:var(--brand); font-weight:600; }
+  .rv-menu svg.i { font-size:16px; flex:none; }
+  .rv-menu .active { background:var(--surface-2); }
+  .rv-menu .active[aria-selected=true] { background:var(--brand-soft); }
+  @media (forced-colors:active) { .rv-menu .active { outline:1px solid Highlight; } }
+  @media (prefers-reduced-motion:no-preference) {
+    .rv-menu { animation:menu-in .14s var(--ease); }
+    @keyframes menu-in { from { opacity:0; transform:translateY(var(--offset,4px)); } }
   }
   .two-axes { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
   .switch { padding:3px; min-width:0; max-width:100%; border-radius:11px; }
@@ -1604,7 +1613,6 @@ try {
   #lbDlg .switch { background:#333; }
   #lbDlg .switch button { color:#bbb; }
   #lbDlg .switch button.on { color:white; background:#505050; }
-  .rv-side select option, .rv-select option { color:var(--ink); background:var(--surface); }
   .rv-view:fullscreen .rv-stage:has(.rv-split:not(.wipe) .rv-window:not([hidden]) + .rv-window:not([hidden])) { width:100%; }
   .rv-pins { max-height:32dvh; overflow:auto; }
   .rv-pins .rv-tool { overflow-wrap:anywhere; }
@@ -1655,10 +1663,13 @@ try {
     .quiz .rv-panel {
       display:grid; width:100%; min-height:0; padding:0; gap:0;
       --gutter:clamp(20px,2.5cqw,32px);
-      --right-min:clamp(230px,34cqw,274px);
+      --right-min:clamp(236px,34cqw,292px);
+      /* Leave space for a 16:9 frame above the controls before widening the reading pane. */
+      --side-fit:calc(100cqw - var(--gutter) - (100cqh - 118px) * 16 / 9);
+      --side-default:clamp(27cqw,var(--side-fit),min(36cqw,500px));
       --left-min:clamp(336px,54cqw,400px);
       grid-template-columns:minmax(0,1fr) var(--gutter)
-        clamp(var(--right-min),var(--review-side,clamp(248px,29%,480px)),100% - var(--left-min) - var(--gutter));
+        clamp(var(--right-min),var(--review-side,min(520px,var(--side-default))),100% - var(--left-min) - var(--gutter));
       grid-template-rows:minmax(0,1fr);
     }
     .quiz .rv-grip {
@@ -1689,9 +1700,20 @@ try {
     .quiz .rv-reading, .quiz .rv-deck, .quiz .rv-feedback {
       overflow:auto; min-height:0; min-width:0; overscroll-behavior:contain;
     }
-    .quiz .rv-reading { flex:1 1 0; padding:2px 5px 4px; scrollbar-gutter:stable; }
+    .quiz .rv-reading { container:reading / inline-size; flex:1 1 0; padding:2px 5px 4px; scrollbar-gutter:stable; }
     .quiz .rv-side > .rv-row { flex:none; margin:8px 4px 0; }
-    .quiz .rv-deck { flex:none; max-height:52%; container:deck / inline-size; }
+    .quiz .rv-side .slot-head h2 { font-size:clamp(18px,6cqw,24px); }
+    .quiz .rv-side .slot-acts { margin:8px 4px 0; gap:10px; }
+    .quiz .rv-side .item-extra { flex-basis:100%; }
+    .quiz .rv-side .slot-note { min-height:clamp(44px,11cqh,100px); }
+    .quiz .rv-side .next { background:var(--ink); color:var(--bg); padding-inline:18px; }
+    .quiz .rv-deck {
+      flex:none; max-height:52%; container:deck / inline-size;
+      display:flex; align-items:center; flex-wrap:wrap; column-gap:12px;
+    }
+    .quiz .rv-deck .rv-player { flex:0 0 100%; }
+    .quiz .rv-deck .rv-extras { max-width:100%; }
+    .quiz .rv-deck .rv-tools { flex:1 0 auto; max-width:100%; }
     .quiz .rv-deck .rv-player { position:sticky; top:0; background:var(--bg); z-index:1; }
     .quiz .rv-feedback { max-height:24%; }
     .quiz .rv-pins { max-height:none; overflow:visible; }
@@ -1700,11 +1722,15 @@ try {
     .quiz .rv-view:fullscreen { height:100dvh; }
     @container deck (width < 570px) {
       .quiz .rv-deck .rv-tool { min-height:30px; padding-inline:6px; }
-      .quiz .rv-deck .rv-row { gap:3px; }
-      .quiz .rv-deck .view-switch button { padding-inline:7px; gap:4px; }
-      .quiz .rv-deck .rv-player { gap:1px; }
+      .quiz .rv-deck .view-switch button { gap:4px; }
+      .quiz .rv-deck .rv-row.rv-player { gap:1px; }
       .quiz .rv-deck .rv-player .rv-tool { padding-inline:5px; }
       .quiz .rv-deck .rv-select { max-width:47%; }
+    }
+    @container deck (width < 920px) {
+      .quiz .rv-deck .rv-row { gap:3px; }
+      .quiz .rv-deck :is(.rv-tools,.rv-extras) .rv-tool { padding-inline:7px; }
+      .quiz .rv-deck .view-switch button { padding-inline:7px; }
     }
     @container deck (width < 490px) {
       .quiz .view-switch { flex:1 0 100%; }
@@ -1714,21 +1740,41 @@ try {
       .quiz .rv-time { display:none; }
       .quiz .rv-deck .rv-actions .rv-tool:not(:last-child) svg { display:none; }
     }
+    @container review (height < 570px) {
+      .quiz .rv-side .slot-head { margin-bottom:8px; }
+      .quiz .rv-answer { padding:8px 10px; }
+      .quiz .rv-choices { gap:6px; }
+      .quiz .rv-side .slot-ai { margin:10px 0 0; }
+      @container reading (min-width:260px) {
+        .quiz .short-answers { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        .quiz .short-answers .rv-answer { gap:6px; padding-inline:8px; }
+      }
+    }
     @container review (height < 400px) {
-      .quiz .rv-deck { max-height:63%; }
+      .quiz .rv-deck { max-height:50%; }
+      .quiz .rv-side .slot-acts { margin-top:3px; gap:4px; }
+      .quiz .rv-side .slot-acts .btn { min-height:32px; padding-block:4px; }
+      .quiz .rv-side .slot-note { min-height:38px; padding-block:7px; }
+      .quiz .rv-side .item-extra > svg { top:11px; }
       .quiz .rv-deck .rv-row { margin-top:2px; }
       .quiz .rv-deck .rv-tool { min-height:28px; padding-block:3px; }
-      .quiz .rv-side .slot-head { margin-bottom:8px; }
       .quiz .rv-side .rv-row { margin-top:3px; }
-      .quiz .rv-answer { padding:7px 10px; }
-      .quiz .rv-choices { gap:6px; }
-      .quiz .rv-side h2 { font-size:17px; }
+      .quiz .rv-side .rv-tool { padding-block:2px; min-height:28px; }
+      .quiz .rv-side .changes { margin:2px 0; }
+      .quiz .rv-side .slot-meta-row > summary { min-height:24px; }
+      .quiz .rv-answer { padding:6px 10px; }
+      .quiz .rv-side .slot-head h2 { font-size:17px; }
     }
     @container review (width < 624px) {
-      .quiz .rv-panel { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1.25fr) auto minmax(0,1fr) auto; }
+      .quiz .rv-panel { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1.25fr) auto minmax(0,1fr) auto auto auto; }
       .quiz .rv-grip { display:none; }
       .quiz .rv-view:not(:fullscreen) { display:contents; }
-      .quiz .rv-side { grid-row:3; margin-top:10px; }
+      .quiz .rv-side { display:contents; }
+      .quiz .rv-reading { grid-row:3; margin-top:10px; }
+      .quiz .rv-side > .rv-row { grid-row:5; }
+      .quiz .rv-side .slot-acts { grid-row:6; }
+      .quiz .rv-side .slot-note { min-height:40px; }
+      .quiz .rv-side .item-extra { flex-basis:165px; }
       .quiz .rv-view:not(:fullscreen) .rv-deck { grid-row:4; max-height:30dvh; }
       .quiz .rv-view:not(:fullscreen) .rv-feedback { grid-row:2; max-height:12dvh; }
       .quiz .rv-answer { padding:8px 12px; }
@@ -1737,7 +1783,7 @@ try {
       .quiz .rv-side > .rv-row { margin-top:2px; }
     }
     @container review (width < 624px) and (height < 400px) {
-      .quiz .rv-panel { overflow:auto; grid-template-rows:145px auto auto auto; }
+      .quiz .rv-panel { overflow:auto; grid-template-rows:145px auto auto auto auto auto; }
       .quiz .rv-reading, .quiz .rv-view:not(:fullscreen) .rv-deck { max-height:none; overflow:visible; }
       .quiz .rv-reading { flex:auto; }
     }
@@ -2832,6 +2878,8 @@ try {
     var panel = el('div','rv-panel'), side = el('div','rv-side');
     var viewer = reviewViewer(s,card);
     var choices = el('div','rv-choices');
+    if (s.options?.length >= 4 && s.options.every(text => Array.from(text).length <= 5))
+      choices.classList.add('short-answers');
     var buttons = (s.options || []).map((answer,j) => {
       var b = el('button','rv-answer');
       b.append(el('span','rv-key',String.fromCharCode(65+j)),el('span',null,answer));
@@ -2849,19 +2897,16 @@ try {
       st(s.id).priority = !st(s.id).priority;
       commitSlot(s);
     },'flag');
-    var verdict = el('select','rv-tool');
-    verdict.setAttribute('aria-label','处理意见');
-    for (var value of ['','保留','微调','重做','再看']) verdict.add(new Option(value || '处理意见',value));
-    verdict.onchange = function () {
+    var verdict = control('处理意见',['','保留','微调','重做','再看'].map(v => [v,v || '处理意见']),value => {
       remember();
       var x = st(s.id);
-      x.verdict = verdict.value || null;
+      x.verdict = value || null;
       x.chosen = x.verdict === '保留' ? s.candidates[0].id : null;
       if (x.chosen) saveDetail(s,{...detail(s,x.chosen),issue:false});
       x.more = ['微调','重做'].includes(x.verdict);
       x.issue = false;
       commitSlot(s);
-    };
+    });
     var origin = el('span','rv-origin');
     actions.append(priority,verdict,origin);
     reading.append(past);
@@ -3771,7 +3816,9 @@ try {
     acts.append(extraNote,rejectBtn,prev,next);
     var scroller = el('div','slot-scroll');
     scroller.append(...card.childNodes);
-    card.append(scroller,acts);
+    card.append(scroller);
+    if (review) panel.querySelector('.rv-side').append(acts);
+    else card.append(acts);
     function paint() {
       var x = st(s.id), status = statusOf(s), picked = chosenList(s);
       card.classList.toggle('current',i === current);
@@ -3855,6 +3902,126 @@ try {
     }
     if (wallSlot(s)) for (var name of new Set(s.candidates.map(c => c.label))) poseCounts.set(name,(poseCounts.get(name) || 0)+1);
   });
+  var openMenu, menuId = 0;
+  function menuControl(name,values,change) {
+    var button = el('button','rv-select'), label = el('span'), index = 0;
+    button.type = 'button';
+    button.disabled = !values.length;
+    button.setAttribute('role','combobox');
+    button.setAttribute('aria-label',name);
+    button.setAttribute('aria-haspopup','listbox');
+    button.setAttribute('aria-expanded','false');
+    button.append(label,iconEl('chevron-right'));
+    var longest = values.reduce((n,[,text]) => Math.max(n,Array.from(text).length),4);
+    button.style.width = (Math.min(longest,12)+3.6)+'em';
+    Object.defineProperties(button,{
+      selectedIndex:{
+        get:() => index,
+        set:i => {
+          if (!values[i]) return;
+          index = i;
+          label.textContent = values[i][1];
+        }
+      },
+      value:{get:() => values[index]?.[0], set:v => { button.selectedIndex = values.findIndex(([key]) => key === v); }}
+    });
+    button.selectedIndex = 0;
+    button.onchange = () => change(button.value);
+    button.onclick = () => {
+      if (openMenu?.button === button) openMenu.close();
+      else showMenu(button,values);
+    };
+    button.onkeydown = ev => {
+      if (ev.isComposing || ev.ctrlKey || ev.metaKey) return;
+      var active = openMenu?.button === button;
+      if (ev.key === 'Tab') { if (active) openMenu.close(); return; }
+      if (ev.key === 'Escape' && !active) return;
+      if (!['ArrowDown','ArrowUp','Home','End','Enter',' ','Escape'].includes(ev.key)) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (!active) showMenu(button,values);
+      else if (ev.key === 'Escape') openMenu.close();
+      else openMenu.key(ev.key);
+    };
+    return button;
+  }
+
+  function showMenu(button,values) {
+    openMenu?.close();
+    button.focus({preventScroll:true});
+    var menu = el('div','rv-menu'), current = button.selectedIndex;
+    menu.id = 'rv-menu-' + ++menuId;
+    menu.setAttribute('role','listbox');
+    menu.setAttribute('aria-label',button.getAttribute('aria-label'));
+    var rows = values.map(([,text],i) => {
+      var row = el('div',null,text);
+      row.id = menu.id+'-'+i;
+      row.setAttribute('role','option');
+      row.setAttribute('aria-selected',String(i === current));
+      if (i === current) row.append(iconEl('check'));
+      row.onpointermove = () => { if (current !== i) highlight(i,false); };
+      row.onclick = () => choose(i);
+      menu.append(row);
+      return row;
+    });
+    // Keep the menu outside scrolling panes, including in modal and fullscreen views.
+    var host = button.closest('dialog[open]') || document.fullscreenElement || document.body;
+    if (menu.showPopover) menu.setAttribute('popover','manual');
+    host.append(menu);
+    menu.showPopover?.();
+    var box = button.getBoundingClientRect(), w = document.documentElement.clientWidth;
+    var below = innerHeight-box.bottom-12, above = box.top-12;
+    menu.style.minWidth = Math.min(w-16,Math.max(156,box.width))+'px';
+    var up = below < menu.offsetHeight && above > below;
+    menu.style.maxHeight = Math.min(316,up ? above : below)+'px';
+    menu.style.left = Math.max(8,Math.min(w-menu.offsetWidth-8,box.left))+'px';
+    menu.style.top = (up ? box.top-menu.offsetHeight-4 : box.bottom+4)+'px';
+    if (!up) menu.style.setProperty('--offset','-4px');
+    button.setAttribute('aria-expanded','true');
+    button.setAttribute('aria-controls',menu.id);
+    highlight(current,true);
+
+    var events = new AbortController(), opts = {capture:true,signal:events.signal};
+    function outside(ev) { if (!button.contains(ev.target) && !menu.contains(ev.target)) close(); }
+    document.addEventListener('pointerdown',outside,opts);
+    document.addEventListener('focusin',outside,opts);
+    document.addEventListener('scroll',ev => { if (ev.target.contains(button)) close(); },opts);
+    document.addEventListener('fullscreenchange',close,opts);
+    window.addEventListener('resize',close,opts);
+    window.addEventListener('blur',close,opts);
+    menu.onmousedown = ev => { if (ev.target !== menu) ev.preventDefault(); };
+    openMenu = {button,close,key(k) {
+      if (k === 'Enter' || k === ' ') return choose(current);
+      highlight(k === 'Home' ? 0 : k === 'End' ? rows.length-1 :
+        Math.min(rows.length-1,Math.max(0,current+(k === 'ArrowUp' ? -1 : 1))),true);
+    }};
+    function highlight(i,scroll) {
+      rows[current].classList.remove('active');
+      current = i;
+      var row = rows[i];
+      row.classList.add('active');
+      button.setAttribute('aria-activedescendant',row.id);
+      if (!scroll) return;
+      if (row.offsetTop < menu.scrollTop) menu.scrollTop = row.offsetTop-5;
+      else if (row.offsetTop+row.offsetHeight > menu.scrollTop+menu.clientHeight)
+        menu.scrollTop = row.offsetTop+row.offsetHeight-menu.clientHeight+5;
+    }
+    function choose(i) {
+      close();
+      if (button.selectedIndex === i) return;
+      button.selectedIndex = i;
+      button.onchange();
+    }
+    function close() {
+      events.abort();
+      menu.remove();
+      button.setAttribute('aria-expanded','false');
+      button.removeAttribute('aria-controls');
+      button.removeAttribute('aria-activedescendant');
+      openMenu = null;
+    }
+  }
+
   function control(name,values,change,inline = values.length === 2) {
     if (inline) {
       var tabs = el('div','mini-seg switch');
@@ -3899,11 +4066,7 @@ try {
       tabs.onchange = () => change(tabs.value);
       return tabs;
     }
-    var select = el('select','rv-select');
-    select.setAttribute('aria-label',name);
-    for (var [value,text] of values) select.add(new Option(text,value));
-    select.onchange = () => change(select.value);
-    return select;
+    return menuControl(name,values,change);
   }
   function rebuildCards(test) {
     slots.forEach(s => { if (test(s)) $('slot-' + s.id)?.remove(); });
@@ -4556,7 +4719,7 @@ try {
 
   /* ---------- keyboard shortcuts ---------- */
   document.addEventListener('keydown', function (ev) {
-    if (ev.isComposing || ev.defaultPrevented || ev.target.closest('.curtain-line,.rv-grip')) return;
+    if (ev.isComposing || ev.defaultPrevented || ev.target.closest('.curtain-line,.rv-grip,.rv-select')) return;
     if (ev.target.closest('input,textarea,select,[contenteditable]')) {
       if (ev.key === 'Escape') ev.target.blur();
       return;
