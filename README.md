@@ -224,7 +224,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 | `pro-pick` | 生成[离线选择页](./skills/pro-pick/SKILL.md)，先看代表项和 AI 建议，可只选几题或标问题。AI 根据反馈补全同类项，按授权继续做样板或接入。 |
 | `pro-plans` | 在项目根 `plans/` 下创建、拆分和维护计划文档。 |
 | `pro-readme` | 局部修改 README 时保留现有风格，整篇生成或重写时按需读取家族模板。 |
-| [`pro-refactor`](./skills/pro-refactor/SKILL.md) | 整理目录、组件化、清理废弃代码，按要求深入重构架构、治理技术债与可靠性问题、优化性能并验证收益。 |
+| [`pro-refactor`](./skills/pro-refactor/SKILL.md) | 局部整理直达迁移、组件与验证指南。明确要求[深度重构](./skills/pro-refactor/references/deep/README.md)时，按瓶颈选读架构、性能、资源、并发与回归方法。 |
 | `pro-research` | 外部调研与学习借鉴（开源仓库、官方文档、规范、社区经验与案例）；先查已有调研，再将对比或提炼结论、参考点与排除原因沉淀到 `references/`，以后接着用。 |
 | `pro-rule` | 将稳定偏好整理为 `.agents/rules/`。 |
 | [`pro-stack`](./skills/pro-stack/README.md) | 为桌面软件、移动应用、网站/Web 应用及其配套后端提供技术选型建议。 |
@@ -285,7 +285,7 @@ agent-kit/
 │  ├─ pro-pick/                   # 候选陈列 HTML 模板与 manifest / result 协议
 │  ├─ pro-plans/
 │  ├─ pro-readme/                 # README 生成 skill，含模板与检查清单
-│  ├─ pro-refactor/               # 重构流程、按目标查阅的专项指南和行为用例
+│  ├─ pro-refactor/               # 局部重构入口、深度重构分层索引和行为用例
 │  ├─ pro-research/               # 外部调研学习与参考点登记，含调研记录模板
 │  ├─ pro-rule/
 │  ├─ pro-stack/                 # README 索引选型流程、技术偏好、官方文档入口与行为用例

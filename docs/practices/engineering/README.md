@@ -19,6 +19,6 @@
 | [同一模块的两种改法](./cases.md) | 以报价为例，演示范围、兼容性和取舍，教学示例 |
 | [如何验证重构收益](./validation.md) | 正确性、性能和维护成本的证据选择，本库实践建议 |
 
-执行任务直接看 [pro-refactor 专项索引](../../../skills/pro-refactor/SKILL.md#按目标查阅)。实测范围见[独立试跑](../../evaluations/pro-refactor.md)。安装与分发见[环境指南](../../../environments/README.md#修改默认配置和-skills)。
+局部整理从 [pro-refactor 入口](../../../skills/pro-refactor/SKILL.md#按目标查阅)选读。已明确要深入治理时，从[深度重构索引](../../../skills/pro-refactor/references/deep/README.md)按目标选择测量、治理或验证方法。实测范围见[独立试跑](../../evaluations/pro-refactor.md)。安装与分发见[环境指南](../../../environments/README.md#修改默认配置和-skills)。
 
 依据为本库 2026-12-26 的工程约定与 [Skill 定义](../../../skills/pro-refactor/SKILL.md)。适用于已有项目的开发与维护，不依赖特定模型或宿主版本。任务范围或兼容要求改变时重新判断。
