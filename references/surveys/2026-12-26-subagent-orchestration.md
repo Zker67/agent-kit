@@ -27,6 +27,12 @@
 | Google Antigravity，2026-12-26 查阅 | Orchestrator、Worker models and workspaces、Cross-model coding and verification | [11 月发布文](https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/)演示 Neon 配 Hydrogen，当前默认值以产品文档为准。[12 月团队案例](https://cloud.google.com/blog/topics/developers-practitioners/run-swarm-and-orchestrator-in-antigravity-as-a-team)中省 24% 额度、快 19% 是 Carbon 配 Hydrogen，排除对 Neon 的外推 |
 | [LLM Bench 委派榜](https://llmbench.app/best/orquestar/)，2026-12-24 | [方法说明](https://llmbench.app/methodology.html)承认编排类缺公开基准，分数依赖自测与通用能力估算 | 未采纳为三款指挥能力排名 |
 
+## Astra 探索档位
+
+2026-12-26 补查 GPT-6.3 Astra 各推理档位。[Artificial Analysis](https://artificialanalysis.ai/models/gpt-6-3-astra) 的 Intelligence Index 当日页面列出 low 39、medium 54、high 58。[Folkbench 分项整理](https://folkbench.com/en/blog/gpt-6-3-astra-reasoning-effort-benchmarks)中 FrontierCode-AA 2.0 从 low 的 23.3% 升至 medium 的 44.8%。综合分和完整编码任务都不能直接预测只读探索的成功率。
+
+[OpenAI 部署指南](https://developers.openai.com/api/docs/guides/deployment-checklist)区分了提取信息和代码推理，后者建议 medium 或 high。本库的 explorer 需要判断分支和配置覆盖，采用 medium。只匹配路径或符号时直接使用检索工具。本库尚无两档探索任务的同题结果。
+
 ## 后续
 
 厂商改变子代理上下文、默认执行者或可选模型时重查宿主档案。独立评测换版时按版本保留样本、档位和统计口径。实际组合待评估。

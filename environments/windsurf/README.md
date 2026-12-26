@@ -6,7 +6,7 @@
 
 | 文件 | 用途 | 安装位置 |
 |---|---|---|
-| [`global_rules.md`](./global_rules.md) | 全局语言与表达约束 | `~/.codeium/windsurf/memories/global_rules.md` |
+| [`global_rules.md`](./global_rules.md) | 语言、代码与测试偏好、联网检索 | `~/.codeium/windsurf/memories/global_rules.md` |
 
 ## 安装
 

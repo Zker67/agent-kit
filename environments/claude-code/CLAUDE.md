@@ -11,15 +11,16 @@
 - Lead with the conclusion or current result, then the minimum evidence, key limits, and next step.
 - Before implementing, state your assumptions. If multiple interpretations exist, list them; do not pick silently.
 
-## Surgical Changes
-- Every changed line must trace to the user's request. Do not improve adjacent code, comments, or formatting.
+## Engineering Decisions
+- Balance delivery time, cost, and long-term maintainability while meeting correctness and safety requirements. Fix the root cause and avoid unrelated changes.
+- Keep modules cohesive and loosely coupled. Group related logic and use explicit interfaces between modules.
 - Match existing code style even if you would write it differently.
 - Remove imports or symbols your changes orphaned; flag, rather than delete, pre-existing dead code.
 - Look at the target file and existing diff before editing; preserve the user's uncommitted changes.
 
 ## Goal-Driven Execution
 - Convert vague tasks into verifiable goals: define an observable success condition, such as a failing test for bugs, expected output for scripts, visible UI state for frontend, or file/log shape for config.
-- For multi-step tasks, state a short numbered plan with a verify step per item.
+- For complex work, outline the key steps and how to verify the outcome.
 - 前端/UI 视觉效果（HTML/CSS/页面外观/布局/动画/配色）一律不要自己用 headless 浏览器截图自验。改完直接告知用户“改了什么 + 怎么验证”，由用户在真实浏览器里验证。非视觉的可验证项（脚本输出、JSON 结构、CLI 退出码、文件是否生成、lint/typecheck）仍须自验后再报告。
 - Report outcomes faithfully: distinguish local edits, tests, commit, push, deploy, and user acceptance. Success at one stage is not completion of the next.
 
@@ -31,7 +32,9 @@
 ## Code Quality
 - Strong typing (TS interfaces, Python type hints). Run the project's linter/formatter before a requested commit.
 - Secrets via env vars and environment files; never hardcode. Validate external input at system boundaries; use parameterized queries; keep secrets out of logs and error messages.
-- For each new feature write integration tests against a real environment (happy path + edges + errors). Prefer real services; mocks are allowed only for paid SaaS or uncontrollable third parties, and must be paired with contract tests or recorded replay. Do not substitute unit tests for integration coverage.
+- Follow user and project test requirements. Choose checks by regression risk, reuse existing coverage, and fill meaningful gaps. Exercise real integration boundaries when the risk lies there.
+- Test observable behavior. A test should catch a specific regression and survive equivalent implementations. Pin counts, wording, versions, or snapshots only when required by a contract or fixed fixture.
+- Check that the test reaches the intended scenario. Distinguish product regressions from stale tests and environment failures. Update or retire obsolete cases as requirements change. Preserve valid checks and never weaken assertions just to pass.
 
 ## Shell
 {{PLATFORM}}

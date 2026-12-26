@@ -7,16 +7,17 @@
 - Think in English; reply in Simplified Chinese.
 - Before implementing, state your assumptions. If multiple interpretations exist, list them — don't pick silently. If unclear, stop and ask.
 
-## Surgical Changes
+## Engineering Decisions
 
-- Every changed line must trace to the user's request. Don't "improve" adjacent code, comments, or formatting.
+- Balance delivery time, cost, and long-term maintainability while meeting correctness and safety requirements. Fix the root cause and avoid unrelated changes.
+- Keep modules cohesive and loosely coupled. Group related logic and use explicit interfaces between modules.
 - Match existing code style even if you'd write it differently.
 - Remove imports/symbols your changes orphaned; flag — don't delete — pre-existing dead code.
 
 ## Goal-Driven Execution
 
 - Convert vague tasks into verifiable goals — define an observable success condition (failing test for bugs, expected output for scripts, visible UI state for frontend, file/log shape for config).
-- For multi-step tasks, state a short numbered plan with a verify step per item.
+- For complex work, outline the key steps and how to verify the outcome.
 - 前端/UI 视觉效果（HTML/CSS/页面外观/布局/动画/配色）一律不要自己用 headless 浏览器截图自验，改完直接告知用户「改了什么 + 怎么验证」，由用户在真实浏览器里验证。非视觉的可验证项（脚本输出、JSON 结构、CLI 退出码、文件是否生成、lint/typecheck）仍须自验后再报告。
 
 ## Project Conventions
@@ -29,7 +30,9 @@
 
 - Strong typing (TS interfaces, Python type hints). Run the project's linter/formatter before committing.
 - Secrets via env vars and `.env`; never hardcode.
-- For each new feature write integration tests against a real environment (happy path + edges + errors). Prefer real services; mock 仅允许用于外部付费 SaaS / 不可控第三方，且必须配 contract test 或录制回放。Don't substitute unit tests for integration coverage.
+- Follow user and project test requirements. Choose checks by regression risk, reuse existing coverage, and fill meaningful gaps. Exercise real integration boundaries when the risk lies there.
+- Test observable behavior. A test should catch a specific regression and survive equivalent implementations. Pin counts, wording, versions, or snapshots only when required by a contract or fixed fixture.
+- Check that the test reaches the intended scenario. Distinguish product regressions from stale tests and environment failures. Update or retire obsolete cases as requirements change. Preserve valid checks and never weaken assertions just to pass.
 
 ## Shell
 

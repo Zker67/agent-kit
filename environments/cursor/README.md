@@ -18,7 +18,7 @@ Cursor Agent 已内置工具循环、仓库探索、编辑、终端、Web、浏�
 - 完整风格指南或日常 CLI 目录。
 - Codex / Claude 专属工具 ID。
 
-只保留 Cursor 无法替用户决定的内容：语言偏好、授权边界、以及本机实际安装的 `fast-context` / `context7` / `smart-search` 路由。
+用户规则保留语言偏好、授权边界、代码与测试取舍，以及本机实际安装的 `fast-context` / `context7` / `smart-search` 路由。
 
 ## 配置分工
 

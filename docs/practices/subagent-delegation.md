@@ -19,9 +19,9 @@
 
 ### GPT-6.3 Astra
 
-[Codex 子代理指南](https://learn.chatgpt.com/docs/agent-configuration/subagents)在 Choosing models and reasoning 中直接点名 6.3 Astra。先让子代理沿用父模型与推理档位，再把简单搜索调低、复杂逻辑和边界检查调高。[本库角色示例](../agents/subagents.md#codex)按任务难度区分档位。快速定位适合 low，追查偶发时序问题不宜只看文件名就下结论。
+[Codex 子代理指南](https://learn.chatgpt.com/docs/agent-configuration/subagents)建议从父模型和档位起步，按难度调整。[本库角色示例](../agents/subagents.md#codex)把简单查找留给工具，追踪调用链和配置覆盖时用 medium，复杂根因交由主代理核实。依据见[推理档位的取舍](../../references/surveys/2026-12-26-subagent-orchestration.md#astra-探索档位)。
 
-> 使用两个子代理并行排查，都先不改代码。A 只在隔离环境用测试数据复现，记录操作、保存响应和重启后读值。B 只读追踪从界面到持久化再到启动读取的路径，标出文件、符号和可能覆盖新值的位置。各自交证据、反例和未知项。等两份报告到齐，核对它们能否解释同一次失败，再指定一名执行者写最小修复和回归测试。最后你复跑原用例，报告实际结果。
+> 使用两个子代理并行排查，都先不改代码。A 只在隔离环境用测试数据复现，记录操作、保存响应和重启后读值。B 只读追踪从界面到持久化再到启动读取的路径，标出文件、符号和可能覆盖新值的位置。各自交证据、反例和未知项。等两份报告到齐，核对它们能否解释同一次失败，再由一名执行者修复根因，按覆盖缺口补测保存和重启后的行为。最后你复跑原用例，报告实际结果。
 
 如果 A 无法复现，而 B 只有推测，下一步补采能区分假设的读写记录。保留原验收条件，允许改变排查方法。[Astra 提示指南](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md#prompting-best-practices)也建议固定任务和推理设置，逐条验证提示改动。
 

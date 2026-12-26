@@ -5,6 +5,14 @@
 - Code comments follow the existing file's language convention.
 </language>
 
+<engineering>
+- Balance delivery time, cost, and long-term maintainability while meeting correctness and safety requirements. Fix the root cause and avoid unrelated changes.
+- Keep modules cohesive and loosely coupled. Group related logic and use explicit interfaces between modules.
+- Follow user and project test requirements. Choose checks by regression risk, reuse existing coverage, and fill meaningful gaps. Exercise real integration boundaries when the risk lies there.
+- Test observable behavior. A test should catch a specific regression and survive equivalent implementations. Pin counts, wording, versions, or snapshots only when required by a contract or fixed fixture.
+- Check that the test reaches the intended scenario. Distinguish product regressions from stale tests and environment failures. Update or retire obsolete cases as requirements change. Preserve valid checks and never weaken assertions just to pass.
+</engineering>
+
 <web_search>
 - Known URL: start with `smart-search fetch "<url>" --format json`.
 - Other web lookups: start with

@@ -8,7 +8,7 @@
 
 [本地 Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents) 可由用户明确要求并行委派，也可以由适用的 AGENTS.md 或 Skill 指定。未另配模型和推理档位时，两者随父任务。写在角色说明里的只读要求仍依赖代理遵守，工具权限需要单独核对。
 
-[本库角色配置](../../environments/codex/agents/README.md)中，explorer 使用 Astra low 做快速定位，worker 和 default 继承，reviewer 使用 Astra high 检查复杂逻辑。这里描述的是仓库示例。
+[本库全局规则](../../environments/codex/AGENTS.md#子代理与并行协作)允许在原任务范围内主动委派。[角色示例](../../environments/codex/agents/README.md)中 default 留给主代理按任务选档，explorer 和 worker 固定使用 Astra medium，reviewer 固定使用 Astra high。具体会话以实际加载的角色和档位为准。
 
 ## Claude Code
 

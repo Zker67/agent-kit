@@ -9,6 +9,7 @@
 | 来源 | 范围与日期 | 参考点 | 状态 |
 |---|---|---|---|
 | OpenAI [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) · [提示指南](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md) | Codex、GPT-6.3 Astra | 触发、推理档位、复现后再修复 | 借鉴思路 |
+| [OpenAI 部署指南](https://developers.openai.com/api/docs/guides/deployment-checklist) · [Artificial Analysis](https://artificialanalysis.ai/models/gpt-6-3-astra) · [Folkbench](https://folkbench.com/en/blog/gpt-6-3-astra-reasoning-effort-benchmarks) | GPT-6.3 Astra，2026-12-26 查阅 | [代码探索与简单查找的档位取舍](../surveys/2026-12-26-subagent-orchestration.md#astra-探索档位) | 已采纳配置建议 |
 | Anthropic [实战](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) · [提示指南](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6) | Opus 5.6，2026-12-21 | 独立检查成品、核对代理警告 | 借鉴思路 |
 | Claude Code [子代理](https://code.claude.com/docs/en/sub-agents) · [团队复盘](https://claude.dev/blog/rethinking-claude-code-best-practices/) | 2026-12 查阅 | 启动上下文、评审范围和轮次 | 借鉴思路 |
 | Antigravity [模型选择](https://antigravity.google/docs/models/) · [Swarm](https://antigravity.google/docs/swarm/) · [自定义子代理](https://antigravity.google/docs/subagents/) | 2026-12 查阅，Swarm 预览版 | 规划交接、模型选择和并行写入 | 借鉴思路 |
