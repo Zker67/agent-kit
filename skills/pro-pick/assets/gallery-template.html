@@ -395,7 +395,7 @@ try {
     --measure: 1100px;
   }
   .canvas:has(.slot.question-card:not(.hidden)):not(:has(.slot:not(.question-card,.hidden))) { --measure:720px; }
-  .canvas:has(.preset-batch:not(.hidden)) { --measure:clamp(680px,98vh,1020px); }
+  .quiz .canvas:has(.preset-batch:not(.hidden)) { --measure:clamp(680px,98vh,1020px); }
   .quiz .canvas:has(.preset-batch:not(.hidden)) { padding-block:10px 24px; }
   .quiz .canvas:has(.preset-batch:not(.hidden)) #progress { margin-bottom:8px; }
   .slot-scroll { display:flow-root; }
@@ -1304,18 +1304,26 @@ try {
     place-items: center;
     padding: 12px;
   }
+  .lb-stage > .curtain-box { width:100%; height:100%; }
   .curtain-layer img { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
-  .curtain-top { clip-path: inset(0 50% 0 0); }
+  .wipe { position:relative; --split:50%; }
+  .wipe > .wipe-left { clip-path:inset(0 calc(100% - var(--split)) 0 0); }
+  .wipe > .wipe-right { clip-path:inset(0 0 0 var(--split)); }
+  .wipe.rv-split, .wipe.rv-pair { grid-template-columns:minmax(0,1fr); }
+  .wipe > :is(.rv-window,.rv-tool) { grid-area:1/1; }
+  .wipe .wipe-right .rv-side-name { left:auto; right:8px; }
+  .wipe.rv-pair button.rv-tool { padding:0; }
+  .wipe.rv-pair button.rv-tool span { position:absolute; top:8px; left:8px; padding:4px 8px; background:#151515b0; border-radius:8px; }
+  .wipe.rv-pair button.wipe-right span { left:auto; right:8px; }
   .curtain-line {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 2px;
-    background: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
-    pointer-events: none;
+    position:absolute; inset:0 auto 0 var(--split); width:32px; transform:translateX(-50%);
+    cursor:ew-resize; touch-action:none; user-select:none; z-index:3;
   }
+  .curtain-line::before {
+    content:''; position:absolute; left:calc(50% - 1px); top:0; bottom:0; width:2px;
+    background:#fffe; box-shadow:0 0 6px #0008;
+  }
+  .curtain-line:focus-visible .curtain-knob { outline:3px solid var(--brand); outline-offset:2px; }
   .curtain-knob {
     position: absolute;
     top: 50%;
@@ -1546,7 +1554,7 @@ try {
   .rv-side .context-name { display:none; }
   .rv-side .slot-head h2 { display:inline; vertical-align:middle; font-size:clamp(19px,1.75vw,24px); }
   .rv-side .slot-ai { margin:20px 0 14px; }
-  .rv-side select { color:var(--ink-2); background:transparent; border:0; font-family:inherit; cursor:pointer; }
+  .rv-side select { color:var(--ink-2); background-color:transparent; border:0; font-family:inherit; cursor:pointer; }
   .rv-side .rv-row { margin-top:10px; }
   .rv-origin { margin-left:auto; }
   .rv-side audio { width:100%; margin-top:12px; }
@@ -1563,6 +1571,103 @@ try {
     .rv-tools .rv-tool { padding-inline:8px; }
     .rv-time { display:none; }
     .rv-surface { min-height:1px; }
+  }
+  .rv-split { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:2px; align-items:center; }
+  .rv-window { position:relative; overflow:hidden; }
+  .rv-side-name { position:absolute; top:8px; left:8px; pointer-events:none; background:#161616ad; color:#fff; padding:3px 8px; font-size:12px; border-radius:8px; max-width:90%; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+  .rv-window:has(.annotating) .rv-side-name { display:none; }
+  .rv-extras:not(:empty) { margin-top:6px; }
+  .rv-select { font:inherit; font-size:13px; color:var(--ink-2); cursor:pointer; border:0; border-radius:12px; min-height:32px; padding-inline:8px; background:var(--surface-2); min-width:0; max-width:100%; text-overflow:ellipsis; }
+  select.rv-select, .rv-side select.rv-tool, #lbDlg select.rv-select {
+    appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-size:16px;
+    background-position:right 9px center;
+    padding-inline:12px 32px;
+    border-radius:10px;
+    line-height:20px;
+    text-overflow:ellipsis;
+  }
+  @media (forced-colors:active) {
+    select.rv-select, .rv-side select.rv-tool, #lbDlg select.rv-select { appearance:auto; background-image:none; padding-right:6px; }
+  }
+  .two-axes { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .switch { padding:3px; min-width:0; max-width:100%; border-radius:11px; }
+  .switch button { min-width:0; line-height:20px; font-size:13px; padding:3px 11px; border-radius:8px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .view-switch button { justify-content:center; gap:6px; }
+  .view-switch svg.i { font-size:16px; }
+  .view-switch .on svg.i { color:var(--brand); }
+  .switch button.on { box-shadow:0 1px 4px #0002; }
+  .switch button:focus-visible { outline-offset:-2px; }
+  .lb-pane-head .switch, .curtain-bar .switch { max-width:min(260px,60%); vertical-align:middle; }
+  #lbDlg .switch { background:#333; }
+  #lbDlg .switch button { color:#bbb; }
+  #lbDlg .switch button.on { color:white; background:#505050; }
+  .rv-side select option, .rv-select option { color:var(--ink); background:var(--surface); }
+  .rv-view:fullscreen .rv-stage:has(.rv-split:not(.wipe) .rv-window:not([hidden]) + .rv-window:not([hidden])) { width:100%; }
+  .rv-pins { max-height:32dvh; overflow:auto; }
+  .rv-pins .rv-tool { overflow-wrap:anywhere; }
+  @media (max-width:540px) {
+    .rv-split { grid-auto-flow:row; }
+    .rv-select { max-width:49%; }
+    .rv-extras .rv-tool { padding-inline:6px; }
+  }
+
+  #listTools { flex-wrap:wrap; gap:8px; }
+  #listTools .search-box { min-width:110px; flex-basis:160px; margin-right:auto; }
+  .smart-tools { display:flex; gap:8px; min-width:0; align-items:center; }
+  .smart-tools > * { flex:none; white-space:nowrap; max-width:100%; }
+  #progress:has(.two-axes) .smart-tools { max-width:70%; }
+  #progress .smart-tools { margin-left:auto; flex-shrink:0; max-width:48%; }
+  .changes { color:var(--ink-2); font-size:13px; line-height:1.65; margin:8px 0; }
+  .changes p, #auditBody p { margin:6px 0; white-space:pre-line; overflow-wrap:anywhere; }
+  #auditBody section { padding:14px 0; border-bottom:1px solid var(--border); font-size:14px; line-height:1.6; }
+  #auditBody small { color:var(--ink-2); }
+  .jump { text-align:left; color:var(--accent-ink); font-weight:550; padding:3px 0; width:fit-content; max-width:100%; overflow-wrap:anywhere; }
+  #auditBody .jump { margin-right:14px; }
+  .jump:hover { text-decoration:underline; text-underline-offset:3px; }
+  .long-form .answer { font-size:15px; line-height:1.62; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .long-form .answer div:not(.copy-change) { color:var(--ink-2); }
+  .long-form .copy-change { color:var(--ink); background:var(--brand-soft); border-radius:4px; }
+  .slot.long-form .caption { --gap:10px; --inset:12px; --pad:12px; }
+  .long-form .answer div { padding-inline:4px; margin-inline:-4px; }
+  @media (min-width:1000px) {
+    .canvas:has(.slot.long-form:not(.hidden)):not(:has(.slot:not(.question-card,.hidden))) { --measure:1180px; }
+    .slot.long-form .cands:not(.n1) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .slot.long-form .cands.n3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .long-form .cand { display:grid; grid-row:span 3; grid-template-rows:subgrid; }
+    .long-form .caption { grid-row:span 3; grid-template-rows:subgrid; }
+    .long-form .cand-body { display:contents; }
+    .long-form .cand-head { grid-column:2; }
+    .long-form .answer { grid-column:1/-1; margin-right:-32px; padding-top:6px; }
+    .long-form .cand-label { line-height:1.6; padding-top:3px; }
+  }
+  .fallback .media::after { content:'主视角'; position:absolute; bottom:6px; right:6px; color:white; background:#0009; font-size:12px; padding:2px 6px; border-radius:5px; }
+  .wall .stream { display:grid; grid-template-columns:repeat(auto-fill,minmax(106px,1fr)); gap:8px; }
+  .wall .stream .slot:not(.hidden), .wall .slot-scroll, .wall .slot .cands { display:contents; }
+  .wall .stream .slot-scroll > :not(.cands), .wall .group-divider, .wall .slot-acts, .wall .cand-fab { display:none; }
+  .wall .cand::after { content:attr(data-caption); padding:6px; font-size:12px; line-height:1.4; text-align:center; }
+  .wall .cand.flagged::after { background:var(--reject); color:white; }
+  .wall .cand { position:relative; border-radius:9px; cursor:pointer; }
+  .wall .media.image { aspect-ratio:1; }
+  .wall .cand.flagged { border-color:var(--reject); }
+  .wall .slot .cand .caption { display:block; position:absolute; inset:0; padding:0; }
+  .wall .caption > :not(.choice) { display:none; }
+  .wall .caption .choice { position:absolute; inset:0; width:100%; height:100%; opacity:0; }
+  .wall .cand:has(.choice:focus-visible) { outline:2px solid var(--brand); }
+  .wall .cand::after { pointer-events:none; }
+  @media (max-width:640px) {
+    #listTools { gap:4px; }
+    #progress { gap:6px; }
+    .smart-tools .rv-select { max-width:140px; }
+    #progress .smart-tools { flex-wrap:wrap; justify-content:flex-end; }
+    #progress:has(.two-axes) { flex-wrap:wrap; }
+    #progress:has(.two-axes) .smart-tools { flex-basis:100%; max-width:100%; justify-content:start; }
+    .switch button { padding-inline:8px; }
+    .view-switch { width:100%; }
+    .view-switch button { flex:1; padding-inline:3px; min-height:32px; gap:4px; }
+    .two-axes { gap:4px; }
   }
 </style>
 </head>
@@ -1674,6 +1779,14 @@ try {
   </form>
 </dialog>
 
+<dialog id="auditDlg" closedby="any" aria-labelledby="auditTitle">
+  <div class="dlg-head">
+    <h1 id="auditTitle">上轮意见与回应</h1>
+    <button class="icon-btn" type="button" data-close aria-label="关闭"><i data-i="x"></i></button>
+  </div>
+  <div class="dlg-body" id="auditBody"></div>
+</dialog>
+
 <!-- Keyboard Shortcuts Dialog -->
 <dialog id="helpDlg" closedby="any" aria-labelledby="helpTitle">
   <div class="dlg-head">
@@ -1747,6 +1860,11 @@ try {
     'pause': '<rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/>',
     'repeat': '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
     'pen': '<path d="M12 20h9"/><path d="M16.4 3.6a2 2 0 1 1 2.8 2.8L7.5 18.1 3 19l.9-4.5Z"/>',
+    'side-by-side': '<rect x="2" y="4" width="8" height="16" rx="2"/><rect x="14" y="4" width="8" height="16" rx="2"/>',
+    'split-view': '<path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4m8 0h4a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4M12 2v7m0 6v7"/><circle cx="12" cy="12" r="3"/>',
+    'before-view': '<rect x="2" y="4" width="20" height="16" rx="3"/><path fill="currentColor" stroke="none" d="M5 4h7v16H5q-3 0-3-3V7q0-3 3-3"/>',
+    'after-view': '<rect x="2" y="4" width="20" height="16" rx="3"/><path fill="currentColor" stroke="none" d="M19 4h-7v16h7q3 0 3-3V7q0-3-3-3"/>',
+    'divider': '<path d="m8 8-4 4 4 4m8-8 4 4-4 4"/>',
     'chevron-left': '<path d="m15 18-6-6 6-6"/>',
     'chevron-right': '<path d="m9 18 6-6-6-6"/>',
     'alert': '<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4M12 17h.01"/>',
@@ -1818,7 +1936,9 @@ try {
 
   /* ---------- data & presets ---------- */
   var M = JSON.parse($('manifest').textContent);
-  var slots = M.slots || [];
+  var allSlots = new Map(M.slots.map(s => [s.id,s]));
+  var slots = M.slots.filter(s => !s.referenceFor);
+  for (var ref of M.slots) if (ref.referenceFor) allSlots.get(ref.referenceFor).reference = ref;
   var KEY = 'pro-pick:' + M.id + ':r' + (M.round || 1);
   var prior = new Map((Array.isArray(M.previous?.decisions) ? M.previous.decisions : []).map(d => [d.id,d]));
   var baseline = new Map();
@@ -1829,6 +1949,27 @@ try {
   var groups = new Set(slots.map(s => s.group).filter(Boolean));
   var state = new Map(), groupNotes = new Map(), overall = '';
   var historyStack = [], editing = null;
+  var blindSlots = slots.filter(s => !isReview(s) && (s.blind ?? M.blind));
+  var originals = new Map(), unmasked = false;
+  for (var s of blindSlots) {
+    var orderKey = KEY + ':order:' + s.id, order;
+    try { order = JSON.parse(localStorage.getItem(orderKey)); } catch { order = null; }
+    var ids = s.candidates.map(c => c.id);
+    if (!Array.isArray(order) || order.length !== ids.length || !ids.every(id => order.includes(id))) {
+      order = ids.slice();
+      for (var j = order.length-1; j > 0; j--) {
+        var k = Math.floor(Math.random()*(j+1));
+        [order[j],order[k]] = [order[k],order[j]];
+      }
+      try { localStorage.setItem(orderKey,JSON.stringify(order)); } catch {}
+    }
+    s.candidates.sort((a,b) => order.indexOf(a.id)-order.indexOf(b.id));
+    s.candidates.forEach((c,j) => {
+      originals.set(c,{label:c.label,facts:c.facts,source:c.source,license:c.license});
+      Object.assign(c,{label:'方案 ' + (j < 26 ? String.fromCharCode(65+j) : j+1),facts:null,source:null,license:null});
+    });
+  }
+  function masked(s) { return !unmasked && blindSlots.includes(s); }
   var focusIds = sampleIds();
   var current = 0, filter = M.review === 'all' ? 'all' : 'sample';
   var query = '', activeMedia = [], visible = [];
@@ -1866,12 +2007,26 @@ try {
       frames.unshift({src:c.src,label:c.label || '原图'});
     return frames;
   }
+  function answerVerdict(s,answer) {
+    return ({keep:'保留',redo:'重做'})[s.answerActions?.[answer]] || null;
+  }
   function reviewData(s,d,check,str,flag,history = false) {
     check(d?.id === s.id, s.name + ' 的反馈不匹配');
     flag(d.reviewed); flag(d.changed); flag(d.issue); flag(d.more);
     str(d.note); str(d.interpretation);
     var media = s.candidates[0], frames = reviewFrames(s);
     var answer = d.answer ?? null, verdict = d.verdict ?? (d.chosen ? '保留' : d.more ? '重做' : null);
+    var mapped = !history && answerVerdict(s,answer);
+    if (mapped) {
+      check(!verdict || verdict === mapped, s.name + ' 的回答与处理意见冲突');
+      verdict = mapped;
+    }
+    if (!history) for (var [key,value] of Object.entries({referenceFor:s.referenceFor,media:media.src,
+        clipFrames:s.clip,sourceFrames:media.frames})) {
+      check(!(key in d) || JSON.stringify(d[key]) === JSON.stringify(value), s.name + ' 的素材与本轮不符');
+    }
+    if (!history && s.referenceFor)
+      check(!answer && !verdict && !d.issue, '对照视频不单独作答');
     check(answer === null || (history ? str(answer).trim() : (s.options || []).includes(answer)), s.name + ' 的回答不在选项中');
     check([null,'保留','微调','重做','再看'].includes(verdict), s.name + ' 的处理意见无效');
     var more = ['微调','重做'].includes(verdict);
@@ -1882,9 +2037,16 @@ try {
         p = {...p,src:'../'+p.src};
       var still = frames.find(f => f.src === p?.src);
       var movie = s.clip && p?.src === media.src && Number.isInteger(p.frame) && p.frame >= s.clip[0] && p.frame < s.clip[1];
+      var coords = 'x' in p || 'y' in p;
+      var pos = coords && [p.x,p.y].every(v => Number.isFinite(v) && v >= 0 && v <= 1);
+      var timed = movie && (p.track === '原声' || s.tracks?.some(t => t.label === p.track));
       check((movie || still && (p.frame ?? null) === (still.frame ?? null)) &&
-        [p.x,p.y].every(v => Number.isFinite(v) && v >= 0 && v <= 1), s.name + ' 的画面或标记位置无效');
-      return {src:p.src,frame:p.frame ?? null,x:p.x,y:p.y,note:str(p.note)};
+        (pos || !coords && timed) && (!('track' in p) || timed) &&
+        (!('candidate' in p) || p.candidate === media.id) && (!('side' in p) || p.side === media.label) &&
+        (!('order' in p) || Number.isInteger(p.order) && p.order >= 0) &&
+        (!('sourceFrame' in p) || movie && p.sourceFrame === (media.frames || s.clip)[0]+p.frame-s.clip[0]),
+        s.name + ' 的音轨、帧号或标记位置无效');
+      return {...p,frame:p.frame ?? null,note:str(p.note)};
     });
     if (history) return {id:s.id,answer,verdict,more,chosen:d.chosen ?? null,priority:flag(d.priority),
       pins,note:str(d.note),interpretation:str(d.interpretation)};
@@ -1913,31 +2075,58 @@ try {
     var x = st(s.id);
     x.candidateNotes = x.candidateNotes.filter(n => n.id !== item.id);
     if (item.issue || item.note.trim()) x.candidateNotes.push(item);
+    var c = s.candidates.find(v => v.id === item.id);
+    if (item.issue || item.note.trim() || chosenList(s).includes(item.id)) {
+      if (c?.view) (x.views ||= {})[item.id] = c.view;
+    } else if (x.views) delete x.views[item.id];
   }
   function statusOf(s) {
     var x = st(s.id);
     if (x.more) return 'more';
     if (x.issue) return 'issue';
     if (x.answer || chosenList(s).length) return 'chosen';
-    if (x.priority || x.pins?.length || x.verdict) return 'note';
+    if (x.priority || x.pins?.length || x.verdict || x.referenceNote || x.referencePriority || x.referenceDetails?.candidateNotes?.length) return 'note';
     if (x.candidateNotes.some(n => n.issue)) return 'issue';
     return x.note.trim() || x.candidateNotes.length ? 'note' : '';
   }
+  function signature(row) {
+    var views = Object.fromEntries(Object.entries(row.views || {}).filter(([id]) =>
+      row.chosen === id || Array.isArray(row.chosen) && row.chosen.includes(id) || row.candidateNotes.some(n => n.id === id)));
+    return JSON.stringify({...row,views},(_,v) => v && typeof v === 'object' && !Array.isArray(v)
+      ? Object.fromEntries(Object.keys(v).sort().map(k => [k,v[k]])) : v);
+  }
+  function edited(s) {
+    return baseline.has(s.id) ? baseline.get(s.id) !== signature(st(s.id)) : !!statusOf(s);
+  }
   function buildResult() {
     return {
-      id:M.id, round:M.round || 1, overall,
+      id:M.id, round:M.round || 1, overall, intent:M.intent,
       groupNotes:Array.from(groupNotes, ([group,note]) => ({group,note})).filter(n => n.note.trim()),
-      decisions:slots.filter(s => statusOf(s) || baseline.has(s.id)).map(s => {
+      decisions:slots.filter(s => statusOf(s) || baseline.has(s.id)).flatMap(s => {
         var d = {...st(s.id)};
+        if (!isReview(s) && M.initialFeedback) Object.assign(d,{changed:edited(s),reviewed:!!statusOf(s)});
         if (isReview(s)) {
-          var changed = baseline.get(s.id) !== JSON.stringify(st(s.id));
+          var changed = edited(s), ref = s.reference;
+          if (ref) {
+            var other = ref.candidates[0], pins = d.pins.map((p,order) => ({...p,order}));
+            var rightPins = pins.filter(p => p.src === other.src);
+            if (rightPins.length || d.referenceNote || d.referencePriority || d.referenceDetails)
+              var reference = {...d.referenceDetails,id:ref.id,referenceFor:s.id,media:other.src,clipFrames:ref.clip,sourceFrames:other.frames,
+                fps:ref.fps ?? M.fps, pins:rightPins,note:d.referenceNote || '',priority:!!d.referencePriority};
+            d.pins = pins.filter(p => p.src !== other.src);
+            delete d.referenceNote;
+            delete d.referencePriority;
+            delete d.referenceDetails;
+          }
           Object.assign(d, {name:s.name,group:s.group,question:s.question ?? null,reviewed:!!statusOf(s),
             media:s.candidates[0].src, audio:s.audio, stills:reviewFrames(s).map(f => f.src),
-            clipFrames:s.clip, fps:s.clip ? M.fps : undefined, ...(M.initialFeedback ? {changed} : {})});
+            clipFrames:s.clip, sourceFrames:s.candidates[0].frames, fps:s.clip ? s.fps ?? M.fps : undefined, ...(M.initialFeedback ? {changed} : {})});
         }
         if (!d.issue) delete d.issue;
         if (!d.candidateNotes.length) delete d.candidateNotes;
-        return d;
+        if (d.views) d.views = Object.fromEntries(Object.entries(d.views).filter(([id]) =>
+          chosenList(s).includes(id) || d.candidateNotes?.some(n => n.id === id)));
+        return reference ? [d,reference] : [d];
       })
     };
   }
@@ -1955,7 +2144,7 @@ try {
       notes.set(g.group, g.note);
     }
     for (var d of data.decisions) {
-      var s = byId.get(d.id);
+      var s = allSlots.get(d.id);
       check(s && !next.has(d.id), '项目不存在或重复：' + d.id);
       var ids = new Set(s.candidates.map(c => c.id));
       var multi = isMulti(s), selected = d.chosen ?? (multi ? [] : null);
@@ -1981,9 +2170,27 @@ try {
         selected = multi ? [] : null;
       }
       var row = {id:d.id, chosen:selected, note:str(d.note), more:flag(d.more), issue:flag(d.issue), candidateNotes:cn};
+      if (d.views !== undefined) {
+        check(d.views && !Array.isArray(d.views) && typeof d.views === 'object' &&
+          Object.entries(d.views).every(([id,v]) => ids.has(id) && str(v).trim()), '视角记录格式错误');
+        row.views = {...d.views};
+      }
       if (isReview(s)) Object.assign(row,reviewData(s,d,check,str,flag));
       else check(d.answer == null && !d.pins?.length && !d.priority && !d.verdict, s.name + ' 需要评测预设');
       next.set(d.id,row);
+    }
+    for (var main of slots) if (main.reference) {
+      var other = next.get(main.reference.id), row = next.get(main.id) || blank(main);
+      if (other) {
+        row.pins.push(...other.pins);
+        if (other.note) row.referenceNote = other.note;
+        if (other.priority) row.referencePriority = true;
+        if (other.candidateNotes.length || other.previousFeedback || other.views)
+          row.referenceDetails = {candidateNotes:other.candidateNotes,previousFeedback:other.previousFeedback,views:other.views};
+        next.delete(main.reference.id);
+        next.set(main.id,row);
+      }
+      row.pins.sort((a,b) => (a.order ?? 0)-(b.order ?? 0)).forEach(p => delete p.order);
     }
     return {next, notes, overall:str(data.overall)};
   }
@@ -1997,7 +2204,7 @@ try {
       restore(validate(M.initialFeedback));
       state.forEach((d,id) => {
         var s = byId.get(id);
-        if (isReview(s) && statusOf(s)) baseline.set(id,JSON.stringify(d));
+        if (statusOf(s)) baseline.set(id,signature(d));
       });
     } catch (e) { storageWarning = '初始反馈无效 · ' + e.message; }
   }
@@ -2040,7 +2247,11 @@ try {
       save();
       updateOverview();
     };
-    field.onblur = function () { editing = null; };
+    field.onblur = function () {
+      if (editing !== field) return;
+      editing = null;
+      if (selection || filter === 'feedback') requestAnimationFrame(updateOverview);
+    };
   }
 
   function resolvePreset(s) {
@@ -2085,6 +2296,48 @@ try {
     return out;
   }
 
+  function divider(box,left,right,handleOnly = false) {
+    var handle = el('div','curtain-line');
+    handle.append(withIcon(el('span','curtain-knob'),'divider'));
+    handle.tabIndex = 0;
+    handle.setAttribute('role','slider');
+    handle.setAttribute('aria-label','前后分割线');
+    handle.setAttribute('aria-valuemin','0');
+    handle.setAttribute('aria-valuemax','100');
+    left.classList.add('wipe-left');
+    right.classList.add('wipe-right');
+    box.classList.add('wipe');
+    box.append(handle);
+    var pos = 50;
+    function move(value) {
+      pos = Math.max(0,Math.min(100,Math.round(value)));
+      box.style.setProperty('--split',pos+'%');
+      handle.setAttribute('aria-valuenow',String(pos));
+      handle.setAttribute('aria-valuetext','左侧 '+pos+'%，右侧 '+(100-pos)+'%');
+    }
+    var drag = handleOnly ? handle : box;
+    function slide(ev) {
+      var r = box.getBoundingClientRect();
+      if (r.width) move(100*(ev.clientX-r.left)/r.width);
+    }
+    drag.onpointerdown = ev => {
+      if (ev.button !== 0 || !ev.isPrimary) return;
+      ev.preventDefault();
+      drag.setPointerCapture(ev.pointerId);
+      handle.focus({preventScroll:true});
+      slide(ev);
+    };
+    drag.onpointermove = ev => { if (drag.hasPointerCapture(ev.pointerId)) slide(ev); };
+    handle.onkeydown = ev => {
+      var step = ev.shiftKey ? 10 : 2;
+      var next = {ArrowLeft:pos-step,ArrowRight:pos+step,Home:0,End:100,Enter:50}[ev.key];
+      if (next != null) { ev.preventDefault(); move(next); }
+    };
+    handle.ondblclick = () => move(50);
+    move(pos);
+    return handle;
+  }
+
   function renderInlineCompare(s) {
     var cands = s.candidates || [];
     if (cands.length < 2) return null;
@@ -2098,23 +2351,11 @@ try {
       var box = el('div', 'ic-curtain');
       var layerR = el('div', 'curtain-layer'); layerR.appendChild(previewImage(b));
       var layerL = el('div', 'curtain-layer curtain-top'); layerL.appendChild(previewImage(a));
-      var line = el('div', 'curtain-line');
-      var knob = el('div', 'curtain-knob'); knob.innerHTML = icon('sliders');
-      box.appendChild(layerR); box.appendChild(layerL); box.appendChild(line); box.appendChild(knob);
+      box.append(layerR,layerL);
+      divider(box,layerL,layerR);
       box.appendChild(el('span', 'ic-tag left', '1 · ' + (a.label || a.id)));
       box.appendChild(el('span', 'ic-tag right', '2 · ' + (b.label || b.id)));
 
-      var dragging = false;
-      function move(ev) {
-        var r = box.getBoundingClientRect();
-        var p = Math.max(2, Math.min(98, ((ev.clientX - r.left) / r.width) * 100));
-        layerL.style.clipPath = 'inset(0 ' + (100 - p) + '% 0 0)';
-        line.style.left = p + '%';
-        knob.style.left = p + '%';
-      }
-      box.onpointerdown = function (ev) { dragging = true; box.setPointerCapture(ev.pointerId); move(ev); };
-      box.onpointermove = function (ev) { if (dragging) move(ev); };
-      box.onpointerup = function () { dragging = false; };
       wrap.appendChild(head); wrap.appendChild(box);
       return wrap;
     }
@@ -2190,9 +2431,10 @@ try {
     searchInput.value = ''; query = ''; searchBox.classList.remove('has-val'); updateOverview(); resetScroll(); searchInput.focus();
   };
 
-  var quiz = hasReviews ? Array.from(focusIds,id => slots.indexOf(byId.get(id))) :
-    slots.flatMap((s,i) => focusIds.has(s.id) ? [i] : []);
-  current = quiz.find(i => !statusOf(slots[i])) ?? quiz[0] ?? 0;
+  var quiz = Array.from(focusIds,id => slots.indexOf(byId.get(id)));
+  var preferred = quiz.findIndex(i => slots[i].id === M.startAt);
+  if (preferred > 0) quiz.unshift(...quiz.splice(preferred,1));
+  current = (preferred >= 0 ? quiz[0] : quiz.find(i => !statusOf(slots[i]))) ?? quiz[0] ?? 0;
   var steps = quiz.map((i,k) => {
     var b = el('button');
     b.type = 'button';
@@ -2404,7 +2646,11 @@ try {
   /* ---------- clip and keyframe review ---------- */
   function pinTitle(s,p) {
     var frame = reviewFrames(s).find(f => f.src === p.src);
-    return (frame?.label || (frame ? '截图' : '录像')) + (p.frame == null ? '' : ' · ' + p.frame + ' 帧');
+    var label = p.track || (s.reference && (s.blind ?? M.blind) ? (p.src === s.reference.candidates[0].src ? 'A' : 'B') : s.reference && p.side) || frame?.label || (frame ? '截图' : '录像');
+    if (p.frame == null) return label;
+    var clip = p.src === s.reference?.candidates[0].src ? s.reference.clip : s.clip;
+    var time = frame ? '' : ' · ' + ((p.frame-clip[0])/(s.fps ?? M.fps)).toFixed(2) + 's';
+    return label + time + ' · ' + (p.sourceFrame ?? p.frame) + ' 帧';
   }
   function reviewButton(text,title,fn,glyph) {
     var b = el('button','rv-tool');
@@ -2420,7 +2666,16 @@ try {
     if (!answer) return;
     remember();
     var x = st(s.id);
+    var wasMapped = answerVerdict(s,x.answer);
     x.answer = x.answer === answer ? null : answer;
+    var mapped = answerVerdict(s,x.answer);
+    if (mapped || wasMapped) {
+      x.verdict = mapped;
+      x.more = mapped === '重做';
+      x.chosen = mapped === '保留' ? s.candidates[0].id : null;
+      x.issue = false;
+      if (x.chosen) saveDetail(s,{...detail(s,x.chosen),issue:false});
+    }
     commitSlot(s);
     if (x.answer && filter === 'sample') navigate(i,1);
   }
@@ -2481,10 +2736,11 @@ try {
         else b.firstChild.textContent = String.fromCharCode(65+j);
       });
       origin.textContent = baseline.has(s.id)
-        ? (!statusOf(s) ? '已撤回' : baseline.get(s.id) === JSON.stringify(x) ? '已有反馈' : '已更新')
+        ? (!statusOf(s) ? '已撤回' : !edited(s) ? '已有反馈' : '已更新')
         : statusOf(s) ? '已记录' : '';
       priority.setAttribute('aria-pressed',String(x.priority));
       verdict.value = x.verdict || '';
+      verdict.hidden = !!answerVerdict(s,x.answer) || !!s.options?.length && s.options.every(a => answerVerdict(s,a));
       past.hidden = !before;
       if (before) {
         past.replaceChildren(el('summary',null,'上轮反馈'));
@@ -2499,7 +2755,7 @@ try {
     return panel;
   }
   function reviewViewer(s,card) {
-    var frames = reviewFrames(s), c = s.candidates[0], fps = M.fps;
+    var frames = reviewFrames(s), c = s.candidates[0], fps = s.fps ?? M.fps;
     var [start,end] = s.clip || [0,0];
     var root = el('div','rv-view'), stage = el('div','rv-stage'), surface = el('div','rv-surface');
     var player = el('div','rv-row rv-player'), tools = el('div','rv-row rv-tools');
@@ -2508,6 +2764,164 @@ try {
     var layer = el('div','rv-layer'), error = el('div','rv-error','画面无法加载，请检查媒体文件');
     var mode, marks = false, loop = true, at = start, raf = 0;
     var blind = s.blind ?? M.blind, tabs = new Map();
+    var ref = s.reference, other = ref?.candidates[0], refFps = ref?.fps ?? fps;
+    var before = ref && video ? el('video') : null;
+    var compare = el('div','rv-split'), left = el('div','rv-window'), right = el('div','rv-window');
+    var alt = el('div','rv-surface'), altLayer = el('div','rv-layer');
+    var refError = el('div','rv-error','对照录像无法加载');
+    var moments = blind ? [] : s.moments || [], closeups = blind ? [] : s.closeups || [];
+    var tracks = s.tracks || [], track = 0, audio, audible = false;
+    var crop, event, span, view = '并排', waiting = false;
+    var extras = el('div','rv-row rv-extras');
+    function picker(title,options,onChange) {
+      var select = control(title,options.map((label,i) => [label,label]),() => onChange(select.selectedIndex),
+        options.length === 2 || title === '对照方式');
+      select.title = title;
+      extras.append(select);
+      return select;
+    }
+    function sizeWindow(win,inner,media) {
+      if (mode !== -1 || !crop || !media.videoWidth) {
+        win.style.aspectRatio = '';
+        inner.removeAttribute('style');
+        return;
+      }
+      var [x,y,w,h] = crop.rect;
+      var sx = video.videoWidth || media.videoWidth, sy = video.videoHeight || media.videoHeight;
+      win.style.aspectRatio = w + '/' + h;
+      Object.assign(inner.style,{position:'absolute',width:100*sx/w+'%',height:100*sy/h+'%',
+        left:-100*x/w+'%',top:-100*y/h+'%'});
+    }
+    function layout() {
+      var motion = mode === -1;
+      if (split) {
+        split.hidden = !motion || view !== '分割';
+        compare.classList.toggle('wipe',!split.hidden);
+      }
+      left.hidden = !motion || !before || view === '当前';
+      right.hidden = motion && view === '对照';
+      if (video) {
+        sizeWindow(right,surface,video);
+        if (before) sizeWindow(left,alt,before);
+      }
+    }
+    function refAt(frame) {
+      return Math.min(ref.clip[1]-1,ref.clip[0]+Math.round((frame-start)*refFps/fps));
+    }
+    function sync(force = false) {
+      var t = video.currentTime;
+      // All followers share one clock. Lock exact frames on seeks, tolerate small playback jitter.
+      if (before?.readyState) {
+        var target = force ? (refAt(at)+.01)/refFps : Math.max(0,t-start/fps)+ref.clip[0]/refFps;
+        var last = (ref.clip[1]-1+.01)/refFps;
+        if (force || (!before.seeking && Math.abs(before.currentTime-target) > 1/refFps))
+          before.currentTime = Math.min(last,target);
+        if (target >= last) before.pause();
+      }
+      if (audio?.readyState && (force || (!audio.seeking && Math.abs(audio.currentTime-t) > .06)))
+        audio.currentTime = t;
+    }
+    function pauseFollowers() {
+      before?.pause();
+      audio?.pause();
+    }
+    function follow() {
+      if (mode !== -1 || video.paused || waiting) return;
+      if (before && refAt(at) < ref.clip[1]-1 && before.paused)
+        before.play().catch(e => { if (e.name !== 'AbortError') refError.hidden = false; });
+      if (audio && audible && audio.paused)
+        audio.play().catch(e => { if (e.name !== 'AbortError') toast('无法播放音轨'); });
+    }
+    function volume(on) {
+      audible = on;
+      video.muted = !on || !!track;
+      sound.replaceChildren(iconEl(on ? 'sound' : 'mute'));
+      sound.setAttribute('aria-pressed',String(on));
+      if (audio) {
+        if (!on) audio.pause();
+        else { sync(true); follow(); }
+      }
+    }
+    function selectTrack(index) {
+      if (track !== index) {
+        audio?.pause();
+        track = index;
+        audio = index ? el('audio') : null;
+        if (audio) {
+          audio.playbackRate = video.playbackRate;
+          audio.onloadedmetadata = () => { sync(true); follow(); };
+          audio.src = tracks[index-1].src;
+        }
+      }
+      if (trackPicker) trackPicker.selectedIndex = index;
+      volume(true);
+    }
+    function setSpan(next) {
+      span = next;
+      if (shortLoop) shortLoop.setAttribute('aria-pressed',String(!!span));
+    }
+    function cue(item,detail) {
+      video.pause();
+      setSpan(null);
+      crop = detail ? item : null;
+      event = detail ? null : item;
+      if (momentPicker && detail) momentPicker.selectedIndex = 0;
+      if (cropPicker && !detail) cropPicker.selectedIndex = 0;
+      layout();
+      if (item) seek(item.at);
+      else draw();
+    }
+    if (before) {
+      before.muted = before.playsInline = true;
+      before.preload = 'metadata';
+      if (filter !== 'sample') before.setAttribute('loading','lazy');
+      before.onloadedmetadata = () => { layout(); sync(true); follow(); };
+      before.onerror = () => { refError.hidden = false; };
+      refError.hidden = true;
+      alt.append(before,altLayer);
+      left.append(alt,el('span','rv-side-name',blind ? 'A' : other.label || '对照'),refError);
+      var label = el('span','rv-side-name',blind ? 'B' : c.label || '当前');
+      right.append(label);
+      var split = divider(compare,left,right,true);
+      var viewPicker = picker('对照方式',['并排','分割',blind ? 'A' : other.label,blind ? 'B' : c.label],i => {
+        view = ['并排','分割','对照','当前'][i];
+        layout();
+      });
+      viewPicker.classList.add('view-switch');
+      ['side-by-side','split-view','before-view','after-view'].forEach((glyph,i) =>
+        viewPicker.children[i].prepend(iconEl(glyph)));
+    }
+    if (moments.length) {
+      var momentPicker = picker('关键事件',['关键事件',...moments.map(m => m.title)],i => cue(moments[i-1],false));
+    }
+    if (closeups.length) {
+      var cropPicker = picker('局部放大',['全画面',...closeups.map(m => m.name)],i => cue(closeups[i-1],true));
+    }
+    if (tracks.length) {
+      var trackPicker = picker('音轨',['原声',...tracks.map(t => t.label)],i => {
+        selectTrack(i);
+        var entry = tracks[i-1]?.at;
+        if (entry != null && at < entry) { setSpan(null); seek(entry); }
+      });
+      var audioPin = reviewButton('记时间','标记当前音轨时间',() => {
+        video.pause();
+        addPin({src:c.src,frame:at,track:track ? tracks[track-1].label : '原声',note:''});
+      });
+      extras.append(audioPin);
+    }
+    if (moments.length || closeups.length || tracks.length || before) {
+      var shortLoop = reviewButton('短循环','循环当前事件或前后各一秒',() => {
+        if (span) { setSpan(null); return; }
+        var a = event?.at ?? crop?.at ?? at;
+        setSpan([Math.max(start,a-Math.round(fps*(event ? .4 : 1))),
+          Math.min(end,event?.end ?? a+Math.round(fps))]);
+        seek(span[0]); run();
+      });
+      extras.append(reviewButton('提前回放','从一秒前播放',() => {
+        var a = event?.at ?? crop?.at ?? at;
+        setSpan(null); seek(a-Math.round(fps)); run();
+      }),shortLoop);
+    }
     var canMark = !blind && frames.some(f => f.boxes?.length);
     var toggle = reviewButton('看框','查看 AI 标框',() => {
       marks = !marks;
@@ -2522,6 +2936,7 @@ try {
       annotating = on;
       if (on) video?.pause();
       annotate.setAttribute('aria-pressed',String(on));
+      alt.classList.toggle('annotating',on);
       surface.classList.toggle('annotating',on);
       surface.title = on ? '点击标记位置' : mode === -1 ? '点击播放或暂停' : '';
     }
@@ -2536,9 +2951,12 @@ try {
     var play = reviewButton('','播放',() => video.paused ? run() : video.pause(),'play');
     var speed = reviewButton('1×','切换倍速',() => {
       video.playbackRate = video.playbackRate === 1 ? .5 : video.playbackRate === .5 ? .25 : 1;
+      if (before) before.playbackRate = video.playbackRate;
+      if (audio) audio.playbackRate = video.playbackRate;
       speed.textContent = video.playbackRate + '×';
     });
     var repeat = reviewButton('','循环片段',() => {
+      if (span) { setSpan(null); return; }
       loop = !loop;
       repeat.setAttribute('aria-pressed',String(loop));
     },'repeat');
@@ -2546,6 +2964,8 @@ try {
     function seek(frame) {
       at = Math.max(start,Math.min(end-1,frame));
       if (video.readyState) video.currentTime = (at + .01) / fps;
+      sync(true);
+      follow();
       tickLabel();
       draw();
     }
@@ -2557,29 +2977,31 @@ try {
     }
     function run() {
       if (mode !== -1 || !video) return;
-      if (at >= end-1) seek(start);
+      if (at >= (span?.[1] ?? end)-1) seek(span?.[0] ?? start);
       video.play().catch(e => { if (e.name !== 'AbortError') toast('请点播放，或切换到关键帧'); });
     }
     function finishClip() {
-      if (loop && !document.hidden && mode === -1 && !card.classList.contains('hidden')) {
-        seek(start);
+      if ((span || loop) && !document.hidden && mode === -1 && !card.classList.contains('hidden')) {
+        seek(span?.[0] ?? start);
         if (video.paused) run();
       } else { video.pause(); seek(end-1); }
     }
     function tick() {
       if (video.paused || mode !== -1) return;
       if (!video.seeking) {
-        if (video.currentTime * fps >= end) finishClip();
+        if (video.currentTime * fps >= (span?.[1] ?? end)) finishClip();
         else {
           at = Math.max(start,Math.floor(video.currentTime * fps));
+          sync();
           tickLabel();
-          if (st(s.id).pins.length) draw();
+          if (st(s.id).pins.length || event?.box) draw();
         }
       }
       if (!video.paused) raf = requestAnimationFrame(tick);
     }
     function tab(n,label) {
-      var b = reviewButton(label,label,() => show(n,n === -1));
+      var glyph = n === -2 ? 'side-by-side' : n === -3 ? 'split-view' : null;
+      var b = reviewButton(label,label,() => show(n,n === -1),glyph);
       tabs.set(n,b);
       tools.append(b);
     }
@@ -2590,15 +3012,22 @@ try {
       video.playsInline = true;
       video.preload = 'metadata';
       if (filter !== 'sample') video.setAttribute('loading','lazy');
-      video.onloadedmetadata = () => seek(at);
+      video.onloadedmetadata = () => { layout(); seek(at); };
+      video.onwaiting = () => { waiting = true; pauseFollowers(); };
+      video.onplaying = () => { waiting = false; sync(); follow(); };
+      video.onseeking = pauseFollowers;
+      video.onseeked = () => { sync(video.paused); follow(); };
       video.onplay = () => {
         pauseOtherMedia(video);
+        follow();
         play.replaceChildren(iconEl('pause'));
         play.setAttribute('aria-label',play.title = '暂停');
         cancelAnimationFrame(raf);
         tick();
       };
       video.onpause = () => {
+        pauseFollowers();
+        sync(true);
         cancelAnimationFrame(raf);
         play.replaceChildren(iconEl('play'));
         play.setAttribute('aria-label',play.title = '播放');
@@ -2610,12 +3039,14 @@ try {
       scrub.type = 'range';
       scrub.min = start; scrub.max = end-1; scrub.step = 1;
       scrub.setAttribute('aria-label','录像位置');
-      scrub.oninput = () => { video.pause(); seek(+scrub.value); };
-      var replay = reviewButton('','重播',() => { seek(start); run(); },'undo');
-      var sound = reviewButton('','声音',() => {
-        video.muted = !video.muted;
-        sound.replaceChildren(iconEl(video.muted ? 'mute' : 'sound'));
-      },'mute');
+      scrub.oninput = () => {
+        video.pause(); setSpan(null);
+        if (momentPicker) momentPicker.selectedIndex = 0;
+        event = null;
+        seek(+scrub.value);
+      };
+      var replay = reviewButton('','重播',() => { seek(span?.[0] ?? start); run(); },'undo');
+      var sound = reviewButton('','声音',() => volume(!audible),'mute');
       player.append(play,replay,scrub,stamp,speed,repeat,sound);
       tickLabel();
       if (frames.length) tab(-1,'录像');
@@ -2626,18 +3057,29 @@ try {
     still.draggable = false;
     still.loading = filter === 'sample' ? 'eager' : 'lazy';
     surface.append(still,layer);
-    stage.append(surface,error);
+    right.prepend(surface);
+    compare.append(left,right);
+    stage.append(compare,error);
     frames.forEach((f,j) => tab(j,f.label || '画面 ' + (j+1)));
     if (frames.length > 1) tab(-2,'并排');
+    if (frames.length === 2) tab(-3,'分割');
     var actions = el('div','rv-row rv-actions');
     actions.append(toggle,annotate,zoom);
     tools.append(actions);
-    root.append(stage,player,tools,caption,pins);
+    root.append(stage,player,extras,tools,caption,pins);
     var pair = el('div','rv-pair');
     stage.append(pair);
     function draw() {
-      if (mode === -2) return;
+      if (mode <= -2) return;
       layer.replaceChildren();
+      altLayer.replaceChildren();
+      if (mode === -1 && event?.box && at >= event.at && at < (event.end ?? event.at+1)) {
+        var [bx,by,bw,bh] = event.box;
+        var region = el('div','rv-box');
+        Object.assign(region.style,{left:bx+'%',top:by+'%',width:bw+'%',height:bh+'%'});
+        layer.append(region);
+        if (before) altLayer.append(region.cloneNode());
+      }
       caption.replaceChildren();
       toggle.setAttribute('aria-pressed',String(marks && mode >= 0));
       var f = frames[mode];
@@ -2651,20 +3093,25 @@ try {
         layer.append(box);
       });
       st(s.id).pins.forEach((p,j) => {
-        if (p.src !== (f || c).src || p.frame !== (f ? f.frame ?? null : at)) return;
+        if (p.x == null || p.y == null) return;
+        var isRef = !f && before && p.src === other.src;
+        if (isRef ? p.frame !== refAt(at) : p.src !== (f || c).src || p.frame !== (f ? f.frame ?? null : at)) return;
         var dot = reviewButton(j+1+'',p.note || '查看标记',() => pins.children[j].querySelector('input').focus());
         dot.className = 'rv-dot';
         Object.assign(dot.style,{left:p.x*100+'%',top:p.y*100+'%'});
-        layer.append(dot);
+        (isRef ? altLayer : layer).append(dot);
       });
     }
     function show(n,autoplay) {
       mode = n;
       var motion = n === -1;
-      annotate.hidden = n === -2;
+      annotate.hidden = n <= -2;
       setAnnotating(annotating && !annotate.hidden);
       error.hidden = true;
-      surface.hidden = pair.hidden = true;
+      compare.hidden = pair.hidden = true;
+      extras.hidden = !motion;
+      if (label) label.hidden = !motion;
+      layout();
       player.hidden = !motion;
       still.hidden = n < 0;
       caption.hidden = n < 0;
@@ -2673,20 +3120,26 @@ try {
         video.hidden = !motion;
         if (!motion) video.pause();
       }
-      if (n === -2) {
+      if (n <= -2) {
         pair.hidden = false;
         if (!pair.children.length) frames.forEach((f,k) => {
           var b = reviewButton(f.label || '画面 '+(k+1),'查看'+(f.label || '画面'),() => show(k));
           var img = el('img');
           img.loading = 'lazy'; img.alt = ''; img.src = f.src;
-          b.prepend(img);
+          b.replaceChildren(img,el('span',null,b.textContent));
           pair.append(b);
         });
+        if (frames.length === 2) {
+          var line = pair.querySelector('.curtain-line') || divider(pair,pair.children[0],pair.children[1],true);
+          line.hidden = n !== -3;
+          pair.classList.toggle('wipe',n === -3);
+        }
         return;
       }
-      surface.hidden = false;
+      compare.hidden = false;
       if (motion) {
         marks = false;
+        if (before && !before.hasAttribute('src')) before.src = other.src;
         if (!video.hasAttribute('src')) video.src = c.src;
         if (video.error) unavailable();
         if (autoplay && !annotating) run();
@@ -2695,10 +3148,24 @@ try {
     }
     function locate(p) {
       video?.pause();
-      if (video && p.src === c.src) { show(-1); seek(p.frame); }
-      else show(frames.findIndex(f => f.src === p.src));
+      if (video && (p.src === c.src || (before && p.src === other.src))) {
+        if (before) { view = '并排'; viewPicker.selectedIndex = 0; }
+        cue(null,false);
+        if (momentPicker) momentPicker.selectedIndex = 0;
+        show(-1);
+        seek(p.src === c.src ? p.frame : start+Math.round((p.frame-ref.clip[0])*fps/refFps));
+        if (p.track) {
+          selectTrack(tracks.findIndex(t => t.label === p.track)+1);
+          if (p.x == null) run();
+        }
+      } else {
+        var index = frames.findIndex(f => f.src === p.src);
+        if (index < 0) { toast('找不到对应画面'); return; }
+        show(index);
+      }
       stage.scrollIntoView({block:'nearest'});
     }
+    card._locate = locate;
     var lastPins;
     root._paint = () => {
       var items = st(s.id).pins;
@@ -2721,24 +3188,36 @@ try {
         pins.append(row);
       });
     };
-    surface.onclick = ev => {
+    function addPin(p) {
+      var x = st(s.id);
+      if (x.pins.length >= 50) { toast('每题最多标记 50 处'); return; }
+      remember();
+      x.pins = [...x.pins,p];
+      commitSlot(s);
+      pins.lastChild.querySelector('input').focus();
+    }
+    surface.onclick = alt.onclick = ev => {
       if (ev.target.closest('button') || !error.hidden) return;
       if (!annotating) {
         if (mode === -1) play.click();
         return;
       }
-      if (mode < 0 ? video.readyState < 2 : !still.naturalWidth) return;
-      var x = st(s.id);
-      if (x.pins.length >= 50) { toast('每题最多标记 50 处'); return; }
+      var isRef = ev.currentTarget === alt, media = isRef ? before : video;
+      if (mode < 0 ? media.readyState < 2 : !still.naturalWidth) return;
       video?.pause();
-      if (mode === -1) at = Math.max(start,Math.min(end-1,Math.floor(video.currentTime * fps)));
-      var f = frames[mode], r = surface.getBoundingClientRect();
+      var slot = isRef ? ref : s, candidate = slot.candidates[0];
+      var f = frames[mode], r = ev.currentTarget.getBoundingClientRect();
       var ratio = n => Math.max(0,Math.min(1,+n.toFixed(5)));
-      remember();
-      x.pins = [...x.pins,{src:(f || c).src,frame:f ? f.frame ?? null : at,
-        x:ratio((ev.clientX-r.left)/r.width),y:ratio((ev.clientY-r.top)/r.height),note:''}];
-      commitSlot(s);
-      pins.lastChild.querySelector('input').focus();
+      var frame = f ? f.frame ?? null : isRef ? refAt(at) : at;
+      var p = {src:(f || candidate).src,frame,
+        x:ratio((ev.clientX-r.left)/r.width),y:ratio((ev.clientY-r.top)/r.height),note:''};
+      if (!f) {
+        p.sourceFrame = (candidate.frames?.[0] ?? slot.clip[0])+frame-slot.clip[0];
+        p.candidate = candidate.id;
+        p.side = candidate.label;
+        if (tracks.length && !isRef) p.track = track ? tracks[track-1].label : '原声';
+      }
+      addPin(p);
     };
     card._play = () => { if (mode === -1) play.click(); };
     card._stopMarking = () => setAnnotating(false);
@@ -2758,6 +3237,9 @@ try {
   function renderCandidates(s,card,cands,single,multi,preset,markIssues,paint) {
     var isQuestion = preset === 'editorial' && cands.every(c => c.type === 'text');
     card.classList.toggle('question-card',isQuestion);
+    var full = isQuestion && (s.fullText || cands.some(c => c.content?.length > 54 || c.content?.includes('\n')));
+    card.classList.toggle('long-form',!!full);
+    var lines = full && cands.map(c => (c.content || '').split(/\r?\n/));
     var hasImages = cands.some(function (c) { return c.type === 'image'; });
     var imageCount = cands.filter(function (c) { return c.type === 'image'; }).length;
     var hasHtml = cands.some(function (c) { return c.type === 'html'; });
@@ -2843,12 +3325,20 @@ try {
           var limit = s.max ? Math.min(s.max, cands.length) : cands.length;
           remember();
           var x = st(s.id);
-          x.chosen = cands.filter(c => !detail(s,c.id).issue).slice(0, limit).map(c => c.id);
+          var available = cands.filter(c => (filter === 'sample' || matchCandidate(s,c)) && !detail(s,c.id).issue);
+          var kept = x.chosen.filter(id => !available.some(c => c.id === id));
+          x.chosen = [...kept,...available.slice(0,limit-kept.length).map(c => c.id)];
+          for (var c of available) if (c.view && x.chosen.includes(c.id)) (x.views ||= {})[c.id] = c.view;
           x.more = x.issue = false; commitSlot(s);
         };
         var clrAll = el('button', 'btn sm ghost', '取消已选');
         clrAll.type = 'button';
-        clrAll.onclick = function () { remember(); st(s.id).chosen = []; commitSlot(s); };
+        clrAll.onclick = function () {
+          remember();
+          var x = st(s.id);
+          x.chosen = filter === 'sample' ? [] : cands.filter(c => !matchCandidate(s,c) && x.chosen.includes(c.id)).map(c => c.id);
+          commitSlot(s);
+        };
         rightG.appendChild(selAll);
         rightG.appendChild(clrAll);
       }
@@ -2863,7 +3353,7 @@ try {
       } else card.appendChild(bar);
     }
 
-    if (preset === 'compare') {
+    if (preset === 'compare' && !masked(s)) {
       var ic = renderInlineCompare(s);
       if (ic) card.appendChild(ic);
     }
@@ -2873,22 +3363,26 @@ try {
       var t = c.type || 'text';
       var box = el('div', 'cand');
       box.dataset.id = c.id;
+      box.dataset.caption = s.name + ' · ' + c.label;
 
       if (!isQuestion) box.appendChild(renderMedia(c, s, idx));
 
       var body = el('div', 'cand-body');
       var ch = el('div', 'cand-head');
-      if (!isQuestion && cands.length > 1 && preset !== 'batch') {
+      if (!masked(s) && !isQuestion && cands.length > 1 && preset !== 'batch') {
         ch.appendChild(el('span','letter', idx < 26 ? String.fromCharCode(65 + idx) : String(idx + 1)));
       }
       ch.appendChild(el('div', 'cand-label', c.label || c.id));
       body.appendChild(ch);
-      var longCopy = isQuestion && c.content && c.content !== c.label &&
-        (c.content.length > 54 || c.content.includes('\n'));
       if (isQuestion && c.content && c.content !== c.label) {
-        var line = longCopy ? c.content.split('\n')[0] : c.content;
-        if (longCopy) line = Array.from(line).slice(0,53).join('') + '…';
-        body.appendChild(el('p','answer',line));
+        var answer = el('div','answer');
+        if (full) lines[idx].forEach((line,n) => {
+          var peers = lines.filter(other => other.length === lines[idx].length);
+          var differs = line.trim() && peers.some(other => other[n] !== line);
+          answer.append(el('div',differs ? 'copy-change' : '',line || '\u00a0'));
+        });
+        else answer.textContent = c.content;
+        body.append(answer);
       }
 
       if (c.facts && typeof c.facts === 'object') {
@@ -2933,7 +3427,7 @@ try {
         };
         links.appendChild(tallBtn);
       }
-      if (c.src && t !== 'text' && t !== 'code' && t !== 'palette') {
+      if (!masked(s) && c.src && t !== 'text' && t !== 'code' && t !== 'palette') {
         var ext = withIcon(el('a', 'link-chip'), 'external', '新窗口');
         ext.href = c.src; ext.target = '_blank'; ext.rel = 'noopener';
         ext.onclick = function (ev) { ev.stopPropagation(); };
@@ -2959,7 +3453,7 @@ try {
       more.setAttribute('aria-label',c.label + ' 的评价与详情');
       extras.append(more);
       var panel = el('div','extra-panel');
-      if (longCopy) panel.appendChild(el('div','full-text',c.content));
+      if (full && fWrap) panel.append(fWrap);
       panel.append(issue,input);
       if (c.source || c.license) panel.appendChild(meta);
       else if (links.children.length) panel.appendChild(links);
@@ -3046,7 +3540,7 @@ try {
       tr.appendChild(el('span', 'mode-chip', hint));
     }
     tw.appendChild(tr);
-    if (markIssues && !s.question) tr.appendChild(el('span','mode-chip','标问题'));
+    if (markIssues) tr.appendChild(el('span','mode-chip','选出问题'));
 
     top.appendChild(tw);
 
@@ -3054,7 +3548,7 @@ try {
     top.appendChild(pill);
     head.appendChild(top);
 
-    if (s.scene || s.constraints) {
+    if (!masked(s) && (s.scene || s.constraints)) {
       var mr = el('details', 'slot-meta-row');
       var about = withIcon(el('summary'), 'info');
       about.title = '背景与限制';
@@ -3066,9 +3560,15 @@ try {
         (cands[0].license === 'unknown' ? '许可未知' : cands[0].license)));
       tw.appendChild(mr);
     }
-    if (s.change) tw.appendChild(el('p','change',s.change));
+    if (!masked(s) && (s.change || s.previous?.length)) {
+      var changes = el('details','changes');
+      changes.append(el('summary',null,s.previous?.length ? '上轮意见与改动' : '本轮改动'));
+      for (var prevItem of s.previous || []) changes.append(el('p',null,prevItem.text));
+      if (s.change) changes.append(el('p','change',s.change));
+      tw.append(changes);
+    }
     card.appendChild(head);
-    if (s.suggestion && !(s.blind ?? M.blind)) {
+    if (s.suggestion && !(isReview(s) ? (s.blind ?? M.blind) : masked(s))) {
       var ai = el('div', 'slot-ai');
       ai.appendChild(withIcon(el('span', 'ai-k'), 'sparkles', 'AI 建议'));
       ai.appendChild(el('div', null, s.suggestion));
@@ -3118,7 +3618,7 @@ try {
       pill.className = 'status-pill ' + status;
       pill.textContent = ({chosen:multi ? '已选 ' + picked.length + (picked.length < s.min ? ' · 未满 ' + s.min : ' 项') : '已选',
         issue:'标了问题',more:'再找一轮',note:'已留言'})[status] || '';
-      pill.hidden = !status;
+      pill.hidden = !status || markIssues;
       if (review) {
         panel._paint();
         pill.hidden = true;
@@ -3174,14 +3674,216 @@ try {
     save();
     updateOverview();
   }
-  var searchIndex = slots.map(s => [s.name,s.scene,s.constraints,s.question,s.group,s.id,...(s.options || []),...(s.frames || []).flatMap(f => [f.label,...(f.boxes || []).map(b => b[4])]),
-    ...s.candidates.flatMap(c => [c.id,c.label,c.content,c.source])].join(' ').toLowerCase());
+  var sources = new Map(), allViews = new Set(), poseCounts = new Map();
+  var viewNames = {src:'当前',before:'上版',baseSrc:'基础比例',baseBefore:'上版基础比例',...M.viewLabels};
+  var activeView = viewNames.src, selection = '', pose = '', wall = false;
+  function wallSlot(s) { return !isReview(s) && (s.action || M.action) === 'flag' && s.candidates.every(c => c.type === 'image'); }
+  var allowWall = slots.some(wallSlot);
+  slots.forEach(s => {
+    if (isReview(s)) return;
+    for (var c of s.candidates) {
+      var options = new Map();
+      for (var [key,label] of Object.entries(viewNames)) if (c[key]) options.set(label,c[key]);
+      for (var [label,src] of Object.entries(c.variants || {})) options.set(label,src);
+      if (options.size > 1) {
+        sources.set(c,options);
+        options.forEach((_,name) => allViews.add(name));
+        c.view = activeView;
+      }
+    }
+    if (wallSlot(s)) for (var name of new Set(s.candidates.map(c => c.label))) poseCounts.set(name,(poseCounts.get(name) || 0)+1);
+  });
+  function control(name,values,change,inline = values.length === 2) {
+    if (inline) {
+      var tabs = el('div','mini-seg switch');
+      tabs.setAttribute('role','group');
+      tabs.setAttribute('aria-label',name);
+      var buttons = values.map(([,label],i) => {
+        var b = el('button',null,label);
+        b.type = 'button';
+        b.title = label;
+        b.onclick = () => {
+          if (i === tabs.selectedIndex) return;
+          tabs.selectedIndex = i;
+          tabs.onchange();
+        };
+        b.onkeydown = ev => {
+          if (!['ArrowLeft','ArrowRight'].includes(ev.key)) return;
+          ev.preventDefault();
+          var next = buttons[(i+(ev.key === 'ArrowLeft' ? -1 : 1)+buttons.length)%buttons.length];
+          next.focus();
+          next.click();
+        };
+        tabs.append(b);
+        return b;
+      });
+      var index = 0;
+      Object.defineProperties(tabs,{
+        selectedIndex:{
+          get:() => index,
+          set:i => {
+            if (!buttons[i]) return;
+            index = i;
+            buttons.forEach((b,j) => {
+              b.classList.toggle('on',i === j);
+              b.setAttribute('aria-pressed',String(i === j));
+              b.tabIndex = i === j ? 0 : -1;
+            });
+          }
+        },
+        value:{get:() => values[index][0], set:v => { tabs.selectedIndex = values.findIndex(([key]) => key === v); }}
+      });
+      tabs.selectedIndex = 0;
+      tabs.onchange = () => change(tabs.value);
+      return tabs;
+    }
+    var select = el('select','rv-select');
+    select.setAttribute('aria-label',name);
+    for (var [value,text] of values) select.add(new Option(text,value));
+    select.onchange = () => change(select.value);
+    return select;
+  }
+  function rebuildCards(test) {
+    slots.forEach(s => { if (test(s)) $('slot-' + s.id)?.remove(); });
+    updateOverview();
+  }
+  function setView(name) {
+    activeView = viewSelect.value = name;
+    sources.forEach((paths,c) => {
+      c.view = paths.has(name) ? name : viewNames.src;
+      c.src = paths.get(c.view);
+    });
+    rebuildCards(s => s.candidates.some(c => sources.has(c)));
+    if (lbDlg.open && lbSlot) renderImageLb();
+  }
+  function viewPickerFor(c) {
+    var labels = c ? sources.get(c) : allViews;
+    var keys = ['src','baseSrc','before','baseBefore'];
+    if (labels.size === 4 && keys.every(key => labels.has(viewNames[key]))) {
+      var panel = el('div','two-axes');
+      var version = control('版本',[['0','新版'],['1','上版']],apply);
+      var scale = control('比例',[['0',viewNames.src],['1',viewNames.baseSrc]],apply);
+      function apply() {
+        panel.onchange();
+      }
+      panel.onchange = () => setView(panel.value);
+      Object.defineProperty(panel,'value',{
+        get:() => viewNames[keys[2*version.selectedIndex+scale.selectedIndex]],
+        set:name => {
+          var index = keys.findIndex(k => viewNames[k] === name);
+          version.selectedIndex = Math.floor(index/2);
+          scale.selectedIndex = index%2;
+        }
+      });
+      panel.value = c?.view || activeView;
+      panel.append(version,scale);
+      return panel;
+    }
+    var picker = control('切换视角',Array.from(c ? sources.get(c).keys() : allViews,v => [v,v]),setView);
+    picker.value = c?.view || activeView;
+    return picker;
+  }
+  var smartTools = el('div','smart-tools'), viewSelect = viewPickerFor();
+  var auditBtn = reviewButton('核对 ' + (M.audit?.length || ''),'逐条核对上轮意见',openAudit);
+  viewSelect.hidden = !sources.size;
+  smartTools.append(viewSelect,auditBtn);
+  var filters = [['','全部状态'],['todo','未答'],['chosen','已选'],['more','打回'],['issue','标问题'],['note','仅留言']];
+  var subsets = new Map();
+  if (M.initialFeedback) filters.push(['edited','本次变动']);
+  if (slots.some(s => s.change || s.candidates.some(c => c.changed))) filters.push(['changed','本轮改动']);
+  if (slots.some(s => s.previous?.length || prior.has(s.id))) filters.push(['past','上轮反馈']);
+  for (var [key,label] of Object.entries({candidateFocus:'重点',flagged:'上轮指出',similar:'同类',tired:'疲倦',refined:'精修'})) {
+    if (M[key]?.length) {
+      filters.push([key,label]);
+      subsets.set(key,new Set(M[key]));
+    }
+  }
+  function filterCards() { updateOverview(); resetScroll(); }
+  var statusPicker = control('筛选状态',filters,v => { selection = v; filterCards(); });
+  statusPicker.id = 'statusFilter';
+  var poses = Array.from(poseCounts).filter(([,n]) => n > 1).map(([v]) => [v,v]);
+  var posePicker = control('筛选同类画面',[['','所有画面'],...poses],v => { pose = v; filterCards(); });
+  posePicker.hidden = !allowWall || !poses.length;
+  var wallBtn = reviewButton('图墙','切换图墙',() => {
+    wall = !wall;
+    wallBtn.setAttribute('aria-pressed',String(wall));
+    filterCards();
+  });
+  wallBtn.hidden = !allowWall;
+  $('onlyFeedback').before(statusPicker,posePicker,wallBtn);
+  function matchStatus(s) {
+    if (selection === 'todo') return !statusOf(s);
+    if (selection === 'edited') return edited(s);
+    if (selection === 'past') return s.previous?.length || prior.has(s.id);
+    if (selection === 'issue') return st(s.id).issue || st(s.id).candidateNotes.some(n => n.issue);
+    return !selection || subsets.has(selection) || selection === 'changed' || statusOf(s) === selection;
+  }
+  function matchCandidate(s,c) {
+    if (wall && !wallSlot(s) || pose && c.label !== pose) return false;
+    if (selection === 'changed') return s.change || c.changed;
+    if (selection === 'issue' && !st(s.id).issue) return detail(s,c.id).issue;
+    if (subsets.has(selection)) return subsets.get(selection).has(c.id);
+    return true;
+  }
+  function jump(s,pin,cid) {
+    document.querySelector('dialog[open]')?.close();
+    var i = slots.indexOf(s);
+    if (filter !== 'sample' || !quiz.includes(i)) browse('all');
+    if (cid) {
+      var recorded = st(s.id).views?.[cid];
+      if (allViews.has(recorded)) setView(recorded);
+    }
+    go(i);
+    var card = $('slot-'+s.id);
+    if (pin) card._locate?.(pin);
+    if (cid) {
+      var item = Array.from(card.querySelectorAll('.cand')).find(b => b.dataset.id === cid);
+      item?.querySelector('.choice')?.focus({preventScroll:true});
+      item?.scrollIntoView({block:'nearest'});
+    }
+  }
+  function jumpButton(label,fn) {
+    var button = el('button','jump',label);
+    button.type = 'button';
+    button.onclick = fn;
+    return button;
+  }
+  function openAudit() {
+    pauseOtherMedia();
+    var body = $('auditBody');
+    body.replaceChildren();
+    for (var row of M.audit) {
+      var entry = el('section'), links = slots.filter(s => s.previous?.some(p => p.id === row.id) || s.link?.includes(row.id));
+      if (links.some(locked) || !links.length && slots.some(locked)) {
+        entry.append(el('small',null,'含剧透'));
+        for (let s of links) entry.append(jumpButton('前往查看',() => jump(s)));
+        body.append(entry);
+        continue;
+      }
+      entry.append(el('strong',null,[row.group,row.name].filter(Boolean).join(' · ') || row.id),
+        el('p',null,row.text),el('p','change',row.reply));
+      if (!links.length) entry.append(el('small',null,'本轮未重拍'));
+      for (let s of links) entry.append(jumpButton('查看' + (s.short || s.name),() => jump(s)));
+      body.append(entry);
+    }
+    $('auditDlg').showModal();
+    body.scrollTop = 0;
+  }
+  function makeIndex() { return slots.map(s => [s.name,!masked(s) && s.scene,!masked(s) && s.constraints,s.question,s.group,s.id,...(s.options || []),...(s.frames || []).flatMap(f => [f.label,...(f.boxes || []).map(b => b[4])]),
+    ...s.candidates.flatMap(c => [!masked(s) && c.id,c.label,c.content,c.source])].join(' ').toLowerCase()); }
+  var searchIndex = makeIndex();
   function updateOverview() {
     var feedback = buildResult();
-    var count = feedback.decisions.filter(d => d.reviewed !== false).length;
+    var count = feedback.decisions.filter(d => !d.referenceFor && d.reviewed !== false).length;
     var notes = feedback.groupNotes.length + Number(!!overall.trim());
-    $('exportBadge').textContent = feedback.decisions.length + notes;
+    $('exportBadge').textContent = feedback.decisions.filter(d => !d.referenceFor).length + notes;
     var doing = filter === 'sample';
+    $('shell').classList.toggle('wall',!doing && wall);
+    var toolbar = doing ? $('progress') : $('listTools');
+    if (smartTools.parentNode !== toolbar) toolbar.append(smartTools);
+    auditBtn.hidden = !M.audit?.length || slots.every(locked);
+    smartTools.hidden = auditBtn.hidden && !sources.size;
+    $('statusFilter').value = selection;
     $('cntAll').textContent = slots.length;
     $('cntFeedback').textContent = count + notes;
     $('exportBadge').hidden = !feedback.decisions.length && !notes;
@@ -3195,7 +3897,8 @@ try {
       b.setAttribute('aria-pressed',String(active));
     });
     visible = doing ? quiz : slots.flatMap((s,i) =>
-      (filter === 'all' || statusOf(s)) && (!query || searchIndex[i].includes(query)) ? [i] : []);
+      (filter === 'all' || statusOf(s)) && (!query || !locked(s) && searchIndex[i].includes(query)) &&
+      matchStatus(s) && s.candidates.some(c => matchCandidate(s,c)) || editing?.closest('.slot')?.id === 'slot-'+s.id ? [i] : []);
     if (!visible.includes(current)) current = visible[0] ?? -1;
     if (doing) {
       var pos = quiz.indexOf(current);
@@ -3229,6 +3932,11 @@ try {
       }
       if (card) {
         card.classList.toggle('hidden',!show);
+        if (show && !isReview(s)) card.querySelectorAll('.cands > .cand').forEach((b,j) => {
+          var c = s.candidates[j];
+          b.classList.toggle('fallback',sources.size && c.view !== activeView && activeView !== viewNames.src);
+          b.hidden = !doing && !b.contains(editing) && !matchCandidate(s,c);
+        });
         card._activate?.(show && doing);
         card.classList.toggle('current',i === current);
       }
@@ -3242,7 +3950,7 @@ try {
     });
     navButtons.forEach((btn,i) => btn.classList.toggle('active',i === current));
     $('empty').hidden = !!visible.length || (filter === 'feedback' && !!notes);
-    $('empty').textContent = query ? '没有匹配的内容' : '暂无反馈';
+    $('empty').textContent = query || selection || pose ? '没有匹配的内容' : '暂无反馈';
     $('overallReview').hidden = filter !== 'feedback' || !overall.trim();
     $('overallReview').textContent = overall;
   }
@@ -3253,7 +3961,11 @@ try {
     if (pane) pane.scrollTop = 0;
   }
   function browse(value) {
-    if (filter === value && !query) return;
+    if (filter === value && !query && !selection && !pose && !wall) return;
+    selection = pose = '';
+    posePicker.value = '';
+    wall = false;
+    wallBtn.setAttribute('aria-pressed','false');
     if (filter === 'sample') lastQuiz = current;
     if (value === 'sample') current = lastQuiz;
     filter = value;
@@ -3336,15 +4048,39 @@ try {
     if (!lbDlg.open) lbDlg.showModal();
   }
 
+  function imageControl(label,index,change) {
+    var values = lbImgs.map((ci,k) => [String(k),lbSlot.candidates[ci].label || String(ci+1)]);
+    var picker = control(label,values,v => change(+v));
+    picker.selectedIndex = index;
+    return picker;
+  }
   function renderImageLb() {
     var c = lbSlot.candidates[lbImgs[lbIdx]];
+    var versions = sources.get(c), base = [viewNames.baseSrc,viewNames.baseBefore].includes(c.view);
+    var earlier = versions?.get(base ? viewNames.baseBefore : viewNames.before);
+    var later = versions?.get(base ? viewNames.baseSrc : viewNames.src);
+    var hasPair = !masked(lbSlot) && earlier && later;
+    if (lbMode === 'versions' && !hasPair) lbMode = 'single';
     var modeLabel = lbMode === 'side' ? '并排对比' : lbMode === 'curtain' ? '卷帘对比' : (c.label || c.id);
     $('lbTitle').textContent = (lbSlot.name || lbSlot.id) + ' · ' + modeLabel;
-    $('lbSub').textContent = lbMode === 'single'
+    $('lbSub').textContent = lbMode === 'versions' ? '上版 / 新版' : lbMode === 'single'
       ? ((lbIdx + 1) + ' / ' + lbImgs.length + (c.source ? ' · ' + c.source : ''))
       : (lbImgs.length + ' 张图片');
 
     var acts = $('lbActions'); acts.innerHTML = '';
+    if (lbMode === 'versions') {
+      if (versions.has(viewNames.baseBefore) && versions.has(viewNames.before)) {
+        var scale = control('比例',[[viewNames.src,viewNames.src],[viewNames.baseSrc,viewNames.baseSrc]],setView);
+        scale.selectedIndex = base ? 1 : 0;
+        acts.append(scale);
+      }
+    } else if (sources.has(c)) acts.append(viewPickerFor(c));
+    if (hasPair) {
+      var versionButton = withIcon(el('button','lb-btn' + (lbMode === 'versions' ? ' on' : '')),'split-view','前后分割');
+      versionButton.setAttribute('aria-pressed',String(lbMode === 'versions'));
+      versionButton.onclick = () => { lbMode = lbMode === 'versions' ? 'single' : 'versions'; renderImageLb(); };
+      acts.append(versionButton);
+    }
     [['', '暗底'], ['bg-check', '透明格'], ['bg-light', '纯白']].forEach(function (opt) {
       var b = el('button', 'lb-btn' + (lbBg === opt[0] ? ' on' : ''), opt[1]);
       b.type = 'button';
@@ -3365,7 +4101,7 @@ try {
         acts.appendChild(mb);
       });
     }
-    if (lbMode === 'single') {
+    if (lbMode === 'single' || lbMode === 'versions') {
       var on = chosenList(lbSlot).indexOf(c.id) >= 0;
       var pk = withIcon(el('button', 'lb-btn' + (on ? ' pick-on' : '')), 'check', on ? '已选' : '选这个');
       pk.type = 'button';
@@ -3391,7 +4127,16 @@ try {
     var stage = $('lbStage'); stage.innerHTML = '';
     var strip = $('lbStrip'); strip.innerHTML = '';
 
-    if (lbMode === 'side') {
+    if (lbMode === 'versions') {
+      strip.style.display = 'none';
+      var wipe = el('div','curtain-box ' + lbBg);
+      var old = el('div','curtain-layer'), now = el('div','curtain-layer');
+      old.append(previewImage({src:earlier,label:'上版'}),el('span','ic-tag left','上版'));
+      now.append(previewImage({src:later,label:'新版'}),el('span','ic-tag right','新版'));
+      wipe.append(old,now);
+      divider(wipe,old,now);
+      stage.append(wipe);
+    } else if (lbMode === 'side') {
       strip.style.display = 'none';
       var wrap = el('div', 'lb-compare');
       var paneUpdates = [];
@@ -3400,12 +4145,7 @@ try {
         var curK = initK;
         var pane = el('div', 'lb-pane');
         var ph = el('div', 'lb-pane-head');
-        var sel = el('select');
-        lbImgs.forEach(function (ci, k) {
-          var o = el('option', null, (ci + 1) + '. ' + (lbSlot.candidates[ci].label || lbSlot.candidates[ci].id));
-          o.value = k; if (k === curK) o.selected = true;
-          sel.appendChild(o);
-        });
+        var sel = imageControl('对比图片',curK,v => { curK = v; syncPane(); });
         var pickB = el('button', 'lb-btn'); pickB.type = 'button';
         var imgWrap = el('div', 'lb-pane-img ' + lbBg);
 
@@ -3417,7 +4157,6 @@ try {
           pickB.className = 'lb-btn' + (isOn ? ' pick-on' : '');
           pickB.innerHTML = ''; withIcon(pickB, 'check', marking ? (isOn ? '已标问题' : '标问题') : (isOn ? '已选' : '选这个'));
         }
-        sel.onchange = function () { curK = +sel.value; syncPane(); };
         paneUpdates.push(syncPane);
         pickB.onclick = function () { toggleChoose(lbSlot, lbSlot.candidates[lbImgs[curK]].id); paneUpdates.forEach(fn => fn()); };
         syncPane();
@@ -3431,44 +4170,17 @@ try {
       var cWrap = el('div', 'curtain-wrap');
       var cBar = el('div', 'curtain-bar');
       var kL = lbIdx, kR = (lbIdx + 1) % lbImgs.length;
-      function makeSel(val, cb) {
-        var s2 = el('select');
-        lbImgs.forEach(function (ci, k) {
-          var o = el('option', null, (ci + 1) + '. ' + (lbSlot.candidates[ci].label || lbSlot.candidates[ci].id));
-          o.value = k; if (k === val) o.selected = true;
-          s2.appendChild(o);
-        });
-        s2.onchange = function () { cb(+s2.value); };
-        return s2;
-      }
       var cBox = el('div', 'curtain-box ' + lbBg);
       var layerR = el('div', 'curtain-layer');
       var layerL = el('div', 'curtain-layer curtain-top');
-      var line = el('div', 'curtain-line');
-      var knob = el('div', 'curtain-knob'); knob.innerHTML = icon('sliders');
-      cBox.appendChild(layerR); cBox.appendChild(layerL); cBox.appendChild(line); cBox.appendChild(knob);
-
+      cBox.append(layerR,layerL);
+      divider(cBox,layerL,layerR);
       function syncCurtainImgs() {
         layerL.replaceChildren(previewImage(lbSlot.candidates[lbImgs[kL]]));
         layerR.replaceChildren(previewImage(lbSlot.candidates[lbImgs[kR]]));
       }
-      function setPos(pct) {
-        var p = Math.max(2, Math.min(98, pct));
-        layerL.style.clipPath = 'inset(0 ' + (100 - p) + '% 0 0)';
-        line.style.left = p + '%';
-        knob.style.left = p + '%';
-      }
-      var dragging = false;
-      function updateFromEv(ev) {
-        var r = cBox.getBoundingClientRect();
-        setPos(((ev.clientX - r.left) / r.width) * 100);
-      }
-      cBox.onpointerdown = function (ev) { dragging = true; cBox.setPointerCapture(ev.pointerId); updateFromEv(ev); };
-      cBox.onpointermove = function (ev) { if (dragging) updateFromEv(ev); };
-      cBox.onpointerup = function () { dragging = false; };
-
-      var lGroup = el('span', null, '左侧：'); lGroup.appendChild(makeSel(kL, function (v) { kL = v; syncCurtainImgs(); }));
-      var rGroup = el('span', null, '右侧：'); rGroup.appendChild(makeSel(kR, function (v) { kR = v; syncCurtainImgs(); }));
+      var lGroup = el('span', null, '左侧：'); lGroup.appendChild(imageControl('左侧图片',kL, function (v) { kL = v; syncCurtainImgs(); }));
+      var rGroup = el('span', null, '右侧：'); rGroup.appendChild(imageControl('右侧图片',kR, function (v) { kR = v; syncCurtainImgs(); }));
       cBar.appendChild(lGroup);
       cBar.appendChild(el('span', null, '左右拖动中线对比细节'));
       cBar.appendChild(rGroup);
@@ -3499,9 +4211,15 @@ try {
     $('lbTitle').textContent = (slot.name || slot.id) + ' · ' + (cand.label || cand.id);
     $('lbSub').textContent = cand.source || '';
     var acts = $('lbActions'); acts.innerHTML = '';
+    if (sources.has(cand)) {
+      var picker = viewPickerFor(cand);
+      picker.onchange = () => { setView(picker.value); fr.src = ext.href = cand.src; };
+      acts.append(picker);
+    }
     var ext = withIcon(el('a', 'lb-btn'), 'external', '新窗口打开'); ext.href = cand.src; ext.target = '_blank'; ext.rel = 'noopener';
     var cl = withIcon(el('button', 'lb-btn'), 'x', '关闭'); cl.type = 'button'; cl.onclick = function () { lbDlg.close(); };
-    acts.appendChild(ext); acts.appendChild(cl);
+    if (!masked(slot)) acts.appendChild(ext);
+    acts.appendChild(cl);
     var stage = $('lbStage'); stage.innerHTML = '';
     var cv = el('div', 'lb-canvas');
     var fr = el('iframe'); fr.src = cand.src; fr.title = cand.label || cand.id;
@@ -3536,15 +4254,40 @@ try {
     var data = buildResult();
     var recap = $('recap');
     recap.replaceChildren();
-    function line(title, msg) {
+    function line(title,msg,goBack) {
       var p = el('p');
-      p.append(el('strong',null,title),el('span',null,msg));
+      p.append(goBack ? jumpButton(title,goBack) : el('strong',null,title),el('span',null,msg));
       recap.appendChild(p);
+      return p;
     }
+    if (blindSlots.length && data.decisions.length) {
+      if (!unmasked) recap.append(jumpButton('揭晓盲选结果',() => {
+        unmasked = true;
+        originals.forEach((v,c) => Object.assign(c,v));
+        searchIndex = makeIndex();
+        rebuildCards(s => blindSlots.includes(s));
+        $('btnExport').click();
+      }));
+      else {
+        var tally = new Map();
+        for (var test of blindSlots) for (var id of chosenList(test)) {
+          var c = test.candidates.find(v => v.id === id);
+          for (var group of ['总体',test.group].filter(Boolean)) {
+            if (!tally.has(group)) tally.set(group,new Map());
+            var counts = tally.get(group), name = c.label;
+            counts.set(name,(counts.get(name) || 0)+1);
+          }
+        }
+        tally.forEach((counts,group) => line(group,Array.from(counts,([name,n]) => name+' × '+n).join('　')));
+      }
+    }
+    $('payload').hidden = !!blindSlots.length && !unmasked;
     if (data.overall.trim()) line('整体意见',data.overall);
     data.groupNotes.forEach(n => line(n.group,n.note));
     data.decisions.forEach(d => {
-      var s = byId.get(d.id);
+      var s = allSlots.get(d.id);
+      if (s.referenceFor) return;
+      var row = st(s.id);
       var label = id => s.candidates.find(c => c.id === id).label || id;
       var picked = chosenList(s);
       var parts = [];
@@ -3553,22 +4296,29 @@ try {
       if (d.priority) parts.push('优先处理');
       if (d.answer) parts.push(d.answer);
       if (d.issue) parts.push('有问题');
-      if (d.verdict) parts.push(d.verdict);
-      else if (d.more) parts.push('打回重做');
-      for (var p of d.pins || []) parts.push(pinTitle(s,p) + (p.note ? ' · ' + p.note : ''));
+      if (!answerVerdict(s,d.answer)) {
+        if (d.verdict) parts.push(d.verdict);
+        else if (d.more) parts.push('打回重做');
+      }
+      if (row.referenceNote) parts.push('对照 · ' + row.referenceNote);
+      if (row.referencePriority) parts.push('对照 · 优先处理');
+      for (var item of row.referenceDetails?.candidateNotes || [])
+        parts.push(['对照',item.issue && '有问题',item.note].filter(Boolean).join(' · '));
       if (picked.length && !d.verdict) {
         parts.push((d.issue ? '问题位置 · ' : '选中 · ') + picked.map(label).join('、'));
         if (isMulti(s) && picked.length < s.min) parts.push('还未满 ' + s.min + ' 项，仅作部分反馈');
       }
       if (d.note.trim()) parts.push(d.note);
-      for (var n of d.candidateNotes || []) parts.push(label(n.id) + (n.issue ? ' · 有问题' : '') + (n.note ? ' · ' + n.note : ''));
       if (locked(s)) { line('含剧透','已记录反馈'); return; }
-      line(s.name, parts.join('\n'));
+      var entry = line(s.name,parts.join('\n'),() => jump(s,null,picked[0]));
+      for (let p of row.pins || []) entry.append(jumpButton(pinTitle(s,p) + (p.note ? ' · ' + p.note : ''),() => jump(s,p)));
+      for (let n of d.candidateNotes || []) entry.append(jumpButton(
+        [label(n.id),d.views?.[n.id],n.issue && '有问题',n.note].filter(Boolean).join(' · '),() => jump(s,null,n.id)));
     });
     if (!recap.children.length) { toast('先选一个候选，或写一句意见'); return; }
     $('exportOut').value = JSON.stringify(data, null, 2);
     $('payload').open = false;
-    exportDlg.showModal();
+    if (!exportDlg.open) exportDlg.showModal();
   };
   $('quickCopy').onclick = async function () {
     var data = buildResult();
@@ -3641,7 +4391,7 @@ try {
 
   /* ---------- keyboard shortcuts ---------- */
   document.addEventListener('keydown', function (ev) {
-    if (ev.isComposing || ev.defaultPrevented) return;
+    if (ev.isComposing || ev.defaultPrevented || ev.target.closest('.curtain-line')) return;
     if (ev.target.closest('input,textarea,select,[contenteditable]')) {
       if (ev.key === 'Escape') ev.target.blur();
       return;
@@ -3673,7 +4423,7 @@ try {
     }
     if (ev.key === 'j' || ev.key === 'J' || ev.key === 'ArrowDown') { ev.preventDefault(); navigate(current,1); }
     else if (ev.key === 'k' || ev.key === 'K' || ev.key === 'ArrowUp') { ev.preventDefault(); navigate(current,-1); }
-    else if (ev.key >= '1' && ev.key <= '9') { var c = (s.candidates || [])[+ev.key - 1]; if (c) toggleChoose(s, c.id); }
+    else if (ev.key >= '1' && ev.key <= '9') { var c = s.candidates.filter(c => filter === 'sample' || matchCandidate(s,c))[+ev.key - 1]; if (c) toggleChoose(s, c.id); }
     else if (ev.key === 'x' || ev.key === 'X') { var rb = $('slot-' + s.id).querySelector('.btn.reject'); if (rb) rb.click(); }
     else if (ev.key === 'n' || ev.key === 'N') { ev.preventDefault(); var ta = $('slot-' + s.id).querySelector('.slot-note'); if (ta) ta.focus(); }
     else if (ev.key === 'Enter') {

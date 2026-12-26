@@ -55,6 +55,10 @@ class PickTest(unittest.TestCase):
             self.assertEqual(main(), 0 if ok else 1, output.getvalue())
         return output.getvalue()
 
+    def embedded(self):
+        page = self.output.read_text(encoding="utf-8")
+        return json.loads(page.split('<script id="manifest" type="application/json">')[1].split("</script>")[0])
+
     def test_build_escapes_embedded_html_and_protects_custom_page(self):
         text = "<!-- </ScRiPt><div>示例</div> -->"
         self.manifest["slots"][0]["candidates"][0].update(type="code", content=text)
@@ -140,9 +144,75 @@ class PickTest(unittest.TestCase):
 
     def test_legacy_candidate_focus_only_without_review(self):
         self.manifest["focus"] = ["a", "b"]
-        self.assertIn("已忽略", self.invoke("build"))
+        self.invoke("build")
+        self.assertEqual(self.embedded()["candidateFocus"], ["a", "b"])
+        self.assertNotIn("focus", self.embedded())
         self.assertIn("focus", json.loads(self.file.read_text(encoding="utf-8-sig")))
         self.manifest["review"] = "sample"
+        self.invoke(ok=False)
+
+    def test_negative_batch_intent_and_views_survive_build(self):
+        slot = self.manifest["slots"][1]
+        self.manifest.update(preset="batch", slots=[slot], focus=["a"], flagged=["b"],
+                             similar=["a"], refined=["b"], tired=["c"])
+        decision = {"id": "S2", "chosen": ["a"], "views": {"a": "小图"}}
+        for intent in ("选出需要修正的图标", "标记上一轮修正后仍需调整的图标"):
+            self.manifest["intent"] = intent
+            feedback = {"intent": intent, "decisions": [decision]}
+            self.assertIn("问题 1", self.invoke("build", feedback=feedback))
+            built = self.embedded()
+            self.assertEqual(built["slots"][0]["action"], "flag")
+            self.assertEqual(built["initialFeedback"]["decisions"], [decision])
+            self.assertEqual(built["initialFeedback"]["intent"], intent)
+            for key in ("flagged", "similar", "refined", "tired"):
+                self.assertEqual(built[key], self.manifest[key])
+        for overrides in ({"action": "pick"}, {"intent": "选出不需要修正的图标"}):
+            with patch.dict(self.manifest, overrides):
+                self.assertIn("低于 min 1", self.invoke(feedback={"decisions": [decision]}))
+        for views in ({"stale": "小图"}, {"a": ""}, []):
+            self.invoke(feedback={"decisions": [dict(decision, views=views)]}, ok=False)
+        self.manifest["candidateFocus"] = ["z"]
+        self.invoke(ok=False)
+
+    def test_legacy_negative_intent_only_applies_to_effective_batch_slots(self):
+        self.manifest["intent"] = "选出需要修正的图标"
+        copy, batch = self.manifest["slots"]
+        copy["preset"] = "editorial"
+        feedback = {"decisions": [{"id": "S1", "chosen": "a"}, {"id": "S2", "chosen": ["a", "b"]}]}
+        for defaults in ({}, {"preset": "batch"}):
+            with patch.dict(self.manifest, defaults):
+                self.assertIn("选择 1，问题 1", self.invoke("build", feedback=feedback))
+                built = self.embedded()
+                self.assertEqual(built["slots"][0].get("action", built.get("action", "pick")), "pick")
+                self.assertEqual(built["slots"][1]["action"], "flag")
+        del batch["preset"]
+        self.manifest["preset"] = "batch"
+        self.assertIn("选择 1，问题 1", self.invoke(feedback=feedback))
+        batch["action"] = "pick"
+        self.assertIn("选择 2，问题 0", self.invoke(feedback=feedback))
+
+    def test_withdrawn_choices_remain_skipped(self):
+        rows = [{"id": "S1", "reviewed": False, "changed": True, "chosen": None},
+                {"id": "S2", "reviewed": False, "changed": True, "chosen": []}]
+        self.assertIn("跳过 2", self.invoke("build", feedback={"decisions": rows}))
+        self.assertEqual(self.embedded()["initialFeedback"]["decisions"], rows)
+        for field in ("reviewed", "changed"):
+            self.invoke(feedback={"decisions": [{**rows[0], field: 1}]}, ok=False)
+
+    def test_variant_paths_and_labels(self):
+        item = self.manifest["slots"][0]["candidates"][0]
+        (self.root / "preview.png").touch()
+        self.manifest["viewLabels"] = {"src": "当前", "baseSrc": "小图"}
+        for kind in ("html", "image"):
+            item.update(type=kind, src="preview.png", baseSrc="preview.png#xywh=0,0,8,8",
+                        variants={"详情": "preview.png"})
+            item["trialSrc"] = "preview.png"
+            self.invoke("build")
+            self.assertEqual(self.embedded()["slots"][0]["candidates"][0]["variants"]["试样"], "preview.png")
+            for key in ("baseSrc", "baseBefore", "before", "trialSrc", "variants"):
+                with patch.dict(item, {key: {"详情": "../missing"} if key == "variants" else "../missing"}):
+                    self.invoke(ok=False)
+        self.manifest["viewLabels"]["src"] = None
         self.invoke(ok=False)
 
     def test_conflicting_and_stale_feedback(self):
@@ -187,6 +257,81 @@ class PickTest(unittest.TestCase):
                     self.assertIn(status + " 1", report)
         del self.manifest["preset"], slot["options"]
         self.assertIn("仅反馈 1", self.invoke(feedback={"decisions": [{"id": "S1", "priority": True}]}))
+
+    def test_answer_actions_are_opt_in_except_for_exact_legacy_pair(self):
+        slot = self.review_fixture()
+        slot["options"] = ["保留新版", "还想改"]
+        row = {"id": "S1", "answer": "还想改"}
+        feedback = {"decisions": [row]}
+        self.assertIn("再找 1", self.invoke("build", feedback=feedback))
+        self.assertEqual(self.embedded()["slots"][0]["answerActions"], {"保留新版": "keep", "还想改": "redo"})
+        for changes in ({"chosen": "a"}, {"verdict": "保留"}, {"answer": "保留新版", "more": True}):
+            self.invoke(feedback={"decisions": [dict(row, **changes)]}, ok=False)
+        with patch.dict(slot, answerActions={}):
+            self.assertIn("选择 1", self.invoke(feedback=feedback))
+        slot["options"].append("不确定")
+        self.assertIn("选择 1", self.invoke(feedback=feedback))
+        slot["answerActions"] = {"还想改": "redo"}
+        self.assertIn("再找 1", self.invoke(feedback=feedback))
+        for mapping in ({"未知": "keep"}, {"还想改": "unknown"}, []):
+            with patch.dict(slot, answerActions=mapping):
+                self.invoke(ok=False)
+
+    def test_reference_feedback_counts_as_one_question_and_uses_its_own_source_frames(self):
+        slot = self.review_fixture()
+        (self.root / "old.mp4").touch()
+        ref = dict(slot, id="ref", referenceFor="S1", options=[],
+                   candidates=[dict(candidate("old"), type="video", src="old.mp4", frames=[300, 336])])
+        self.manifest["slots"].append(ref)
+        pin = {"candidate": "old", "side": "old", "order": 0, "src": "old.mp4",
+               "frame": 13, "sourceFrame": 301, "x": 0, "y": 1}
+        row = {"id": "ref", "referenceFor": "S1", "pins": [pin], "sourceFrames": [300, 336]}
+        report = self.invoke(feedback={"decisions": [row]})
+        self.assertIn("仅反馈 1", report)
+        self.assertIn("跳过 0", report)
+        for annotation in ({"candidateNotes": [{"id": "old", "note": "左侧"}]},
+                           {"priority": True}, {"note": "较暗"}):
+            report = self.invoke(feedback={"decisions": [{"id": "ref", **annotation}, {"id": "S1"}]})
+            self.assertIn("仅反馈 1", report)
+            self.assertIn("跳过 0", report)
+        for pair in ([row, {"id": "S1", "chosen": "a"}], [{"id": "S1", "chosen": "a"}, row]):
+            report = self.invoke(feedback={"decisions": pair})
+            self.assertIn("选择 1", report)
+            self.assertIn("仅反馈 0", report)
+        for bad in ({"side": "a"}, {"candidate": "a"}, {"src": "sample.mp4"}, {"sourceFrame": 302},
+                    {"order": -1}):
+            self.invoke(feedback={"decisions": [dict(row, pins=[{**pin, **bad}])]}, ok=False)
+        for bad in ({"chosen": "old"}, {"referenceFor": "ref"}, {"sourceFrames": [0, 36]}):
+            self.invoke(feedback={"decisions": [{**row, **bad}]}, ok=False)
+        for bad in ({"referenceFor": "ref"}, {"group": "别组"}, {"fps": 30}, {"clip": [0, 35]}):
+            with patch.dict(ref, bad):
+                self.invoke(ok=False)
+        with patch.dict(self.manifest, focus=["ref"]):
+            self.invoke(ok=False)
+        ref["candidates"][0]["src"] = "./sample.mp4#t=0"
+        self.invoke(ok=False)
+
+    def test_timeline_regions_and_audio_only_pins(self):
+        slot = self.review_fixture()
+        del self.manifest["fps"]
+        self.manifest["audit"] = [{"id": "prior", "text": "字太小", "reply": "字号加大"}]
+        slot.update(fps=30, poster="still.jpg", keyframe=15, tracks=[{"label": "对白", "src": "sound.wav"}],
+                    previous=[{"id": "prior", "topic": "字号", "text": "字太小"}],
+                    moments=[{"at": 12, "end": 48, "title": "开场", "box": [0, 15, 35, 85]}],
+                    closeups=[{"at": 47, "name": "局部", "rect": [300, 200, 80, 100]}])
+        pin = {"src": "sample.mp4", "frame": 47, "track": "对白", "note": "太轻"}
+        row = {"id": "S1", "pins": [pin, dict(pin, track="原声", x=0, y=0)]}
+        self.assertIn("仅反馈 1", self.invoke(feedback={"decisions": [row]}))
+        for bad in ({"track": "未知"}, {"x": 0}, {"frame": 48}, {"src": "still.jpg", "frame": 50}):
+            self.invoke(feedback={"decisions": [dict(row, pins=[{**pin, **bad}])]}, ok=False)
+        for bad in ({"fps": 0}, {"keyframe": 48}, {"poster": "absent"}, {"tracks": slot["tracks"] * 2},
+                    {"tracks": [{"label": "对白", "src": "sound.wav", "at": 48}]}, {"blind": "false"},
+                    {"tracks": [{"label": "原声", "src": "sound.wav"}]}, {"previous": True},
+                    {"moments": [{"at": 12, "end": 12, "title": "空"}]},
+                    {"moments": [{"at": 12, "title": "越界", "box": [80, 80, 25, 10]}]},
+                    {"closeups": [{"at": 48, "name": "越界", "rect": [0, 0, 50, 60]}]}):
+            with patch.dict(slot, bad):
+                self.invoke(ok=False)
 
     def test_review_manifest_validation(self):
         slot = self.review_fixture()
