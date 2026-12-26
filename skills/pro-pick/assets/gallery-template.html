@@ -1624,9 +1624,14 @@ try {
   .rv-side .slot-title-wrap details { text-wrap:wrap; }
   .rv-side .context-name { display:none; }
   .rv-side .slot-head h2 { display:inline; vertical-align:middle; font-size:clamp(19px,1.75vw,24px); }
-  .rv-side .slot-ai { margin:20px 0 14px; }
+  .rv-side .slot-ai { margin:0 0 16px; }
+  .slot-ai.with-choice {
+    display:grid; grid-template-columns:auto minmax(0,1fr); gap:3px 10px; line-height:1.6;
+  }
+  .slot-ai.with-choice strong { font-weight:600; color:var(--ink); }
+  .slot-ai.with-choice > div { grid-column:1/-1; }
   .rv-side .rv-row { margin-top:10px; }
-  .rv-origin { margin-left:auto; }
+  .rv-origin { margin-inline:3px auto; }
   .rv-side audio { width:100%; margin-top:12px; }
   .rv-past { margin:12px 0; white-space:pre-line; font-size:14px; color:var(--ink-2); overflow-wrap:anywhere; }
   .rv-locked { align-items:center; gap:10px; padding:48px 0; text-align:center; }
@@ -1686,6 +1691,21 @@ try {
   .view-switch .on svg.i { color:var(--brand); }
   .switch button.on { box-shadow:0 1px 4px #0002; }
   .switch button:focus-visible { outline-offset:-2px; }
+  .rv-decision { container:decision / inline-size; flex-wrap:nowrap; }
+  .rv-decision .rv-tool { flex:none; }
+  .rv-origin:empty { display:none; }
+  .rv-verdict { flex:1; }
+  .rv-verdict button { flex:1; padding-inline:4px; justify-content:center; }
+  .rv-tracks.switch button { padding-inline:9px; }
+  @container decision (width < 328px) {
+    .rv-decision:has(.rv-verdict:not([hidden])) > .rv-tool { padding-inline:6px; font-size:0; gap:0; }
+  }
+  @container decision (width < 266px) {
+    .rv-verdict button { padding-inline:2px; }
+  }
+  @container deck (width < 705px) {
+    .rv-extras .rv-tracks.switch button { padding-inline:6px; }
+  }
   .lb-pane-head .switch, .curtain-bar .switch { max-width:min(260px,60%); vertical-align:middle; }
   #lbDlg .switch { background:#333; }
   #lbDlg .switch button { color:#bbb; }
@@ -1778,7 +1798,7 @@ try {
     .quiz .rv-reading { container:reading / inline-size; flex:1 1 0; padding:2px 5px 4px; scrollbar-gutter:stable; }
     .quiz .rv-side > .rv-row { flex:none; margin:8px 4px 0; }
     .quiz .rv-side .slot-head h2 { font-size:clamp(18px,6cqw,24px); }
-    .quiz .rv-side .slot-acts { margin:8px 4px 0; gap:10px; }
+    .quiz .rv-side .slot-acts { margin:8px 4px 0; gap:8px; }
     .quiz .rv-side .item-extra { flex-basis:100%; }
     .quiz .rv-side .slot-note { min-height:clamp(44px,11cqh,100px); }
     .quiz .rv-side .next { background:var(--ink); color:var(--bg); padding-inline:18px; }
@@ -1826,7 +1846,7 @@ try {
       .quiz .rv-side .slot-head { margin-bottom:8px; }
       .quiz .rv-answer { padding:8px 10px; }
       .quiz .rv-choices { gap:6px; }
-      .quiz .rv-side .slot-ai { margin:10px 0 0; }
+      .quiz .rv-side .slot-ai { margin-bottom:10px; font-size:13px; }
       @container reading (min-width:260px) {
         .quiz .short-answers { grid-template-columns:repeat(2,minmax(0,1fr)); }
         .quiz .short-answers .rv-answer { gap:6px; padding-inline:8px; }
@@ -1856,7 +1876,8 @@ try {
       .quiz .rv-side > .rv-row { grid-row:5; }
       .quiz .rv-side .slot-acts { grid-row:6; }
       .quiz .rv-side .slot-note { min-height:40px; }
-      .quiz .rv-side .item-extra { flex-basis:165px; }
+      .quiz .rv-side .item-extra { flex-basis:120px; }
+      .quiz .rv-side .rv-origin { display:none; }
       .quiz .rv-view:not(:fullscreen) .rv-deck { grid-row:4; max-height:30dvh; }
       .quiz .rv-view:not(:fullscreen) .rv-feedback { grid-row:2; max-height:12dvh; }
       .quiz .rv-feedback:has(.rv-pins:not(:empty)) { min-height:76px; }
@@ -2989,8 +3010,9 @@ try {
       return b;
     });
     var reading = el('div','rv-reading');
-    reading.append(head,choices);
+    reading.append(head);
     if (ai) reading.append(ai);
+    reading.append(choices);
     var past = el('details','rv-past');
     var actions = el('div','rv-row');
     var priority = reviewButton('优先','优先处理',() => {
@@ -2998,7 +3020,7 @@ try {
       st(s.id).priority = !st(s.id).priority;
       commitSlot(s);
     },'flag');
-    var verdict = control('处理意见',['','保留','微调','重做','再看'].map(v => [v,v || '处理意见']),value => {
+    var verdict = control('处理意见',['保留','微调','重做','再看'].map(v => [v,v]),value => {
       remember();
       var x = st(s.id);
       x.verdict = value || null;
@@ -3007,9 +3029,14 @@ try {
       x.more = ['微调','重做'].includes(x.verdict);
       x.issue = false;
       commitSlot(s);
-    });
+    },true,true);
+    verdict.classList.add('rv-verdict');
+    verdict.title = '处理意见';
+    actions.classList.add('rv-decision');
     var origin = el('span','rv-origin');
-    actions.append(priority,verdict,origin);
+    origin.setAttribute('role','status');
+    actions.append(priority,verdict);
+    panel._status = origin;
     reading.append(past);
     side.append(reading,actions);
     if (s.audio) {
@@ -3269,7 +3296,8 @@ try {
     var extras = el('div','rv-row rv-extras');
     function picker(title,options,onChange) {
       var select = control(title,options.map((label,i) => [label,label]),() => onChange(select.selectedIndex),
-        options.length === 2 || title === '对照方式');
+        options.length === 2 || title === '对照方式' || (title === '音轨' && options.length <= 4));
+      if (title === '音轨') select.classList.add('rv-tracks');
       select.title = title;
       extras.append(select);
       return select;
@@ -3401,9 +3429,10 @@ try {
         viewPicker.children[i].prepend(iconEl(glyph)));
     }
     function selectMoment(item) {
+      var playing = !video.paused && !annotating;
       momentPicker.selectedIndex = moments.indexOf(item)+1;
       cue(item,false);
-      if (item && tracks.length && !annotating) {
+      if (playing && item && tracks.length) {
         volume(true);
         seek(item.at-Math.round(.35*fps));
         run();
@@ -3680,6 +3709,7 @@ try {
       draw();
     }
     function locate(p) {
+      var playing = video && !video.paused && !annotating;
       video?.pause();
       if (video && (p.src === c.src || (before && p.src === other.src))) {
         if (before) { view = '并排'; viewPicker.selectedIndex = 0; }
@@ -3689,7 +3719,7 @@ try {
         seek(p.src === c.src ? p.frame : start+Math.round((p.frame-ref.clip[0])*fps/refFps));
         if (p.track) {
           selectTrack(tracks.findIndex(t => t.label === p.track)+1);
-          if (p.x == null) run();
+          if (playing && p.x == null) run();
         }
       } else {
         var index = frames.findIndex(f => f.src === p.src);
@@ -4107,7 +4137,12 @@ try {
     if (s.suggestion && !(isReview(s) ? (s.blind ?? M.blind) : masked(s))) {
       var ai = el('div', 'slot-ai');
       ai.appendChild(withIcon(el('span', 'ai-k'), 'sparkles', 'AI 建议'));
-      ai.appendChild(el('div', null, s.suggestion));
+      var advice = s.options && /^选\s*([A-Z])。\s*([\s\S]+)$/.exec(s.suggestion);
+      var suggested = advice && s.options[advice[1].charCodeAt(0)-65];
+      if (suggested) {
+        ai.classList.add('with-choice');
+        ai.append(el('strong',null,'选 '+advice[1]+'　'+suggested),el('div',null,advice[2]));
+      } else ai.appendChild(el('div',null,s.suggestion));
       card.appendChild(ai);
     }
 
@@ -4146,8 +4181,10 @@ try {
     var scroller = el('div','slot-scroll');
     scroller.append(...card.childNodes);
     card.append(scroller);
-    if (review) panel.querySelector('.rv-side').append(acts);
-    else card.append(acts);
+    if (review) {
+      extraNote.after(panel._status);
+      panel.querySelector('.rv-side').append(acts);
+    } else card.append(acts);
     function paint() {
       var x = st(s.id), status = statusOf(s), picked = chosenList(s);
       card.classList.toggle('current',i === current);
@@ -4352,7 +4389,7 @@ try {
     }
   }
 
-  function control(name,values,change,inline = values.length === 2) {
+  function control(name,values,change,inline = values.length === 2,clearable = false) {
     if (inline) {
       var tabs = el('div','mini-seg switch');
       tabs.setAttribute('role','group');
@@ -4362,8 +4399,8 @@ try {
         b.type = 'button';
         b.title = label;
         b.onclick = () => {
-          if (i === tabs.selectedIndex) return;
-          tabs.selectedIndex = i;
+          if (i === tabs.selectedIndex && !clearable) return;
+          tabs.selectedIndex = i === tabs.selectedIndex ? -1 : i;
           tabs.onchange();
         };
         b.onkeydown = ev => {
@@ -4381,18 +4418,18 @@ try {
         selectedIndex:{
           get:() => index,
           set:i => {
-            if (!buttons[i]) return;
+            if (!buttons[i] && !(clearable && i === -1)) return;
             index = i;
             buttons.forEach((b,j) => {
               b.classList.toggle('on',i === j);
               b.setAttribute('aria-pressed',String(i === j));
-              b.tabIndex = i === j ? 0 : -1;
+              b.tabIndex = j === Math.max(0,i) ? 0 : -1;
             });
           }
         },
-        value:{get:() => values[index][0], set:v => { tabs.selectedIndex = values.findIndex(([key]) => key === v); }}
+        value:{get:() => values[index]?.[0] ?? '', set:v => { tabs.selectedIndex = values.findIndex(([key]) => key === v); }}
       });
-      tabs.selectedIndex = 0;
+      tabs.selectedIndex = clearable ? -1 : 0;
       tabs.onchange = () => change(tabs.value);
       return tabs;
     }
