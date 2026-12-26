@@ -14,40 +14,28 @@ try {
 <style>
   :root {
     color-scheme: light dark;
-    /* Apple / Google inspired calibrated neutral system */
-    --bg: light-dark(#f5f5f7, #0a0a0c);
-    --surface: light-dark(#ffffff, #141417);
-    --surface-2: light-dark(#f0f0f3, #1c1c20);
-    --surface-3: light-dark(#e6e6eb, #26262b);
-    --surface-glass: light-dark(rgba(245, 245, 247, 0.78), rgba(10, 10, 12, 0.78));
-    --border: light-dark(rgba(15, 23, 42, 0.08), rgba(255, 255, 255, 0.08));
-    --border-strong: light-dark(rgba(15, 23, 42, 0.16), rgba(255, 255, 255, 0.16));
-    --highlight-top: light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.06));
-
-    --ink: light-dark(#1d1d1f, #f5f5f7);
-    --ink-2: light-dark(#515154, #a1a1a6);
-    --ink-3: light-dark(#86868b, #6e6e73);
-    --ink-inv: light-dark(#ffffff, #111113);
-
-    /* Primary & semantic accents */
-    --brand: light-dark(#0071e3, #2997ff);
-    --brand-soft: light-dark(rgba(0, 113, 227, 0.1), rgba(41, 151, 255, 0.16));
-    --accent: light-dark(#0f8a5f, #30d158);
-    --accent-soft: light-dark(rgba(15, 138, 95, 0.1), rgba(48, 209, 88, 0.14));
-    --accent-border: light-dark(rgba(15, 138, 95, 0.45), rgba(48, 209, 88, 0.48));
-    --accent-ink: light-dark(#0b6b49, #6ee790);
-
-    --reject: light-dark(#d93025, #ff5e57);
-    --reject-soft: light-dark(rgba(217, 48, 37, 0.09), rgba(255, 94, 87, 0.14));
-    --reject-border: light-dark(rgba(217, 48, 37, 0.36), rgba(255, 94, 87, 0.42));
+    --bg: light-dark(#fafafa, #171717);
+    --surface: light-dark(#fff, #212121);
+    --surface-2: light-dark(#efefef, #2c2c2c);
+    --surface-3: light-dark(#e4e4e4, #414141);
+    --surface-glass: color-mix(in srgb, var(--bg) 92%, transparent);
+    --border: light-dark(#00000016, #ffffff1c);
+    --border-strong: light-dark(#00000027, #ffffff38);
+    --highlight-top: light-dark(#ffffffcc, #ffffff10);
+    --ink: light-dark(#202020, #f3f3f3);
+    --ink-2: light-dark(#555, #c5c5c5);
+    --ink-3: light-dark(#727272, #a8a8a8);
+    --ink-inv: var(--surface);
+    --brand: light-dark(#75503b, #e4b996);
+    --brand-soft: light-dark(#f4eee9, #372c24);
+    --accent: var(--brand);
+    --accent-soft: var(--brand-soft);
+    --accent-border: color-mix(in srgb, var(--brand) 55%, transparent);
+    --accent-ink: var(--brand);
+    --reject: light-dark(#b6372d, #ff7769);
+    --reject-soft: light-dark(#fbece9, #442728);
+    --reject-border: light-dark(#e29087, #c65d55);
     --reject-ink: light-dark(#a5221a, #ff9691);
-
-    /* Subtle AI shimmer surface */
-    --ai-c1: light-dark(rgba(0, 113, 227, 0.06), rgba(41, 151, 255, 0.11));
-    --ai-c2: light-dark(rgba(139, 92, 246, 0.06), rgba(167, 139, 250, 0.11));
-    --ai-bg: linear-gradient(135deg, var(--ai-c1), var(--ai-c2));
-    --ai-border: light-dark(rgba(99, 102, 241, 0.16), rgba(167, 139, 250, 0.24));
-    --ai-ink: light-dark(#4f46e5, #a5b4fc);
 
     /* Audio surface gradient */
     --audio-c1: light-dark(#f7f7fa, #1b1b20);
@@ -73,8 +61,7 @@ try {
     --r-s: 12px;
     --r-m: 16px;
     --r-l: 22px;
-    --side-w: 276px;
-    --top-h: 60px;
+    --top-h: 64px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -101,34 +88,30 @@ try {
   svg.i { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.15em; flex: none; }
 
   /* ---------- scrollbars ---------- */
-  * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--ink-3); background-clip: padding-box; }
-
-  /* ---------- app shell ---------- */
-  .shell {
-    display: grid;
-    grid-template-columns: var(--side-w) minmax(0, 1fr);
-    height: 100dvh;
-    transition: grid-template-columns .26s var(--ease);
+  @supports selector(::-webkit-scrollbar) {
+    ::-webkit-scrollbar { width:6px; height:6px; }
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background:transparent; }
+    ::-webkit-scrollbar-thumb { background:color-mix(in srgb,var(--ink-3) 50%,transparent); border-radius:99px; }
+    ::-webkit-scrollbar-thumb:hover { background:var(--ink-3); }
   }
-  .shell.collapsed { grid-template-columns: 0 minmax(0, 1fr); }
-
-  /* ---------- sidebar ---------- */
-  aside.side {
-    background: var(--surface);
-    border-right: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    height: 100dvh;
-    overflow: hidden;
-    transition: opacity .2s var(--ease);
+  @supports not selector(::-webkit-scrollbar) {
+    * { scrollbar-width:thin; scrollbar-color:var(--border-strong) transparent; }
   }
-  .shell.collapsed aside.side { opacity: 0; pointer-events: none; border-right-color: transparent; }
+  .side-nav, .side-head, .dlg-body, .lb-stage, .lb-bar, .lb-strip, .slot-scroll, .canvas {
+    min-height:0; overscroll-behavior:contain;
+  }
+  .dlg-head, .dlg-foot { flex:none; }
+  html:has(dialog[open]) { overflow:hidden; }
 
+  /* Directory and secondary actions */
+  dialog.side { margin:8px; width:min(330px,96vw); height:calc(100dvh - 16px); max-height:calc(100dvh - 16px); border-radius:16px; }
+  dialog.side::backdrop { background:#0003; backdrop-filter:none; }
+  .side-head { max-height:clamp(85px,45dvh,calc(100dvh - 185px)); overflow:auto; }
+  .side-foot { flex-wrap:wrap; }
+  #densitySeg { margin-right:auto; }
+  #btnImport { flex:1 1 55%; }
+  #sideRound, #sideStatText { font-size:12px; color:var(--ink-3); }
+  #overallPanel { margin-top:10px; }
   .side-head {
     padding: 20px 20px 16px;
     border-bottom: 1px solid var(--border);
@@ -140,35 +123,6 @@ try {
     justify-content: space-between;
     gap: 8px;
     margin-bottom: 10px;
-  }
-  .brand-mark {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 11px;
-    font-weight: 650;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-  }
-  .brand-mark .logo-dot {
-    width: 18px;
-    height: 18px;
-    border-radius: 6px;
-    background: var(--ink);
-    color: var(--ink-inv);
-    display: grid;
-    place-items: center;
-    font-size: 11px;
-  }
-  .round-pill {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--ink-2);
-    background: var(--surface-2);
-    padding: 2px 9px;
-    border-radius: 999px;
-    white-space: nowrap;
   }
   .side-title {
     margin: 0;
@@ -361,8 +315,6 @@ try {
   .seg button .n { font-size: 11px; color: var(--ink-3); font-weight: 550; }
 
   .top-right { margin-left: auto; display: flex; align-items: center; gap: 7px; flex: none; }
-  .top-sep { width: 1px; height: 18px; background: var(--border); margin: 0 2px; }
-
   .icon-btn {
     width: 34px;
     height: 34px;
@@ -425,153 +377,89 @@ try {
   .btn.reject.on { background: var(--reject); border-color: var(--reject); color: #fff; }
   .btn.reject.on:hover { opacity: 0.92; }
   .btn.sm { height: 29px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
-  .btn .badge-cnt {
-    font-size: 11px;
-    font-weight: 650;
-    padding: 1px 7px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.2);
+  header.topbar {
+    display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:6px;
   }
-  :root:has(> head > meta[name="color-scheme"][content="dark"]) .btn.primary .badge-cnt { background: rgba(0, 0, 0, 0.16); }
-
-  /* ---------- main canvas & slots ---------- */
+  .top-left, .top-right { gap:4px; }
+  #topTopic { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:14px; font-weight:550; margin-left:6px; }
+  #btnToggleSide { flex:none; }
+  #filterSeg, #filterSeg button, #quickCopy, .icon-btn, .slot-acts .btn { border-radius:99px; }
+  #filterSeg { border:0; }
+  #filterSeg button { padding:5px 16px; gap:7px; font-size:13px; }
+  #filterSeg svg, #quickCopy svg { font-size:15px; }
+  #quickCopy { margin-left:6px; }
+  #exportBadge { font-size:12px; font-weight:500; opacity:.8; }
+  #undo:disabled { opacity:.35; cursor:default; }
   main.canvas {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px 32px 96px;
-    scroll-behavior: smooth;
-    scroll-padding-top: 20px;
+    flex:1; overflow-y:auto; padding:30px 32px 80px; scroll-padding-top:24px;
+    --measure: 1100px;
   }
-  .stream {
-    max-width: 1220px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
+  .canvas:has(.slot.question-card:not(.hidden)):not(:has(.slot:not(.question-card,.hidden))) { --measure:720px; }
+  .canvas:has(.preset-batch:not(.hidden)) { --measure:clamp(680px,98vh,1020px); }
+  .quiz .canvas:has(.preset-batch:not(.hidden)) { padding-block:10px 24px; }
+  .quiz .canvas:has(.preset-batch:not(.hidden)) #progress { margin-bottom:8px; }
+  .slot-scroll { display:flow-root; }
+  .slot:has(.view-tools) .slot-head { margin-bottom:8px; }
+  .slot:has(.view-tools) .slot-ai { margin:0 0 15px; }
+  .slot .view-tools:not([open]) { float:right; margin-top:-44px; }
+  .slot:has(.view-tools:not([open])) .slot-ai { padding-right:80px; }
+  .slot:has(.view-tools:not([open])) .slot-head:not(:has(+ .slot-ai)) { padding-right:80px; }
+  .slot .view-tools > summary { margin-left:auto; padding-inline:10px; }
+  .slot .view-tools + .cands, .slot .view-tools + .ic-curtain { clear:both; }
+  .slot .view-tools[open] .slot-bar { padding-inline:0; }
+  .brief, .stream { max-width:var(--measure); margin:0 auto; }
+  .quiz .brief { padding-top:clamp(0px,5vh,60px); }
+  .quiz .canvas:has(.preset-batch:not(.hidden)) .brief { padding-top:0; }
+  #understanding:empty, #saveHint:empty { display:none; }
+  #understanding, #overallReview, .change, .slot-scene { font-size:14px; line-height:1.65; color:var(--ink-2); white-space:pre-line; margin:6px 0; overflow-wrap:anywhere; }
+  #saveHint { color:var(--reject-ink); }
+  #listTools, #progress { display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+  #listTools { justify-content:space-between; }
+  #listTools .search-box { display:block; flex:1 1 300px; max-width:340px; }
+  #onlyFeedback[aria-pressed=true] { background:var(--accent-soft); color:var(--accent-ink); }
+  #progress { font-size:13px; color:var(--ink-3); }
+  #position { font-weight:550; color:var(--ink-2); white-space:nowrap; }
+  #category { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:43%; }
+  #steps { display:flex; flex:1; min-width:0; }
+  #steps button { flex:1; padding:10px 2px; min-width:0; }
+  #steps button::before { content:""; display:block; height:4px; border-radius:4px; background:var(--surface-3); }
+  #steps button.answered::before { background:var(--brand); }
+  #steps button[aria-current=step]::before, #steps button:hover::before { background:var(--ink); transform:scaleY(1.5); }
+  .stream { display:flex; flex-direction:column; gap:32px; }
+  .group-divider { display:flex; gap:10px; align-items:center; font-size:13px; color:var(--ink-3); margin-bottom:-15px; }
+  .group-divider details { margin-left:auto; }
+  .group-divider details[open] { flex:1; }
+  .group-divider summary { margin-left:auto; }
+  section.slot { content-visibility:auto; contain-intrinsic-block-size:auto 530px; }
+  section.slot.hidden { display:none; }
+  .quiz section.slot { content-visibility:visible; animation:enter .18s var(--ease); }
+  @keyframes enter { from { opacity:.3; transform:translateY(4px); } }
+  .slot-head, .cand-body { overflow-wrap:anywhere; }
+  .slot-head { margin-bottom:18px; }
+  .slot-top { display:flex; align-items:baseline; gap:12px; justify-content:space-between; }
+  .slot-title-wrap { flex:1; min-width:0; }
+  .slot-meta-row[open] > summary { float:right; }
+  .slot-title-row { max-width:100%; display:inline-flex; gap:10px; align-items:baseline; vertical-align:middle; flex-wrap:wrap; }
+  .slot-head h2 { font-size:20px; letter-spacing:-.02em; font-weight:630; line-height:1.45; margin:0; }
+  .quiz h2 { font-size:clamp(21px,2.2vw,28px); }
+  .slot-head h2:focus { outline:0; }
+  .context-name { font-size:14px; color:var(--ink-3); }
+  .slot-meta-row { display:inline; vertical-align:middle; }
+  .slot-meta-row[open] { display:block; }
+  .slot-meta-row > summary, .view-tools > summary, .extras summary {
+    list-style:none; display:inline-flex; align-items:center; gap:6px; justify-content:center; min-width:32px; min-height:32px;
+    border-radius:20px; font-size:13px; color:var(--ink-3);
   }
-  .group-divider {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin: 8px 0 -12px;
-    font-size: 12px;
-    font-weight: 650;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-  }
-  .group-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
-
-  section.slot {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--r-l);
-    box-shadow: var(--shadow-card);
-    overflow: hidden;
-    transition: border-color .22s var(--ease), box-shadow .22s var(--ease);
-  }
-  section.slot.current { border-color: var(--border-strong); }
-  section.slot.chosen { border-color: var(--accent-border); }
-  section.slot.more { border-color: var(--reject-border); }
-  section.slot.hidden { display: none; }
-
-  .slot-head {
-    padding: 26px 28px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .slot-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .slot-title-wrap { min-width: 0; }
-  .slot-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .slot-head h2 {
-    margin: 0;
-    font-size: 21px;
-    font-weight: 650;
-    letter-spacing: -0.025em;
-    line-height: 1.28;
-    color: var(--ink);
-  }
-  .mode-chip {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--brand);
-    background: var(--brand-soft);
-    padding: 3px 9px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .slot-scene {
-    margin: 6px 0 0;
-    font-size: 14px;
-    color: var(--ink-2);
-    line-height: 1.58;
-    max-width: 74ch;
-  }
-  .slot-meta-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .constraint-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--ink-2);
-    background: var(--surface-2);
-    padding: 4px 11px;
-    border-radius: 999px;
-  }
-  .constraint-tag svg { color: var(--ink-3); font-size: 12.5px; }
-
-  .status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    color: var(--ink-3);
-    white-space: nowrap;
-    flex: none;
-  }
-  .status-pill.chosen { background: var(--accent-soft); color: var(--accent-ink); }
-  .status-pill.more { background: var(--reject-soft); color: var(--reject-ink); }
-
-  .slot-ai {
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-    padding: 12px 15px;
-    border-radius: var(--r-s);
-    background: var(--ai-bg);
-    border: 1px solid var(--ai-border);
-    font-size: 13.5px;
-    color: var(--ink-2);
-    line-height: 1.58;
-  }
-  .slot-ai .ai-k {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12px;
-    font-weight: 650;
-    color: var(--ai-ink);
-    white-space: nowrap;
-    padding-top: 1px;
-  }
-
-  /* slot-level contextual toolbar */
+  summary { cursor:pointer; font-size:13px; color:var(--ink-2); }
+  summary:hover, .noted, details[open] > summary { color:var(--brand); }
+  .slot-meta-row svg, .extras summary svg { font-size:17px; }
+  .status-pill, .mode-chip { font-size:12px; color:var(--brand); background:var(--brand-soft); border-radius:24px; padding:3px 10px; white-space:nowrap; }
+  .status-pill.more, .status-pill.issue { color:var(--reject-ink); background:var(--reject-soft); }
+  .slot-ai { display:flex; align-items:flex-start; gap:9px; margin:-4px 0 24px; font-size:14px; color:var(--ink-2); line-height:1.75; overflow-wrap:anywhere; }
+  .slot-ai .ai-k { display:inline-flex; align-items:center; line-height:inherit; gap:4px; color:var(--brand); font-weight:600; white-space:nowrap; }
+  .slot-ai svg { font-size:18px; }
+  .slot-ai > div { min-width:0; }
+  .view-tools { margin:-10px 0 8px; }
   .slot-bar {
     padding: 0 28px 14px;
     display: flex;
@@ -605,10 +493,10 @@ try {
 
   /* ---------- candidate grid & presets ---------- */
   .cands {
-    padding: 2px 28px 26px;
+    padding:0;
     display: grid;
-    gap: 18px;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap:14px;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
   }
   .cands.n1 { grid-template-columns: minmax(0, 1fr); }
   .cands.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -621,7 +509,7 @@ try {
   .slot.preset-editorial .cands.n1 { grid-template-columns: minmax(0, 1fr); }
   .slot.preset-media .cands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slot.preset-media .cands.n1 { grid-template-columns: minmax(0, 1fr); }
-  .slot.preset-batch .cands { grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 14px; }
+
   .slot.preset-palette .cands { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
   .slot.preset-approve .cands { grid-template-columns: minmax(0, 1fr); }
   .slot.preset-approve .media.image { aspect-ratio: 16 / 9; max-height: 520px; }
@@ -719,8 +607,8 @@ try {
   .fact-chip b { font-weight: 600; color: var(--ink-3); }
 
   /* User-selected density override */
-  .canvas.cols-2 .slot .cands:not(.n1) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .canvas.cols-3 .slot .cands:not(.n1) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .canvas.cols-2 .slot:not(.question-card) .cands:not(.n1) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .canvas.cols-3 .slot:not(.question-card) .cands:not(.n1) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
   /* ---------- candidate card ---------- */
   .cand {
@@ -735,17 +623,9 @@ try {
     box-shadow: var(--shadow-xs);
     transition: border-color .18s var(--ease), box-shadow .22s var(--ease), transform .22s var(--ease);
   }
-  .cand:hover {
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-hover);
-    transform: translateY(-2px);
-  }
-  .cand.on {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3.5px var(--accent-soft), var(--shadow-sm);
-    transform: none;
-  }
-
+  .cand:hover { border-color:var(--border-strong); background:color-mix(in srgb,var(--surface) 60%,var(--surface-2)); }
+  .cand.on { border-color:var(--accent-border); background:var(--accent-soft); }
+  .cand.flagged { border-color:var(--reject-border); background:var(--reject-soft); }
   .cand-fab {
     position: absolute;
     top: 12px;
@@ -1048,7 +928,7 @@ try {
     gap: 6px;
     flex: 1;
   }
-  .slot.preset-batch .cand-body { padding: 11px 13px 12px; }
+
   .cand-head {
     display: flex;
     align-items: flex-start;
@@ -1095,16 +975,81 @@ try {
   }
   .link-chip:hover { background: var(--surface-3); color: var(--ink); }
 
-  /* ---------- slot footer actions ---------- */
-  .slot-acts {
-    padding: 16px 28px 20px;
-    border-top: 1px solid var(--border);
-    background: light-dark(#fafafc, #111114);
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 14px;
-    align-items: start;
+  /* One primary target per candidate. Secondary detail stays local to the row. */
+  [hidden] { display:none !important; }
+  .slot.question-card .cands { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .cand { border-radius:15px; border-width:1px; box-shadow:none; }
+  .caption {
+    --inset:11px; --line:32px; --pad:12px; --gap:10px;
+    display:grid; position:relative; margin-top:auto; align-items:start;
+    grid-template-columns:auto minmax(0,1fr); gap:0 var(--gap);
+    padding:var(--inset) calc(var(--pad) + 38px) var(--inset) var(--pad);
   }
+  .question-card .caption { --inset:14px; --gap:14px; --pad:16px; margin-top:0; }
+  .cand-body { padding:0; min-width:0; gap:2px; }
+  .caption .cand-head { align-items:baseline; min-height:var(--line); }
+  .caption .cand-label, .letter { line-height:var(--line); }
+  .caption .extras { grid-column:1/-1; }
+  .caption .extras[open] { margin-right:calc(-1 * (var(--pad) + 26px)); }
+  .cand-label { font-size:15px; font-weight:550; }
+  .cand-head { justify-content:flex-start; gap:6px; }
+  .letter { color:var(--ink-3); }
+  .question-card .cand-label { font-size:16px; }
+  .answer { margin:0; font-size:14px; color:var(--ink-2); line-height:1.65; white-space:pre-line; }
+  .full-text { font-size:14px; line-height:1.7; white-space:pre-wrap; color:var(--ink-2); overflow-wrap:anywhere; margin:0 0 10px; }
+  .choice { margin-block:calc((var(--line) - 24px)/2); display:grid; place-items:center; line-height:1;
+    width:24px; height:24px; border-radius:50%; color:var(--ink-2); background:var(--surface); border:1px solid var(--border-strong);
+    font-weight:550; font-size:14px; }
+  .choice.square { border-radius:7px; }
+  .choice[aria-pressed=true] { background:var(--brand); border-color:var(--brand); color:var(--surface); }
+  .choice[aria-pressed=true] svg { stroke-width:2.6; }
+  .cand.flagged .extras summary { color:var(--reject-ink); }
+  .question-card .choice { margin:0; width:var(--line); height:var(--line); border-radius:10px; background:var(--surface-2); border-color:transparent; }
+  .question-card .choice[aria-pressed=true] { background:var(--brand); color:var(--surface); }
+  .cand:hover .choice:not([aria-pressed=true]) { border-color:var(--accent-border); color:var(--brand); }
+  .extras > summary { position:absolute; top:var(--inset); right:calc(var(--pad) - 4px); min-height:var(--line); }
+  .extras summary:hover, .slot-meta-row summary:hover { background:var(--surface-2); }
+  .extra-panel { padding:10px 0 2px; cursor:auto; }
+  .extra-panel .issue { font-size:12px; padding:4px 10px; border-radius:20px; color:var(--reject-ink); border:1px solid var(--reject-border); margin-bottom:8px; }
+  .issue[aria-pressed=true], .lb-btn.marked { background:var(--reject); color:var(--surface); }
+  .extra-panel .cand-meta { display:block; overflow-wrap:anywhere; margin-top:8px; }
+  .extra-panel .cand-meta summary { font-size:12px; }
+  .side-head textarea, .stream textarea {
+    display:block; width:100%; min-width:0; height:auto; min-height:40px; max-height:10lh;
+    font:inherit; font-size:14px; line-height:1.55; padding:9px 12px; resize:vertical;
+    border:1px solid var(--border-strong); border-radius:10px; background:var(--surface);
+    color:var(--ink); field-sizing:content;
+  }
+  .cand-fab { border-radius:50%; width:30px; height:30px; padding:0; justify-content:center; }
+  .sprite { image-rendering:pixelated; object-fit:contain; width:100%; height:100%; min-width:0; min-height:0; }
+  .zoom-100 .sprite { width:auto; height:auto; }
+  .fit-cover .media.image .sprite { object-fit:cover; }
+  .slot-acts { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:16px; }
+  .slot-acts .reject { background:transparent; border-color:transparent; }
+  .item-extra { display:flex; align-items:center; position:relative; flex:1 1 165px; min-width:0; }
+  .item-extra > svg { position:absolute; left:14px; top:13px; font-size:15px; color:var(--ink-3); pointer-events:none; }
+  .item-extra:focus-within > svg { color:var(--brand); }
+  .item-extra .slot-note { padding:9px 14px 9px 38px; min-height:40px; border-radius:16px; resize:none; line-height:21px; background:var(--surface); border-color:var(--border); }
+  .item-extra .slot-note::placeholder { color:var(--ink-3); }
+  .item-extra .slot-note:focus { outline:1px solid var(--accent-border); outline-offset:0; }
+  .slot-acts .btn { min-height:40px; }
+  .slot-acts .prev { margin-left:auto; }
+  .slot-acts .prev:disabled { opacity:.42; cursor:default; }
+  .slot-acts .next, .slot-acts .prev { display:none; }
+  .quiz .slot-acts .next, .quiz .slot-acts .prev { display:inline-flex; }
+  .quiz .slot-acts .next { border-color:var(--border); }
+  .extras .noted { color:var(--brand); background:var(--brand-soft); }
+  .slot.preset-batch .cands { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .slot.preset-batch .cands.n1 { grid-template-columns:minmax(0,1fr); }
+  .cand.flagged .choice[aria-pressed=true] { background:var(--reject); border-color:var(--reject); }
+  .cands.n1 .choice:not(.square) { font-size:12px; width:40px; height:28px; margin-block:calc((var(--line) - 28px)/2); border-radius:20px; }
+  #recap { min-width:0; }
+  #recap p { display:grid; gap:6px; font-size:14px; margin:0; padding:12px 0; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }
+  #recap span { color:var(--ink-2); white-space:pre-line; line-height:1.6; }
+  #payload { margin-top:12px; }
+  .lb-bar { max-height:32dvh; overflow:auto; flex-wrap:wrap; }
+
+  :focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
   /* ---------- empty state ---------- */
   .empty-state {
     padding: 80px 24px;
@@ -1207,7 +1152,7 @@ try {
     font: 12px/1.65 var(--font-mono);
     color: var(--ink-2);
   }
-  .export-tip { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-3); }
+
 
   /* Confirm & Help dialogs */
   dialog#confirmDlg { width: min(420px, calc(100vw - 32px)); }
@@ -1434,176 +1379,110 @@ try {
   .lb-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   /* ---------- responsive ---------- */
-  @media (max-width: 1040px) {
-    .search-box { flex: 0 1 150px; min-width: 100px; }
-    .hide-md { display: none !important; }
-  }
-  @media (max-width: 900px) {
-    body { overflow: auto; }
-    .shell { grid-template-columns: 1fr; height: auto; min-height: 100dvh; }
-    aside.side { display: none; }
-    .workspace { height: auto; overflow: visible; }
-    header.topbar { position: sticky; top: 0; padding: 0 14px; }
-    .search-box { display: none; }
-    main.canvas { overflow: visible; padding: 14px 14px 56px; }
-    .slot-head { padding: 20px 18px 14px; }
-    .slot-bar { padding: 0 18px 12px; }
-    .cands { padding: 2px 18px 20px; }
-    .slot-acts { padding: 14px 18px 18px; grid-template-columns: 1fr; }
-    .cands.n2, .cands.n3, .slot.preset-screen .cands, .slot.preset-media .cands { grid-template-columns: 1fr !important; }
-    .lb-compare { grid-template-columns: 1fr; }
-    .lb-stage { padding: 10px; }
-    .lb-nav { display: none; }
-  }
-  /* Review workspace: content first, lightweight feedback beside its subject. */
-  :root { --side-w: 246px; --ink-3: light-dark(#666974, #a5a7b2); }
-  [hidden] { display: none !important; }
-  #closeSide, #overallBtn { display: none; }
-  .collapsed #overallBtn { display: inline-flex; }
-  .brand-row { margin-bottom: 22px; }
-  #sideStatText, #saveHint, summary { font-size: 12px; line-height: 1.6; color: var(--ink-3); }
-  #saveHint { display:block; margin-top: 4px; }
-  #overallPanel summary { font-weight: 550; font-size: 13px; margin: 16px 0 6px; color:var(--ink-2); }
-  .side-head { overflow: auto; max-height: 55dvh; }
-  .side-head textarea, .stream textarea {
-    display: block; width: 100%; min-width: 0; height:auto; min-height: 40px; max-height: 10lh;
-    font:inherit; font-size:14px; line-height:1.55; padding:9px 12px; resize:vertical;
-    border:1px solid var(--border-strong); border-radius:10px; background:var(--surface);
-    color:var(--ink); field-sizing:content; align-self:start;
-  }
-  textarea::placeholder { color:var(--ink-3); }
-  #overall { min-height:76px; background:var(--bg); }
-  summary { cursor:pointer; width:fit-content; }
-  summary:hover { color:var(--brand); }
-  details.cand-meta, details.slot-meta-row { display:block; overflow-wrap:anywhere; }
-  .view-tools > summary { margin:0 24px 12px; }
-  .brief { margin: 0 auto 20px; max-width:1220px; }
-  .brief h1 { margin:0; font-size:clamp(1.4rem,2vw,1.9rem); line-height:1.35; letter-spacing:-.025em; }
-  #understanding:empty { display:none; }
-  #understanding, .change { color:var(--accent-ink); font-size:14px; white-space:pre-line; margin:8px 0 0; }
-  .brief-row { display:flex; gap:8px; align-items:center; justify-content:space-between; margin-top:6px; }
-  #hint { font-size:14px; line-height:1.6; color:var(--ink-2); white-space:pre-wrap; overflow-wrap:anywhere; }
-  .stream { gap:20px; }
-  .group-divider { gap:12px; margin:6px 0 -8px; font-size:15px; color:var(--ink); letter-spacing:0; text-transform:none; }
-  .group-divider::after { display:none; }
-  .group-divider > span { overflow-wrap:anywhere; }
-  .stream .group-note { margin-left:auto; min-height:34px; padding:6px 10px; font-weight:400; background:transparent; }
-  .group-note:focus { background: var(--surface); }
-  section.slot { border-radius:16px; box-shadow:none; content-visibility:auto; contain-intrinsic-block-size:auto 530px; }
-  .slot-head { padding:21px 24px 15px; gap:8px; }
-  .slot-head h2 { font-size:19px; line-height:1.45; letter-spacing:0; }
-  .slot-head, .cand-body { overflow-wrap:anywhere; }
-  .question { font-size:16px; font-weight:600; margin:8px 0 0; }
-  .slot-bar { padding-inline:24px; }
-  .cands { gap:14px; padding:0 24px 18px; }
-  .cand { min-width:0; border-radius:12px; box-shadow:none; }
-  .cand:hover { transform:none; box-shadow:0 0 0 1px var(--border-strong); }
-  .sprite { image-rendering:pixelated; object-fit:contain; width:100%; height:100%; min-width:0; min-height:0; }
-  .zoom-100 .sprite { width:auto; height:auto; }
-  .fit-cover .media.image .sprite { object-fit:cover; }
-  .cand.flagged { border-color:var(--reject); box-shadow:0 0 0 3px var(--reject-soft); }
-  .cand-body { padding:12px 14px 9px; gap:4px; }
-  .cand-label { font-size:15px; }
-  .cand-fab { height:32px; }
-  .choices { display:flex; gap:5px; padding:0 10px 10px; flex-wrap:wrap; }
-  .choices button { padding:7px 9px; min-height:36px; border-radius:8px; font-size:13px; font-weight:550; color:var(--ink-2); }
-  .choices .choice { flex:1; color:var(--ink); background:var(--surface-2); }
-  .choices .issue:hover, .status-pill.issue { color:var(--reject-ink); background:var(--reject-soft); }
-  .choices .choice:hover { color:var(--brand); background:var(--brand-soft); }
-  .choices .choice[aria-pressed=true] { color:white; background:#08744f; }
-  .choices .issue[aria-pressed=true], .lb-btn.marked { color:white; background:#b4362d; }
-  .extras { flex:0 0 auto; align-self:center; }
-  .extras[open] { flex-basis:100%; }
-  .extras summary, .item-extra summary, .group-divider summary { color:var(--ink-2); padding:8px; font-weight:500; }
-  .extras .issue { border:1px solid var(--border); margin:0 0 6px; }
-  .stream .candidate-note { width:100%; font-size:14px; }
-  .extras[open] summary { display:inline-block; margin-right:6px; }
-  .item-extra { flex:1; }
-  .item-extra[open] { flex-basis:100%; }
-  .group-divider details { margin-left:auto; }
-  .group-divider details[open] { flex:1; }
-  .group-divider summary { margin-left:auto; }
-  .brief-row { flex-wrap:wrap; }
-  #advanceLabel { display:inline-flex; align-items:center; gap:6px; font-size:13px; cursor:pointer; color:var(--ink-2); }
-  #advance { accent-color:var(--brand); width:16px; height:16px; }
-  .cand-head { justify-content:flex-start; align-items:baseline; }
-  .letter { flex:none; color:var(--ink-3); font-size:14px; font-weight:650; }
-  .cand.on .letter { color:var(--accent-ink); }
-  .question-card .cand-body { padding:17px 17px 6px; gap:10px; }
-  .question-card .cand-label { font-size:16px; line-height:1.5; }
-  .answer { color:var(--ink-2); font-size:14px; line-height:1.7; white-space:pre-line; margin:0 0 6px; }
-  .slot-ai { font-size:14px; border:0; border-left:3px solid var(--ai-ink); background:var(--ai-c1); line-height:1.65; }
-  .slot-ai .ai-k { white-space:nowrap; }
-  .cand-meta summary { font-size:11px; }
-  .cand.flagged .choice[aria-pressed=true] { background:#b4362d; }
-  .cand.flagged .extras summary { color:var(--reject-ink); }
-  .slot.preset-batch .cands { grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr)); }
-  @media (min-width:901px) and (max-width:1199px) { #btnHelp,.top-sep { display:none; } }
-  @media (max-width:1140px) and (min-width:901px) { .shell:not(.collapsed) .search-box { display:none; } }
-  @media (max-width:560px) {
-    .topbar .search-box { order:4; flex-basis:100%; }
-    .topbar #quickCopy { padding-inline:9px; }
-    .slot { scroll-margin-top:158px; }
-    #btnExport { font-size:12px; padding:6px; }
-  }
-  .slot-acts { display:flex; gap:8px; padding:12px 24px; align-items:center; flex-wrap:wrap; }
-  .slot-note { flex:1 1 235px; }
-  .slot-acts .btn { flex-shrink:0; }
-  #showAll { margin:24px auto 0; display:flex; }
-  #recap { max-height:48dvh; overflow:auto; }
-  #recap p { display:grid; gap:6px; font-size:14px; margin:0; padding:12px 0; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }
-  #recap span { color:var(--ink-2); white-space:pre-line; line-height:1.6; }
-  #payload { margin-top:12px; }
-  #undo:disabled { opacity:.45; cursor:default; }
-  .lb-bar { max-height:32dvh; overflow:auto; flex-wrap:wrap; }
-  #exportDlg .dlg-body { overflow:auto; }
-  :focus-visible { outline: 3px solid var(--brand); outline-offset:2px; }
-  @media (max-width: 1350px) { #densitySeg {display:none;} }
-  @media (min-width:901px) and (max-width:1110px) {
-    .search-box { flex: 1 1 100px; min-width:60px; }
-    header.topbar { padding-inline:10px; }
-    .top-left, .top-right, .seg { gap:3px; }
-    .seg button { padding-inline:6px; }
-    #btnHelp, .top-sep { display:none; }
-  }
   @media (max-width:900px) {
-    .shell, .shell.collapsed { grid-template-columns:minmax(0, 1fr); }
-    .shell.drawer aside.side { display:flex; position:fixed; inset:0 auto 0 0; width:min(325px,94vw); opacity:1; pointer-events:auto; z-index:60; box-shadow:0 0 0 100vw #0005; }
-    #overallBtn { display:inline-flex; }
-    #closeSide { display:flex; margin:0 0 12px auto; }
-    main.canvas { padding-top:20px; }
-    header.topbar { height:auto; min-height:55px; padding:8px 12px; flex-wrap:wrap; gap:8px; background:var(--bg); }
-    .top-left { display:contents; }
-    .top-right { margin-left:auto; }
-    .search-box { display:flex; flex:1; max-width:none; min-width:80px; }
-    #filterSeg { order:3; flex:1 0 100%; }
-    #filterSeg button { flex:1; justify-content:center; padding-inline:4px; }
-    #btnHelp, .top-sep { display:none; }
-    .slot-head { padding:16px 14px 12px; }
-    .slot-bar, .cands, .slot-acts { padding-inline:14px; }
-    .slot { scroll-margin-top:118px; }
-    .stream .slot-note { flex-basis:100%; }
-    .slot.preset-editorial .cands, .slot.preset-palette .cands { grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); }
+
+    header.topbar { position:sticky; top:0; padding:0 14px; height:56px; }
+    main.canvas { padding:18px 18px 24px; }
+    .lb-compare { grid-template-columns:1fr; }
+    .lb-stage { padding:10px; }
+    .lb-nav { display:none; }
     .lb-actions { gap:4px; }
-    .view-tools > summary { margin-inline:14px; }
+    .slot-bar { padding:0 0 12px; }
+    .slot.preset-batch .cands { gap:10px; }
+    .side-head textarea, .stream textarea { font-size:16px; }
   }
-  @media (max-width:620px) {
-    .slot .cands:not(.n1), .slot.preset-batch .cands:not(.n1) { grid-template-columns: minmax(0,1fr) !important; }
-    #btnTheme { display:none; }
-    .top-right { gap:2px; }
-    #btnExport { padding-inline:9px; }
-    #undo { padding-inline:4px; }
-    .topbar .search-box { flex-basis:0; min-width:60px; }
-    .seg button { gap:3px; font-size:12px; }
-    .slot-top { gap:5px; }
-    .slot-head h2 { font-size:17px; }
+  @media (max-width:720px) {
+    #topTopic, #quickCopy span { display:none; }
+    .top-right { gap:0; }
+    #filterSeg button { padding:5px 10px; }
+    #quickCopy { padding-inline:10px; margin-left:2px; }
+    #filterSeg .n { display:none; }
+    .slot:not(.preset-batch) .cands { grid-template-columns:minmax(0,1fr) !important; }
+    .slot.preset-batch .cands:not(.n1) { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px; }
+    .slot.preset-batch .caption { --inset:8px; --pad:8px; --gap:6px; padding-right:36px; }
+    .slot.preset-batch .cand-label { font-size:13px; }
+    .quiz .brief { padding-top:6px; }
+    .question-card .caption { --inset:11px; --pad:12px; --line:30px; --gap:9px; }
+    .question-card .cand-label { font-size:15px; }
+    .slot-acts { gap:6px; }
+    .slot-acts .btn { padding-inline:8px; }
     .dlg-foot { flex-wrap:wrap; }
-    .stream textarea, .side-head textarea { font-size:16px; }
+  }
+  @media (max-width:540px) {
+    header.topbar { display:flex; padding:0 8px; gap:4px; }
+    .top-left { flex:none; }
+    #filterSeg button { padding-inline:10px; gap:4px; }
+    #filterSeg svg { display:none; }
+    #progress { gap:9px; }
+    .quiz .slot-acts .item-extra { flex-basis:100%; }
+    .slot-acts .prev { padding-inline:5px; }
+    .slot-acts .btn { gap:2px; }
+  }
+  @media (max-width:365px) {
+    #exportBadge { display:none; }
+    .slot-acts .btn svg { display:none; }
   }
   @media (pointer:coarse) {
-    .choices button, .btn, .icon-btn, .lb-btn, .seg button, .cand-fab, .nav-item { min-height:48px; }
-    .icon-btn { min-width:48px; }
-    .slot { scroll-margin-top:132px; }
+    .slot-acts .btn, .nav-item, .seg button, .icon-btn { min-height:40px; }
+    .extras summary { min-width:36px; }
+  }
+  /* Desktop uses one scroll surface per view. Touch phones use the document. */
+  .canvas { scrollbar-gutter:stable both-edges; }
+  .workspace:not(.quiz) .brief { display:contents; }
+  .workspace:not(.quiz) #listTools { position:sticky; top:-30px; padding:10px 0; z-index:6; background:var(--bg); max-width:var(--measure); margin-inline:auto; }
+  .workspace:not(.quiz) #overallReview { max-width:var(--measure); margin:8px auto; }
+
+  .workspace:not(.quiz) .stream { padding-top:12px; }
+  .workspace:not(.quiz) .slot { scroll-margin-top:50px; }
+  .quiz main.canvas { display:flex; flex-direction:column; overflow:clip; padding-bottom:18px; }
+  .quiz .brief, .quiz .stream { width:100%; min-height:0; }
+  .quiz .brief { flex:none; }
+  #understanding { max-width:var(--measure); margin:0 auto 10px; max-height:16dvh; overflow:auto; }
+  #saveHint { max-width:var(--measure); margin-inline:auto; }
+  .canvas:has(#understanding:not(:empty)) .brief { padding-top:0; }
+  .quiz .slot:not(.hidden) { display:flex; flex-direction:column; min-height:0; }
+  .quiz .slot-scroll { overflow:auto; margin-inline:-16px; padding-inline:10px; scrollbar-gutter:stable both-edges; }
+  .quiz .slot-acts { flex:none; margin-top:12px; }
+  .quiz .slot-note { max-height:18dvh; }
+  #steps { overflow:hidden; }
+  .slot-acts button, .slot-acts summary, .extras summary, .choice { transition:background .16s,color .16s,transform .16s; }
+  .choice:hover, .extras summary:hover { transform:scale(1.06); }
+  .slot-acts .reject.on { background:var(--reject); }
+  .question-card .cand.on .cand-label, .cand.flagged .cand-label { font-weight:650; }
+  @supports (transition-behavior: allow-discrete) {
+    dialog, dialog[open] {
+      animation:none;
+      transition:opacity .16s, transform .16s, display .16s allow-discrete, overlay .16s allow-discrete;
+    }
+    dialog:not([open]) { opacity:0; transform:translateY(6px); pointer-events:none; }
+    dialog::backdrop { transition:opacity .16s, display .16s allow-discrete, overlay .16s allow-discrete; }
+    dialog:not([open])::backdrop { opacity:0; }
+    @starting-style {
+      dialog[open] { opacity:0; transform:translateY(6px); }
+      dialog[open]::backdrop { opacity:0; }
+    }
+  }
+  @media (max-width:900px) {
+    .workspace:not(.quiz) #listTools { top:-18px; }
+    .quiz .slot-scroll { margin-inline:-12px; padding-inline:6px; }
+  }
+  @media (max-height:660px) {
+    .quiz .brief { padding-top:0; }
+    .quiz main.canvas { padding-block:6px 10px; }
+    .quiz #progress { margin-bottom:6px; }
+    .quiz .slot-acts { margin-top:6px; }
+    .dlg-head,.dlg-foot { padding:10px 16px; }
+  }
+  @media (max-width:720px) and (pointer:coarse) {
+    html,body { height:auto; overflow:visible; }
+    .workspace { height:auto; overflow:visible; min-height:100dvh; }
+    .workspace main.canvas, .quiz .slot-scroll { display:block; overflow:visible; scrollbar-gutter:auto; }
+    .quiz .slot-scroll { margin:0; padding:0; }
+    .workspace:not(.quiz) #listTools { position:static; padding:0; }
+    .workspace:not(.quiz) .slot { scroll-margin-top:70px; }
+    .quiz .slot-acts { padding-bottom:env(safe-area-inset-bottom); }
+    .quiz .slot-note, #understanding { max-height:none; overflow:visible; }
+    .slot-meta-row[open] > summary { float:none; }
   }
   @media (prefers-reduced-motion:reduce) {
     *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
@@ -1615,72 +1494,70 @@ try {
 {"id":"example","topic":"示例","round":1,"slots":[]}
 </script>
 
-<div class="shell" id="shell">
-  <aside class="side" id="directory" aria-label="项目目录">
-    <div class="side-head">
-      <button type="button" class="btn sm" id="closeSide">收起目录</button>
-      <div class="brand-row">
-        <span class="brand-mark"><span class="logo-dot"><i data-i="layers"></i></span>pro-pick</span>
-        <span class="round-pill num" id="sideRound">第 1 轮</span>
-      </div>
-      <h1 class="side-title" id="sideTopic"></h1>
-      <div id="sideStatText"></div>
-      <details id="overallPanel"><summary>补充整体意见</summary>
-      <textarea id="overall" rows="2" aria-label="整体意见" placeholder="比如：其他的也按这个方向改"></textarea></details>
-      <small id="saveHint" role="status">反馈保存在此浏览器</small>
+<dialog class="side" id="directory" closedby="any" aria-labelledby="sideTopic">
+  <div class="side-head">
+    <div class="brand-row"><span class="num" id="sideRound"></span>
+      <button class="icon-btn" data-close aria-label="关闭目录"><i data-i="x"></i></button>
     </div>
-    <nav class="side-nav" id="sideNav"></nav>
-    <div class="side-foot">
-      <button class="foot-btn" id="btnImport" type="button" title="导入已有 result.json 恢复进度"><i data-i="upload"></i>导入进度</button>
-      <button class="foot-btn danger" id="btnReset" type="button"><i data-i="trash"></i>清空</button>
-    </div>
-  </aside>
-
-  <div class="workspace">
-    <header class="topbar" id="topbar">
-      <div class="top-left">
-        <button class="icon-btn" id="btnToggleSide" type="button" title="折叠 / 展开侧栏" aria-label="折叠侧栏"><i data-i="sidebar"></i></button>
-        <div class="seg" id="filterSeg" role="group" aria-label="浏览范围">
-          <button type="button" data-f="sample">先看这几项 <span class="n num" id="cntFocus"></span></button>
-          <button type="button" data-f="all">全部 <span class="n num" id="cntAll"></span></button>
-          <button type="button" data-f="feedback">我的反馈 <span class="n num" id="cntFeedback"></span></button>
-        </div>
-        <div class="search-box" id="searchBox">
-          <i data-i="search"></i>
-          <input type="search" id="searchInput" placeholder="搜索全部内容" aria-label="搜索">
-          <button class="search-clear" id="searchClear" type="button" aria-label="清除搜索"><i data-i="x"></i></button>
-        </div>
-      </div>
-      <div class="top-right">
-        <button type="button" id="undo" class="btn ghost sm" disabled title="撤销上一步 (Ctrl / ⌘ Z)"><i data-i="undo"></i>撤销</button>
-        <div class="seg hide-md" id="densitySeg" aria-label="网格列数">
-          <button type="button" class="on" data-d="auto" title="按预设自适应列数">自动</button>
-          <button type="button" data-d="2" title="2 列大图">2 列</button>
-          <button type="button" data-d="3" title="3 列紧凑">3 列</button>
-        </div>
-        <span class="top-sep hide-md"></span>
-        <button class="icon-btn theme-btn" id="btnTheme" type="button" title="切换浅色 / 深色" aria-label="切换主题">
-          <span class="ico-dark"><i data-i="moon"></i></span>
-          <span class="ico-light"><i data-i="sun"></i></span>
-        </button>
-        <button class="icon-btn" id="btnHelp" type="button" title="快捷键" aria-label="快捷键"><i data-i="keyboard"></i></button>
-        <button class="btn sm" id="btnExport" type="button" title="查看反馈或下载 JSON">预览与下载</button>
-        <button class="btn primary" id="quickCopy" type="button"><i data-i="copy"></i><span>复制反馈</span><span class="badge-cnt num" id="exportBadge">0</span></button>
-      </div>
-    </header>
-
-    <main class="canvas" id="canvas">
-      <div class="brief">
-        <h1 id="topTopic"></h1>
-        <p id="understanding"></p>
-        <div class="brief-row"><span id="hint"></span>
-          <label id="advanceLabel"><input type="checkbox" id="advance">选后自动下一题</label><button type="button" class="btn sm" id="overallBtn">整体意见</button></div>
-      </div>
-      <div class="stream" id="stream"></div>
-      <div id="empty" class="empty-state" hidden></div>
-      <button type="button" id="showAll" class="btn" hidden></button>
-    </main>
+    <h2 class="side-title" id="sideTopic"></h2>
+    <div id="sideStatText"></div>
+    <details id="overallPanel"><summary>整体评价</summary>
+      <textarea id="overall" rows="2" aria-label="整体评价"></textarea>
+    </details>
   </div>
+  <nav class="side-nav" id="sideNav"></nav>
+  <div class="side-foot">
+    <div class="seg" id="densitySeg" aria-label="网格列数">
+      <button type="button" class="on" data-d="auto">自动</button>
+      <button type="button" data-d="2">2 列</button>
+      <button type="button" data-d="3">3 列</button>
+    </div>
+    <button class="icon-btn theme-btn" id="btnTheme" title="切换主题" aria-label="切换主题">
+      <span class="ico-dark"><i data-i="moon"></i></span>
+      <span class="ico-light"><i data-i="sun"></i></span>
+    </button>
+    <button class="icon-btn" id="btnHelp" title="快捷键" aria-label="快捷键"><i data-i="keyboard"></i></button>
+    <button class="foot-btn" id="btnImport"><i data-i="upload"></i>导入进度</button>
+    <button class="foot-btn danger" id="btnReset"><i data-i="trash"></i>清空</button>
+  </div>
+</dialog>
+<div class="workspace" id="shell">
+  <header class="topbar" id="topbar">
+    <div class="top-left">
+      <button class="icon-btn" id="btnToggleSide" title="目录和设置" aria-label="目录和设置"><i data-i="sidebar"></i></button>
+      <h1 id="topTopic"></h1>
+    </div>
+    <div class="seg" id="filterSeg" role="group" aria-label="显示模式">
+      <button type="button" data-f="sample"><i data-i="layers"></i>做题</button>
+      <button type="button" data-f="all"><i data-i="list"></i>列表<span class="n num" id="cntAll"></span></button>
+    </div>
+    <div class="top-right">
+      <button id="undo" class="icon-btn" disabled title="撤销 (Ctrl / ⌘ Z)" aria-label="撤销"><i data-i="undo"></i></button>
+      <button class="icon-btn" id="btnExport" title="预览与下载" aria-label="预览与下载"><i data-i="download"></i></button>
+      <button class="btn primary" id="quickCopy" title="复制反馈" aria-label="复制反馈"><i data-i="copy"></i><span>复制反馈</span><b class="num" id="exportBadge"></b></button>
+    </div>
+  </header>
+  <main class="canvas" id="canvas">
+    <div class="brief">
+      <div id="saveHint" role="status"></div>
+      <p id="understanding"></p>
+      <p id="overallReview" hidden></p>
+      <div id="progress">
+        <span id="position" class="num"></span>
+        <div id="steps"></div>
+        <span id="category"></span>
+      </div>
+      <div id="listTools" hidden>
+        <div class="search-box" id="searchBox">
+          <i data-i="search"></i><input type="search" id="searchInput" placeholder="搜索" aria-label="搜索">
+          <button class="search-clear" id="searchClear" aria-label="清除搜索"><i data-i="x"></i></button>
+        </div>
+        <button class="btn ghost" id="onlyFeedback"><i data-i="check-circle"></i>我的反馈 <span id="cntFeedback"></span></button>
+      </div>
+    </div>
+    <div class="stream" id="stream"></div>
+    <div id="empty" class="empty-state" hidden></div>
+  </main>
 </div>
 
 <input type="file" id="importFile" accept=".json,application/json" hidden>
@@ -1694,7 +1571,6 @@ try {
   </div>
   <div class="dlg-body">
     <div id="recap"></div>
-    <p class="export-tip">复制后粘贴到对话，或直接把下载的文件发给 AI。未表态的项目不会记作你的选择。</p>
     <details id="payload"><summary>查看 JSON</summary>
       <textarea id="exportOut" readonly spellcheck="false" aria-label="result.json 内容"></textarea>
     </details>
@@ -1758,6 +1634,9 @@ try {
 
   /* ---------- icons ---------- */
   var ICONS = {
+    'list': '<path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/>',
+    'more': '<path stroke-width="3.2" d="M5 12h.01M12 12h.01M19 12h.01"/>',
+    'info': '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
     'layers': '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/>',
     'sidebar': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
     'search': '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
@@ -1865,7 +1744,7 @@ try {
   var state = new Map(), groupNotes = new Map(), overall = '';
   var historyStack = [], editing = null;
   var focusIds = sampleIds();
-  var current = 0, filter = focusIds.size < slots.length ? 'sample' : 'all';
+  var current = 0, filter = M.review === 'all' ? 'all' : 'sample';
   var query = '', activeMedia = [], visible = [];
   var storageWarning = '';
 
@@ -1993,7 +1872,7 @@ try {
   }
   function remember(field) {
     if (!field || editing !== field) {
-      historyStack.push(JSON.stringify(buildResult()));
+      historyStack.push({result:JSON.stringify(buildResult()), index:current});
       if (historyStack.length > 40) historyStack.shift();
     }
     editing = field || null;
@@ -2001,10 +1880,12 @@ try {
   }
   function undo() {
     if (!historyStack.length) return;
-    restore(validate(JSON.parse(historyStack.pop())));
+    var entry = historyStack.pop();
+    restore(validate(JSON.parse(entry.result)));
     editing = null;
     $('undo').disabled = !historyStack.length;
     refreshAll();
+    if (filter === 'sample' && !lbDlg.open && visible.includes(entry.index)) go(entry.index);
     toast('已撤销');
   }
   function bindText(field, read, write) {
@@ -2123,20 +2004,9 @@ try {
   var totalCands = slots.reduce(function (n, s) { return n + (s.candidates || []).length; }, 0);
   $('sideStatText').textContent = slots.length + ' 项 · ' + totalCands + ' 个候选';
 
-  var compact = window.matchMedia('(max-width: 900px)');
-  function showSide() {
-    if (compact.matches) $('shell').classList.toggle('drawer');
-    else $('shell').classList.toggle('collapsed');
-  }
-  $('btnToggleSide').onclick = showSide;
-  $('closeSide').onclick = showSide;
-  $('overallBtn').onclick = function () {
-    $('shell').classList.remove('collapsed');
-    if (compact.matches) $('shell').classList.add('drawer');
-    $('overallPanel').open = true;
-    $('overall').focus();
-  };
-  $('sideTopic').textContent = '浏览目录';
+  var compact = window.matchMedia('(max-width:720px) and (pointer:coarse)');
+  var directory = $('directory');
+  $('btnToggleSide').onclick = () => directory.showModal();
   $('understanding').textContent = M.understanding ? 'AI 的理解 · ' + M.understanding : '';
   $('undo').onclick = undo;
   if (storageWarning) $('saveHint').textContent = storageWarning;
@@ -2165,15 +2035,25 @@ try {
   searchInput.oninput = function () {
     query = searchInput.value.trim().toLowerCase();
     searchBox.classList.toggle('has-val', !!query);
-    if (query && filter !== 'all') filter = 'all';
+    if (query) filter = 'all';
     updateOverview();
+    resetScroll();
   };
   $('searchClear').onclick = function () {
-    searchInput.value = ''; query = ''; searchBox.classList.remove('has-val'); updateOverview(); searchInput.focus();
+    searchInput.value = ''; query = ''; searchBox.classList.remove('has-val'); updateOverview(); resetScroll(); searchInput.focus();
   };
 
-  $('advanceLabel').hidden = slots.every(s => isMulti(s) || (s.action || M.action) === 'flag');
-  $('overallPanel').open = !!overall;
+  var quiz = slots.flatMap((s,i) => focusIds.has(s.id) ? [i] : []);
+  current = quiz.find(i => !statusOf(slots[i])) ?? quiz[0] ?? 0;
+  var steps = quiz.map((i,k) => {
+    var b = el('button');
+    b.type = 'button';
+    b.title = slots[i].name;
+    b.setAttribute('aria-label','第 ' + (k+1) + ' 题 ' + b.title);
+    b.onclick = () => go(i);
+    $('steps').appendChild(b);
+    return b;
+  });
   var sideNav = $('sideNav'), stream = $('stream');
   var navButtons = [], mounts = [], headings = [], groupFields = new Map();
   var lastGroup = null;
@@ -2194,8 +2074,8 @@ try {
       if (!groupFields.has(g)) groupFields.set(g, []);
       groupFields.get(g).push(note);
       var groupPanel = el('details');
-      groupPanel.open = !!note.value;
-      groupPanel.append(el('summary',null,'补充整组意见'),note);
+      groupPanel.open = false;
+      groupPanel.append(el('summary',null,'整组评价'),note);
       gd.append(el('span', null, g), groupPanel);
       stream.appendChild(gd);
       headings.push({label, gd, start:i});
@@ -2205,7 +2085,7 @@ try {
     btn.type = 'button';
     btn.append(el('span','st'),el('span','name',s.name || s.id),el('span','cnt num',String(s.candidates.length)));
     btn.title = s.name || s.id;
-    btn.onclick = function () { $('shell').classList.remove('drawer'); go(i); };
+    btn.onclick = function () { directory.close(); go(i); };
     navButtons.push(btn);
     sideNav.appendChild(btn);
     var anchor = document.createComment('slot ' + i);
@@ -2240,7 +2120,9 @@ try {
 
     if (t === 'image') {
       box.appendChild(previewImage(c));
-      var zoomBtn = withIcon(el('button', 'cand-fab'), 'maximize', '放大');
+      var zoomBtn = withIcon(el('button', 'cand-fab'), 'maximize');
+      zoomBtn.setAttribute('aria-label','放大 ' + c.label);
+      zoomBtn.title = '放大';
       zoomBtn.type = 'button';
       zoomBtn.onclick = function (ev) { ev.stopPropagation(); openImageLb(slot, idx, 'single'); };
       box.appendChild(zoomBtn);
@@ -2386,7 +2268,8 @@ try {
     var top = el('div', 'slot-top');
     var tw = el('div', 'slot-title-wrap');
     var tr = el('div', 'slot-title-row');
-    tr.appendChild(el('h2', null, s.name || s.id));
+    tr.appendChild(el('h2', null, s.question || s.name || s.id));
+    if (s.question && s.question !== s.name) tr.appendChild(el('span','context-name',s.name));
 
     if (multi && !markIssues) {
       var hint = '多选';
@@ -2396,28 +2279,32 @@ try {
       tr.appendChild(el('span', 'mode-chip', hint));
     }
     tw.appendChild(tr);
-    if (s.scene) tw.appendChild(el('p', 'slot-scene', s.scene));
-    if (s.change) tw.appendChild(el('p', 'change', '这轮改了 · ' + s.change));
-    if (s.question && s.question !== s.name) tw.appendChild(el('p', 'question', s.question));
+    if (markIssues && !s.question) tr.appendChild(el('span','mode-chip','标问题'));
+
     top.appendChild(tw);
 
     var pill = el('span', 'status-pill');
     top.appendChild(pill);
     head.appendChild(top);
 
-    if (s.constraints) {
+    if (s.scene || s.constraints) {
       var mr = el('details', 'slot-meta-row');
-      mr.appendChild(el('summary', null, '查看限制'));
-      mr.appendChild(withIcon(el('span', 'constraint-tag'), 'ruler', s.constraints));
-      head.appendChild(mr);
+      var about = withIcon(el('summary'), 'info');
+      about.title = '背景与限制';
+      about.setAttribute('aria-label', about.title);
+      mr.appendChild(about);
+      if (s.scene) mr.appendChild(el('p','slot-scene',s.scene));
+      if (s.constraints) mr.appendChild(el('p','slot-scene',s.constraints));
+      tw.appendChild(mr);
     }
+    if (s.change) tw.appendChild(el('p','change',s.change));
+    card.appendChild(head);
     if (s.suggestion) {
       var ai = el('div', 'slot-ai');
       ai.appendChild(withIcon(el('span', 'ai-k'), 'sparkles', 'AI 建议'));
       ai.appendChild(el('div', null, s.suggestion));
-      head.appendChild(ai);
+      card.appendChild(ai);
     }
-    card.appendChild(head);
 
     var isQuestion = preset === 'editorial' && cands.every(c => c.type === 'text');
     card.classList.toggle('question-card',isQuestion);
@@ -2520,7 +2407,8 @@ try {
       if (rightG.children.length) bar.appendChild(rightG);
       if (hasImages && (!multi || markIssues) && !hasHtml && !hasVideo) {
         var tools = el('details', 'view-tools');
-        tools.append(el('summary', null, '图片显示与对比'), bar);
+        var views = withIcon(el('summary'), 'sliders','对比');
+        tools.append(views, bar);
         card.appendChild(tools);
       } else card.appendChild(bar);
     }
@@ -2536,18 +2424,22 @@ try {
       var box = el('div', 'cand');
       box.dataset.id = c.id;
 
-
-
       if (!isQuestion) box.appendChild(renderMedia(c, s, idx));
 
       var body = el('div', 'cand-body');
       var ch = el('div', 'cand-head');
-      if (cands.length > 1 && preset !== 'batch') {
+      if (!isQuestion && cands.length > 1 && preset !== 'batch') {
         ch.appendChild(el('span','letter', idx < 26 ? String.fromCharCode(65 + idx) : String(idx + 1)));
       }
       ch.appendChild(el('div', 'cand-label', c.label || c.id));
       body.appendChild(ch);
-      if (isQuestion && c.content && c.content !== c.label) body.appendChild(el('p','answer',c.content));
+      var longCopy = isQuestion && c.content && c.content !== c.label &&
+        (c.content.length > 54 || c.content.includes('\n'));
+      if (isQuestion && c.content && c.content !== c.label) {
+        var line = longCopy ? c.content.split('\n')[0] : c.content;
+        if (longCopy) line = Array.from(line).slice(0,53).join('') + '…';
+        body.appendChild(el('p','answer',line));
+      }
 
       if (c.facts && typeof c.facts === 'object') {
         var fWrap = el('div', 'cand-facts');
@@ -2569,7 +2461,7 @@ try {
           meta.appendChild(el('span', c.license === 'unknown' ? 'lic-warn' : '', c.license === 'unknown' ? '许可未知' : c.license));
         }
         if (c.src) meta.appendChild(el('br'));
-        body.appendChild(meta);
+
       }
 
       var links = el('div', 'cand-links');
@@ -2599,45 +2491,55 @@ try {
       }
       if (links.children.length) {
         if (c.source || c.license) meta.appendChild(links);
-        else body.appendChild(links);
       }
 
-      var controls = el('div','choices');
       var choose = el('button','choice');
       var issue = el('button','issue');
       var input = el('textarea','candidate-note');
-      input.rows = 1; input.placeholder = '说说这个候选哪里好，哪里要改';
+      input.rows = 1; input.placeholder = '补充评价';
       input.setAttribute('aria-label', (c.label || c.id) + ' 的批注');
       [choose,issue].forEach(b => { b.type = 'button'; });
       choose.setAttribute('aria-label', (markIssues ? '标问题 ' : '选择 ') + c.label);
       issue.hidden = markIssues;
       issue.setAttribute('aria-label', c.label + ' 有问题');
-      controls.appendChild(choose);
+
       var extras = el('details','extras');
-      extras.append(el('summary',null,'补充意见'),issue,input);
-      controls.appendChild(extras);
+      var more = withIcon(el('summary'), 'more');
+      more.title = '评价与详情';
+      more.setAttribute('aria-label',c.label + ' 的评价与详情');
+      extras.append(more);
+      var panel = el('div','extra-panel');
+      if (longCopy) panel.appendChild(el('div','full-text',c.content));
+      panel.append(issue,input);
+      if (c.source || c.license) panel.appendChild(meta);
+      else if (links.children.length) panel.appendChild(links);
+      extras.appendChild(panel);
+      var letter = idx < 26 ? String.fromCharCode(65+idx) : String(idx+1);
+      choose.title = choose.getAttribute('aria-label');
+      choose.classList.toggle('square',multi || markIssues);
       choose.onclick = () => toggleChoose(s,c.id);
       issue.onclick = () => flagCandidate(s,c.id);
       bindText(input, () => detail(s,c.id).note, v => {
         saveDetail(s,{...detail(s,c.id),note:v});
         paint();
       });
-      extras.open = !!input.value || (!markIssues && !!detail(s,c.id).issue);
       box._paint = function (on) {
         var item = detail(s,c.id);
         box.classList.toggle('on',on);
         box.classList.toggle('flagged',item.issue);
-        choose.textContent = markIssues ? (item.issue ? '✓ 已标问题' : '标问题') : on ? (single ? '✓ 已通过' : '✓ 已选') : (single ? '通过' : '选这个');
+        var checked = markIssues ? item.issue : on;
+        if (checked) choose.innerHTML = icon('check');
+        else choose.textContent = isQuestion && !single ? letter : single && !markIssues ? '通过' : '';
+        more.innerHTML = icon(item.note ? 'pen' : item.issue && !markIssues ? 'alert' : 'more');
+        more.classList.toggle('noted',!!item.note);
         issue.textContent = item.issue ? '已标问题' : '有问题';
         choose.setAttribute('aria-pressed',String(markIssues ? item.issue : on));
         issue.setAttribute('aria-pressed',String(item.issue));
-        if ((item.issue && !markIssues) || item.note) extras.open = true;
-        if (document.activeElement !== input && input.value !== item.note) {
-          input.value = item.note;
-          extras.open = !!item.note || item.issue;
-        }
+        if (document.activeElement !== input && input.value !== item.note) input.value = item.note;
       };
-      box.append(body,controls);
+      var caption = el('div','caption');
+      caption.append(choose,body,extras);
+      box.appendChild(caption);
       box.onclick = function (ev) {
         if (ev.target.closest('audio,video,iframe,a,button,textarea,summary,details,select,input,.audio-track,.pal-swatch')) return;
         if (!window.getSelection().isCollapsed && box.contains(window.getSelection().anchorNode)) return;
@@ -2657,20 +2559,25 @@ try {
       x.more = !x.more;
       if (x.more) { x.chosen = multi ? [] : null; x.issue = false; }
       commitSlot(s);
+      if (x.more && filter === 'sample') navigate(i,1);
     };
     var ta = el('textarea','slot-note');
     ta.rows = 1;
-    ta.placeholder = '给这一项留言，也可以只写意见';
-    ta.setAttribute('aria-label', s.name + ' 的整体意见');
+    ta.placeholder = '补充评价';
+    ta.setAttribute('aria-label', s.name + ' 的评价');
     bindText(ta, () => st(s.id).note, v => { st(s.id).note = v; paint(); });
-    var next = withIcon(el('button','btn ghost'),'arrow-down','下一项');
-    next.type = 'button';
+    var prev = withIcon(el('button','btn ghost prev'),'chevron-left','上一题');
+    prev.disabled = i === quiz[0];
+    prev.onclick = () => navigate(i,-1);
+    var next = el('button','btn next',i === quiz.at(-1) ? '预览反馈' : '下一题');
+    next.appendChild(iconEl('chevron-right'));
     next.onclick = () => navigate(i,1);
-    var extraNote = el('details','item-extra');
-    extraNote.append(el('summary',null,'补充其他想法'),ta);
-    extraNote.open = !!ta.value;
-    acts.append(extraNote,rejectBtn,next);
-    card.appendChild(acts);
+    var extraNote = withIcon(el('label','item-extra'),'pen');
+    extraNote.appendChild(ta);
+    acts.append(extraNote,rejectBtn,prev,next);
+    var scroller = el('div','slot-scroll');
+    scroller.append(...card.childNodes);
+    card.append(scroller,acts);
     function paint() {
       var x = st(s.id), status = statusOf(s), picked = chosenList(s);
       card.classList.toggle('current',i === current);
@@ -2683,8 +2590,9 @@ try {
       Array.from(grid.children).forEach((b,j) => b._paint(picked.includes(cands[j].id)));
       rejectBtn.classList.toggle('on',x.more);
       rejectBtn.setAttribute('aria-pressed',String(x.more));
-      rejectBtn.textContent = x.more ? '取消打回' : single ? '打回重做' : '都不要，再找';
-      if (ta.value !== x.note) { ta.value = x.note; extraNote.open = !!x.note; }
+      rejectBtn.replaceChildren();
+      withIcon(rejectBtn, x.more ? 'undo' : 'x', x.more ? '取消打回' : single ? '打回重做' : '都不要');
+      if (ta.value !== x.note) ta.value = x.note;
     }
     card._paint = paint;
     paint();
@@ -2707,8 +2615,7 @@ try {
   function toggleChoose(s,id) {
     if ((s.action || M.action) === 'flag') return flagCandidate(s,id);
     var x = st(s.id), list = chosenList(s), on = list.includes(id);
-    var advance = $('advance').checked && !isMulti(s) && !list.length && !x.more &&
-      !statusOf(s) && !lbDlg.open && filter !== 'feedback';
+    var advance = filter === 'sample' && !isMulti(s) && !on;
     if (isMulti(s) && !on && list.length >= s.max) { toast('最多选 ' + s.max + ' 项'); return; }
     remember();
     x.chosen = isMulti(s) ? (on ? list.filter(v => v !== id) : [...list,id]) : (on ? null : id);
@@ -2716,17 +2623,15 @@ try {
     saveDetail(s,{...detail(s,id),issue:false});
     commitSlot(s);
     if (advance) {
-      var from = slots.indexOf(s);
-      var next = visible.find(i => i > from && !statusOf(slots[i]));
-      if (next !== undefined) go(next);
+      if (lbDlg.open) lbDlg.close();
+      navigate(slots.indexOf(s), 1);
     }
   }
 
   /* ---------- browse samples, search all, revisit feedback ---------- */
   function refreshAll() {
     $('overall').value = overall;
-    $('overallPanel').open = !!overall;
-    groupFields.forEach((fields,g) => fields.forEach(f => { f.value = groupNotes.get(g) || ''; f.parentNode.open = !!f.value; }));
+    groupFields.forEach((fields,g) => fields.forEach(f => { f.value = groupNotes.get(g) || ''; }));
     slots.forEach(s => $('slot-' + s.id)?._paint());
     save();
     updateOverview();
@@ -2738,20 +2643,37 @@ try {
     var count = feedback.decisions.length;
     var notes = feedback.groupNotes.length + Number(!!overall.trim());
     $('exportBadge').textContent = count + notes;
-    $('cntFocus').textContent = focusIds.size;
+    var doing = filter === 'sample';
     $('cntAll').textContent = slots.length;
     $('cntFeedback').textContent = count + notes;
-    $('cntFocus').parentNode.hidden = focusIds.size === slots.length;
-    $('overallBtn').textContent = overall.trim() ? '已写整体意见' : '整体意见';
+    $('exportBadge').hidden = !count && !notes;
+    $('shell').classList.toggle('quiz',doing);
+    $('progress').hidden = !doing;
+    $('listTools').hidden = doing;
+    $('onlyFeedback').setAttribute('aria-pressed',String(filter === 'feedback'));
     $('filterSeg').querySelectorAll('button').forEach(b => {
-      b.classList.toggle('on', b.dataset.f === filter);
-      b.setAttribute('aria-pressed',String(b.dataset.f === filter));
+      var active = (b.dataset.f === 'sample') === doing;
+      b.classList.toggle('on', active);
+      b.setAttribute('aria-pressed',String(active));
     });
-    visible = [];
+    visible = doing ? quiz : slots.flatMap((s,i) =>
+      (filter === 'all' || statusOf(s)) && (!query || searchIndex[i].includes(query)) ? [i] : []);
+    if (!visible.includes(current)) current = visible[0] ?? -1;
+    if (doing) {
+      var pos = quiz.indexOf(current);
+      $('position').textContent = (pos+1) + ' / ' + quiz.length;
+      $('category').textContent = slots[current]?.group || '';
+      var start = Math.max(0,Math.min(pos - 3, quiz.length - 7));
+      steps.forEach((b,k) => {
+        b.hidden = k < start || k >= start + 7;
+        b.classList.toggle('answered',!!statusOf(slots[quiz[k]]));
+        b.setAttribute('aria-current', k === pos ? 'step' : 'false');
+      });
+    }
+    var shown = new Set(visible);
     slots.forEach(function (s,i) {
       var status = statusOf(s);
-      var show = (filter === 'all' || (filter === 'sample' ? focusIds.has(s.id) : !!status)) &&
-        (!query || searchIndex[i].includes(query));
+      var show = shown.has(i) && (!doing || current === i);
       var btn = navButtons[i], card = $('slot-' + s.id);
       if (status !== btn.dataset.status) {
         btn.dataset.status = status;
@@ -2759,45 +2681,53 @@ try {
         btn.classList.toggle('more',status === 'more' || status === 'issue');
         btn.firstChild.innerHTML = icon(({chosen:'check-circle',more:'undo',issue:'alert',note:'pen'})[status] || 'circle-dashed');
       }
-      btn.classList.toggle('hidden',!show);
+      btn.classList.toggle('hidden',!shown.has(i));
       if (show) {
-        visible.push(i);
         if (!card) { card = renderSlot(s,i); mounts[i].after(card); }
       } else if (card && !card.classList.contains('hidden')) {
         card.querySelectorAll('audio,video').forEach(m => m.pause());
       }
-      if (card) card.classList.toggle('hidden',!show);
+      if (card) {
+        card.classList.toggle('hidden',!show);
+        card.classList.toggle('current',i === current);
+      }
     });
     headings.forEach(function (h,k) {
       if (!h.gd) return;
       var end = headings[k+1]?.start ?? slots.length;
       var visibleGroup = visible.some(i => i >= h.start && i < end);
       h.label.hidden = !visibleGroup;
-      h.gd.hidden = !visibleGroup && !(filter === 'feedback' && groupNotes.get(slots[h.start].group)?.trim());
+      h.gd.hidden = doing || !visibleGroup && !(filter === 'feedback' && groupNotes.get(slots[h.start].group)?.trim());
     });
-    if (!visible.includes(current)) current = visible[0] ?? -1;
     navButtons.forEach((btn,i) => btn.classList.toggle('active',i === current));
     $('empty').hidden = !!visible.length || (filter === 'feedback' && !!notes);
-    $('empty').textContent = query ? '没有匹配的内容' : '还没有反馈。选一个候选，或写一句意见。';
-    $('showAll').hidden = filter === 'all' && !query;
-    $('showAll').textContent = '查看全部 ' + slots.length + ' 项';
-    $('hint').textContent = filter === 'feedback' && overall.trim() ? '整体意见 · ' + overall :
-      M.action === 'flag' ? '点一下标出问题，再点取消。只需指出几处，我会检查同类项。' : '挑几项就可以交回，其余由 AI 参考你的选择补全。';
+    $('empty').textContent = query ? '没有匹配的内容' : '暂无反馈';
+    $('overallReview').hidden = filter !== 'feedback' || !overall.trim();
+    $('overallReview').textContent = overall;
+  }
+  function resetScroll() {
+    canvas.scrollTo({top:0,behavior:'instant'});
+    if (compact.matches) window.scrollTo({top:0,behavior:'instant'});
+    var pane = stream.querySelector('.slot:not(.hidden) .slot-scroll');
+    if (pane) pane.scrollTop = 0;
   }
   function browse(value) {
+    if (filter === value && !query) return;
+    if (filter === 'sample') lastQuiz = current;
+    if (value === 'sample') current = lastQuiz;
     filter = value;
     searchInput.value = query = '';
     searchBox.classList.remove('has-val');
     updateOverview();
-    canvas.scrollTop = 0;
-    if (compact.matches) window.scrollTo(0,0);
+    resetScroll();
   }
-  $('showAll').onclick = () => browse('all');
+  var lastQuiz = current;
+  $('onlyFeedback').onclick = () => browse(filter === 'feedback' ? 'all' : 'feedback');
   $('filterSeg').querySelectorAll('button').forEach(b => { b.onclick = () => browse(b.dataset.f); });
   function navigate(i,dir) {
     var at = visible.indexOf(i) + dir;
     if (at >= 0 && at < visible.length) go(visible[at]);
-    else if (dir > 0) toast('已到最后一项，随时可以交回反馈');
+    else if (dir > 0 && filter === 'sample') $('btnExport').click();
   }
 
   /* ---------- current slot tracking ---------- */
@@ -2805,7 +2735,7 @@ try {
   function setCurrent(i, scroll) {
     if (i < 0 || i >= slots.length) return;
     var prev = current; current = i;
-    if (prev !== i && slots[prev]) $('slot-' + slots[prev].id).classList.remove('current');
+    if (prev !== i && slots[prev]) $('slot-' + slots[prev].id)?.classList.remove('current');
     var target = $('slot-' + slots[i].id);
     if (target) target.classList.add('current');
     if (navButtons[prev]) navButtons[prev].classList.remove('active');
@@ -2817,15 +2747,25 @@ try {
       target.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
   }
-  function go(i) { setCurrent(i, true); }
+  function go(i) {
+    if (!visible.includes(i)) return;
+    if (filter !== 'sample') { setCurrent(i,true); return; }
+    current = i;
+    updateOverview();
+    resetScroll();
+    var heading = $('slot-' + slots[i].id).querySelector('h2');
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+  }
   window.addEventListener('scroll', () => {
+    if (compact.matches) topbar.classList.toggle('scrolled', window.scrollY > 8);
     if (compact.matches && !trackRaf) trackRaf = requestAnimationFrame(() => { trackRaf = 0; trackCurrent(); });
   },{passive:true});
 
   function trackCurrent() {
-    if (scrollLock || !slots.length) return;
+    if (filter === 'sample' || scrollLock || !visible.length) return;
     var cRect = canvas.getBoundingClientRect();
-    var line = (compact.matches ? topbar.getBoundingClientRect().bottom : cRect.top) + 32, pick = -1, inside = -1;
+    var line = (compact.matches ? topbar : $('listTools')).getBoundingClientRect().bottom + 20, pick = -1, inside = -1;
     for (var k of visible) {
       var card = $('slot-' + slots[k].id);
       if (!card || card.classList.contains('hidden')) continue;
@@ -2834,7 +2774,7 @@ try {
       if (r.bottom > line) inside = k;
     }
     if (pick < 0) pick = inside >= 0 ? inside : current;
-    else if (inside >= 0 && $('slot-' + slots[pick].id).getBoundingClientRect().top > cRect.top + cRect.height * 0.55) pick = inside;
+    else if (inside >= 0 && $('slot-' + slots[pick].id).getBoundingClientRect().top > (compact.matches ? innerHeight : cRect.height + cRect.top) * 0.55) pick = inside;
     if (pick !== current && pick >= 0) setCurrent(pick, false);
   }
 
@@ -2888,7 +2828,7 @@ try {
       var on = chosenList(lbSlot).indexOf(c.id) >= 0;
       var pk = withIcon(el('button', 'lb-btn' + (on ? ' pick-on' : '')), 'check', on ? '已选' : '选这个');
       pk.type = 'button';
-      pk.onclick = function () { toggleChoose(lbSlot, c.id); renderImageLb(); };
+      pk.onclick = function () { toggleChoose(lbSlot, c.id); if (lbDlg.open) renderImageLb(); };
       var issue = detail(lbSlot,c.id).issue;
       var mark = el('button','lb-btn' + (issue ? ' marked' : ''),issue ? '已标问题' : '有问题');
       mark.type = 'button';
@@ -2897,7 +2837,7 @@ try {
       memo.type = 'button';
       memo.onclick = function () {
         var input = $('slot-' + lbSlot.id).querySelectorAll('.candidate-note')[lbImgs[lbIdx]];
-        lbDlg.close(); input.parentNode.open = true; input.focus();
+        lbDlg.close(); input.closest('details').open = true; input.focus();
       };
       if ((lbSlot.action || M.action) !== 'flag') acts.append(pk);
       acts.append(mark,memo);
@@ -3112,7 +3052,7 @@ try {
     exportDlg.close();
   };
 
-  $('btnImport').onclick = function () { $('importFile').click(); };
+  $('btnImport').onclick = function () { directory.close(); $('importFile').click(); };
   $('importFile').onchange = async function (ev) {
     var file = ev.target.files && ev.target.files[0];
     if (!file) return;
@@ -3167,21 +3107,20 @@ try {
     if (lbDlg.open && lbSlot && lbMode === 'single') {
       if (ev.key === 'ArrowLeft' && lbIdx > 0) { ev.preventDefault(); lbIdx--; renderImageLb(); }
       else if (ev.key === 'ArrowRight' && lbIdx < lbImgs.length - 1) { ev.preventDefault(); lbIdx++; renderImageLb(); }
-      else if (ev.key === 'Enter') { ev.preventDefault(); toggleChoose(lbSlot, lbSlot.candidates[lbImgs[lbIdx]].id); renderImageLb(); }
+      else if (ev.key === 'Enter') { ev.preventDefault(); toggleChoose(lbSlot, lbSlot.candidates[lbImgs[lbIdx]].id); if (lbDlg.open) renderImageLb(); }
       return;
     }
     if (document.querySelector('dialog[open]')) return;
 
-
     if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
-    if (ev.key === 'Escape') $('shell').classList.remove('drawer');
-    if (ev.key === '/') { ev.preventDefault(); if (!searchInput.offsetWidth) $('shell').classList.add('collapsed'); searchInput.focus(); return; }
+    if (ev.repeat && /^[1-9xX]$/.test(ev.key)) return;
+    if (ev.key === '/') { ev.preventDefault(); if (filter === 'sample') browse('all'); searchInput.focus(); return; }
     var s = slots[current]; if (!s) return;
     if (ev.key === 'j' || ev.key === 'J' || ev.key === 'ArrowDown') { ev.preventDefault(); navigate(current,1); }
     else if (ev.key === 'k' || ev.key === 'K' || ev.key === 'ArrowUp') { ev.preventDefault(); navigate(current,-1); }
     else if (ev.key >= '1' && ev.key <= '9') { var c = (s.candidates || [])[+ev.key - 1]; if (c) toggleChoose(s, c.id); }
     else if (ev.key === 'x' || ev.key === 'X') { var rb = $('slot-' + s.id).querySelector('.btn.reject'); if (rb) rb.click(); }
-    else if (ev.key === 'n' || ev.key === 'N') { ev.preventDefault(); var ta = $('slot-' + s.id).querySelector('.slot-note'); if (ta) { ta.parentNode.open = true; ta.focus(); } }
+    else if (ev.key === 'n' || ev.key === 'N') { ev.preventDefault(); var ta = $('slot-' + s.id).querySelector('.slot-note'); if (ta) ta.focus(); }
     else if (ev.key === 'Enter') {
       var imgs = imageIdx(s); if (!imgs.length) return;
       var picked = chosenList(s);
