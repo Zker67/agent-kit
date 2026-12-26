@@ -89,7 +89,11 @@ try {
 
   /* ---------- scrollbars ---------- */
   @supports selector(::-webkit-scrollbar) {
+    /* A non-auto scrollbar-width overrides these styles in Chromium. */
     ::-webkit-scrollbar { width:6px; height:6px; }
+    ::-webkit-scrollbar-button { display:none; width:0; height:0; }
+    .rv-menu::-webkit-scrollbar { width:5px; }
+    .rv-menu::-webkit-scrollbar-track { margin-block:9px; }
     ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background:transparent; }
     ::-webkit-scrollbar-thumb { background:color-mix(in srgb,var(--ink-3) 50%,transparent); border-radius:99px; }
     ::-webkit-scrollbar-thumb:hover { background:var(--ink-3); }
@@ -1584,7 +1588,7 @@ try {
   .rv-menu {
     position:fixed; inset:auto; z-index:1000; margin:0; padding:5px; width:max-content;
     max-width:min(340px,100vw - 16px); max-height:316px; overflow:auto;
-    scrollbar-width:thin; overscroll-behavior:contain; border-radius:14px; border:1px solid var(--border-strong);
+    overscroll-behavior:contain; border-radius:14px; border:1px solid var(--border-strong);
     color:var(--ink); background:var(--surface); box-shadow:var(--shadow-hover);
     font:inherit; font-size:13px; line-height:20px; text-align:left;
   }
