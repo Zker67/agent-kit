@@ -17,3 +17,5 @@ https://img.shields.io/badge/<label>-<value>-<color>?style=flat-square
 ```
 
 检查锚点、换行和可读性。避免将频繁变化的数字写成静态徽章，或为徽章单独增加无用章节。
+
+[返回家族风格](./family-style.md)
