@@ -223,7 +223,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 | `pro-notify` | 用户主动启用的飞书 / Lark、钉钉、企业微信群机器人纯文本通知，飞书 / Lark 应用机器人往指定群发纯文本，以及 ntfy（官方或自建）Markdown 强提醒；CLI / Python 复用本机凭据，支持默认渠道、多渠道、事件去重和限流。 |
 | `pro-pick` | 生成[离线选择页](./skills/pro-pick/SKILL.md)，先看代表项和 AI 建议，可只选几题或标问题。AI 根据反馈补全同类项，按授权继续做样板或接入。 |
 | `pro-plans` | 在项目根 `plans/` 下创建、拆分和维护计划文档。 |
-| `pro-readme` | 局部修改 README 时保留现有风格，整篇生成或重写时按需读取家族模板。 |
+| [`pro-readme`](./skills/pro-readme/SKILL.md) | 按目标读者和首次使用路径组织 README，局部修改保留现有风格。明确要求统一风格时可用[家族模板](./skills/pro-readme/assets/readme-template.md)。 |
 | [`pro-refactor`](./skills/pro-refactor/SKILL.md) | 整理目录、拆分组件和[深度重构](./skills/pro-refactor/references/deep/README.md)。普通重构主动检查受影响路径的性能，深度优化按[七个方向](./skills/pro-refactor/references/performance.md)定位瓶颈，实测改前与交付版。 |
 | `pro-research` | 外部调研与学习借鉴（开源仓库、官方文档、规范、社区经验与案例）；先查已有调研，再将对比或提炼结论、参考点与排除原因沉淀到 `references/`，以后接着用。 |
 | `pro-rule` | 将稳定偏好整理为 `.agents/rules/`。 |

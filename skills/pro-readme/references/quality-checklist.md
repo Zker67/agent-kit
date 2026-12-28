@@ -1,85 +1,21 @@
-# README Quality Checklist
+# README 交付检查
 
-Run this checklist before handing off a README rewrite. It is the family's release gate, applied to the rendered README rather than the diff.
+按本次任务和实际内容选择检查项。缺少某种版式或某节本身不构成问题。
 
-Treat any **✗** as a blocker. **⚠** items are judgment calls — fix unless you have a documented reason.
+## 先排除会误导读者的问题
 
----
+- 对照用户要求、项目规则和原文。重写后，仍有效的前置条件、风险提示、迁移方式、许可声明和关键入口是否保留或有明确去处？仅修改局部时检查 diff 是否越界。
+- 功能、平台、版本、分发方式和默认值是否有依据？区分发布版与当前源码，区分已经可用与计划中的能力。未发现许可声明时不猜许可类型。
+- 从文中声明的起点依次检查命令、工作目录、依赖、参数、示例输入和预期结果。能安全运行的在隔离环境中试跑。涉及付费、外部写入或破坏性操作时遵循授权，说明静态核对和实测各覆盖什么。
+- 核对改动涉及的相对路径、文件名大小写、标题锚点和图片引用。改标题时查找受影响的入链。移除模板残留，明确区分示例值和可以原样执行的命令。
+- 检查仓库地址、日志、截图、示例和配置，避免泄露凭据、个人信息和未公开地址。发现敏感内容时避免在回复里复述。
 
-## 1 · Structure & family signal
+已知错误先修正。证据不足时收窄表述或省略存疑内容，必要缺口向用户说明，不把没跑过的步骤说成验证通过。
 
-| Check | Pass condition |
-|---|---|
-| Centered title block | `<div align="center">` wraps title + slogan + tagline + 6 badges + anchor nav, and closes *before* the AGENTS.md hint |
-| Exactly 6 badges | Not 4, not 8. All `style=flat-square`. Pink badge is slot 6 |
-| Tagline shape | 4 code-span hooks joined by `·`, not a sentence, not comma-separated |
-| Hero (optional) | Only if the user wanted one. When present: `<img ... width="80%">` (or `<picture>` variant), centered; a real screenshot or a cover the user asked for. When absent: no leftover `<p align="center">` block |
-| Section order | 核心能力 → 启动 → API/流程 → 配置 → 开发栈 → 目录结构 → 协同关系 → License |
-| 协同关系 exists | 2–4 real sibling links, or an explicit one-line "standalone" note — never fabricated ties |
+## 再从读者视角走一遍
 
----
-
-## 2 · Link & asset integrity
-
-| Check | How to verify |
-|---|---|
-| Hero file exists (if used) | The image file is present and its format matches its extension (not a renamed PNG — open it and confirm) |
-| Hero size (if used) | Wide enough to read at 80% width, under ~500 KiB so it clones fast |
-| Badge anchors resolve | Every `](#anchor)` points to a heading that actually exists in the file |
-| In-repo mentions linked | Every file, folder, doc or rule named outside code blocks and the tree has a relative link; 核心能力 rows link to their implementation |
-| Local links resolve | Every relative link points to an existing file, and every `file.md#anchor` to an existing heading in that file |
-| Relative links only | Local files use relative paths (`docs/config.md` or `./docs/config.md`, either form), not absolute `github.com/...` blob URLs |
-| Sibling repo links | Each 协同关系 link resolves to a real repo (or is clearly a placeholder in template form) |
-| No dead images | Every `<img>` / `![]()` path exists in the repo |
-
----
-
-## 3 · Copy-paste safety
-
-| Check | Pass condition |
-|---|---|
-| Install/start commands run | The exact commands in 启动 work from a clean clone — no missing step |
-| Distribution posture honest | Install command matches reality: published package → `npm i <pkg>`; source-first → `git clone` + build. **Never `npm install <name>` for an unpublished repo** |
-| Ports match code | Port table numbers match what the app actually binds |
-| Env vars match | 配置 table matches `.env.example` / actual settings — no invented vars |
-| Code blocks tagged | Every fence has a language (`bash` / `powershell` / `text` / `env` / `ts` / `mermaid`) |
-
----
-
-## 4 · Reader tests
-
-| Test | Question it answers |
-|---|---|
-| 3-second test | Can a stranger tell what this repo does from title + slogan + tagline alone? |
-| Scan test | Do the section headings + tables tell the story without reading prose? |
-| Solo test | Can a new user go clone → run → first success using only the README? |
-| Family test | Placed next to a sibling repo, does this README look like the same family (same shape, same badge rhythm)? |
-| Read-aloud test | Read the slogan and intro out loud. Does it sound like a teammate explaining the repo, or like an ad? |
-
----
-
-## 5 · Hygiene
-
-| Check | Pass condition |
-|---|---|
-| Plain language | No slogan formulas, `不是…而是` contrasts, `≠`, chains of `——`, English kickers or marketing words (`赋能` `一站式` `全方位` `极致` `无缝`); searching for `而是` / `≠` / `——` finds nothing |
-| Bilingual discipline | Section headings Chinese; `License` English; tech terms untranslated (`SSE`, `webhook`, `Steam`) |
-| Emoji discipline | No emoji in section headings. Body uses only functional marks (✓ ✗ ✅ ⚠). No decorative ✨ 🚀 🔥 💯 |
-| Accessible alt text | Hero `alt` describes the image/value, not just the repo name |
-| Descriptive links | Link text is meaningful (`[配置](#配置)`), never "click here" or a bare URL |
-| Heading hierarchy | `#` → `##` → `###` with no skipped levels |
-| Tables use `\|---\|` | No alignment colons unless alignment is intended |
-
----
-
-## 6 · Optional commit message draft
-
-| Check | Pass condition |
-|---|---|
-| Requested by user | Only draft a commit message when the user asks for one |
-| README files only | The draft describes README and hero changes only, not unrelated code |
-| preserve-key-truths bullet | The draft body lists every fact carried over from the old README (anti-fabrication audit trail) |
-
----
-
-When every box is **✓**, the README is family-ready. If you cannot make a box pass, surface it to the user rather than shipping a silently-broken README.
+- **判断用途**。只看开头，能否说出适用场景、能得到什么和下一步在哪里？删掉重复定位、泛泛口号和没有信息量的装饰。
+- **第一次成功**。沿主要入口走到一个具体结果，如看到示例输出、完成一次调用、找到一篇答案。遇到必须回头找的条件就前移。确保其他读者能找到相应分支。
+- **按需深入**。只扫标题和链接能否找到常用操作与限制？长表、目录树或多处重复的说明能否缩短，或改为指向维护源的链接？
+- **可读性**。检查标题层级、代码围栏、表格和图片替代文本。复杂布局有条件时预览窄屏和明暗背景，留意拥挤的导航、过宽的表格和看不清的截图。
+- **指定风格**。只对照用户或项目实际指定的格式和样本。涉及家族风格时核对视觉一致性，普通项目不做家族验收。
