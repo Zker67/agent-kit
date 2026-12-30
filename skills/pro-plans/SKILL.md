@@ -11,7 +11,7 @@ description: 📋 创建、拆分、维护和归档项目 plans/ 计划文档，
 
 ## 协同与互斥
 
-- **与 `pro-summary` 区分**：`pro-plans` 负责写作和维护 `plans/`；`pro-summary` 只负责文档一致性审查时检查 `plans/README.md` 是否与实际计划一致。
+- **与 `pro-summary` 协同**：`pro-summary` 统筹项目文档同步，已有计划进度变化时由 `pro-plans` 更新相关阶段、计划状态和索引。仅审查时只核对，不改文件。
 - **与 `pro-refactor` 协同**：结构重构计划可由 `pro-plans` 先落计划，再由 `pro-refactor` 按计划执行迁移。
 - **与独立 `pro-memory` 区分**：计划是项目内可追踪的执行方案；跨会话长期记忆交给独立工具 `pro-memory`。
 - **与 `pro-handoff` 区分**：计划是长期可追踪、有索引的；角色间的一次性交棒文件交给 `pro-handoff` 写入 `handoff/`，不进入 `plans/README.md`。

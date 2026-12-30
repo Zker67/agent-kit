@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- [`pro-summary`](./skills/pro-summary/SKILL.md) 将“层层索引”作为项目文档同步指令，结合当前会话、工作区和近期提交更新相关说明，并与 `pro-plans` 同步已有计划进度。仅要求检查时保持只读。
+
 - [`pro-refactor`](./skills/pro-refactor/SKILL.md) 将局部任务与[深度专项](./skills/pro-refactor/references/deep/README.md)分开。新增目标可达性、资源生命周期、并发与背压、压力与故障测试、界面回归和多轮优化的按需指南。保留原有 Skill 描述和全局开发规则。
 
 - 将 `pro-struct` 升级为 [`pro-refactor`](./skills/pro-refactor/SKILL.md)，保留结构整理、组件化和安全归档，增加架构、技术债、性能与可靠性专项。见[迁移说明](./README.md#从-pro-struct-迁移)和[工程实践](./docs/practices/engineering/README.md)。

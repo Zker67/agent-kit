@@ -228,7 +228,7 @@ Test-Path "$HOME\.codex\skills\pro-summary\SKILL.md"
 | `pro-research` | 外部调研与学习借鉴（开源仓库、官方文档、规范、社区经验与案例）；先查已有调研，再将对比或提炼结论、参考点与排除原因沉淀到 `references/`，以后接着用。 |
 | `pro-rule` | 将稳定偏好整理为 `.agents/rules/`。 |
 | [`pro-stack`](./skills/pro-stack/README.md) | 为桌面软件、移动应用、网站/Web 应用及其配套后端提供技术选型建议。 |
-| `pro-summary` | 按范围核对 README、AGENTS.md、docs 与 plans，提供[链接与计数检查脚本](./skills/pro-summary/references/checks.md)。只要求审查时不改文件。 |
+| [`pro-summary`](./skills/pro-summary/SKILL.md) | 说“层层索引”即可根据当前工作和项目实际变化同步相关文档、已有计划进度与各级索引。说“检查一下层层索引”只读核对。提供[链接与计数检查脚本](./skills/pro-summary/references/checks.md)。 |
 
 ---
 
@@ -289,7 +289,7 @@ agent-kit/
 │  ├─ pro-research/               # 外部调研学习与参考点登记，含调研记录模板
 │  ├─ pro-rule/
 │  ├─ pro-stack/                 # README 索引选型流程、技术偏好、官方文档入口与行为用例
-│  └─ pro-summary/                # 文档一致性审查 skill
+│  └─ pro-summary/                # 项目现状、工作进展与层层索引同步
 ├─ environments/                 # 各 coding agent 的完整环境配置指南
 │  ├─ README.md
 │  ├─ codex/
