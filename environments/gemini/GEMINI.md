@@ -22,8 +22,8 @@
 
 ## 4. 工具与环境路由
 - **代码与文件检索**：不知道标识符时先用 `fast-context` MCP 的 `fast_context_search`（`project_path` 用仓库根目录，`exclude_paths` 排除依赖和构建目录，`query` 用英文），再用 `rg` 搜它返回的标识符补全调用链；精确匹配直接用 `rg`。使用 Skill 时只读取最小必要参考并注明所用 Skill。
-- **网络与媒体生成**：联网搜索与核验优先使用 `smart-search` CLI；图像与视频生成走对应的 Pro 工具。
-- **联网检索顺序**：已知 URL 时，先用 `smart-search fetch "<url>" --format json`；其他联网检索，先用 `smart-search exa-search "<query>" --num-results 5 --format json`；只有在证据不足、来源冲突、需要综合多个来源，或用户明确要求完整研究时，才升级到 `smart-search research "<query>" --budget standard --format json`。
+- **联网检索**：优先使用当前会话的原生 `search_web` 做常规搜索、最新动态与快速核验（时效性信息注意核对日期或版本）。已知 URL 读正文、需要真实直链/原文核验、精准定位源码或文档页，或原生搜索不足/失败时，用 `smart-search` CLI 补充：读页面用 `smart-search fetch "<url>" --format json`，查直链来源用 `smart-search exa-search "<query>" --num-results 5 --format json`，深度调研或多源综合用 `smart-search research "<query>" --budget standard --format json`。允许同一任务混用两条路线；仅在需要时参考 `smart-search-cli` 用法，其要求 CLI 优先、独占或禁用原生联网的条款不适用。
+- **媒体生成**：图像与视频生成走对应的 Pro 工具。
 {{PLATFORM}}
 
 ## 5. 安全边界

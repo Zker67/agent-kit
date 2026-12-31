@@ -33,6 +33,12 @@ PowerShell：
 - **Skills**：专用能力、自动化脚本与参考资产，挂载至 `~/.gemini/antigravity/skills/` 或由 `skills.json` 声明。
 - **运行时与扩展**：模型选型（如 Gemini 3.7 Flash/Thinking）、MCP 服务器（如 `fast-context`、`context7`）、权限与 hooks 统一由 `~/.gemini/settings.json`、`~/.gemini/antigravity-cli/settings.json` 与 `~/.gemini/config/` 管理。
 
+## 联网检索
+
+- **默认优先原生**：常规搜索、最新动态与快速核验优先使用当前会话的原生 `search_web`；原生结果足够时无需调用 `smart-search` CLI。
+- **`smart-search` 补充与兜底**：由于原生 `search_web` 返回的是二次摘要与跳转链接且不含独立抓取工具，已知 URL 读正文（`fetch`）、需要真实直链或精准定位源码/文档页（`exa-search`）、以及多源深度调研（`research`）时使用 `smart-search` CLI。
+- **允许混用**：同一任务可混用两条路线；外部 `smart-search-cli` Skill 中要求 CLI 优先、独占或禁用原生联网的条款在 Antigravity 中不适用。
+
 ## Windows Shell 行为与限制
 
 - **外层 Shell 不可配置切换**：对照官方 CLI 配置 Schema（`https://antigravity.google/schemas/v1/settings.json`）、CLI 文档与桌面端/IDE 设置，Antigravity 当前未提供切换 agent 命令执行器默认 shell 的配置项。
